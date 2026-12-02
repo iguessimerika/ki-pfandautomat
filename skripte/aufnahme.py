@@ -3,26 +3,45 @@ aufnahme.py – Webcam-Aufnahme für den Bilddatensatz Pfandautomat.
 
 Zeigt das Live-Bild der Webcam. Pro Tastendruck wird genau ein Bild gespeichert,
 automatisch benannt und im Aufnahmeprotokoll eingetragen (siehe ENTSCHEIDUNGEN.md).
+Gegenstände werden pro Aufnahmetag durchnummeriert: F01, F02 … sind die Flaschen/Dosen, die man
+an diesem Tag vor sich hat, egal welche Marke (bei "nichts" Umgebungen U01, U02 …). Eindeutig wird ein
+Gegenstand erst durch Datum + Person + Nummer, die alle im Protokoll stehen. Innerhalb eines Tages muss
+F01 also immer derselbe Gegenstand sein.
+Jede Person hat ein eigenes Protokoll aufnahmeprotokoll_<Kürzel>.csv im Datenordner, damit es im
+gemeinsamen Cloud-Ordner keine Schreibkonflikte gibt. Der Zähler im Bild zählt alle Protokolle zusammen.
 
-Start (Beispiel, aus dem Repo-Ordner):
+EINFACHER MODUS (Standard seit 27.11.2026, siehe ENTSCHEIDUNGEN.md):
+    python skripte/aufnahme.py --klasse dose --person MH --datenordner "<Cloud-Ordner>"
+    - Gegenstand etwa so groß wie der grüne Rahmen in die Bildmitte halten (ca. 25–40 cm).
+    - Das Skript sagt nach jedem Foto, wie der Gegenstand als Nächstes gehalten wird:
+      gerade in der Hand -> schräg/gedreht in der Hand -> ohne Hand. Danach mit n zum nächsten Gegenstand.
+    - Nach ca. 20 Fotos (bei "nichts" nach 5) meldet das Skript "Platz wechseln": Laptop woanders
+      hinstellen oder umdrehen und w drücken.
+    - Oben steht, wie viele Trainingsbilder die Klasse schon hat (Ziel 136, alle Personen zusammen).
+
+Start im alten Serien-Modus (S1–S8, nur noch für Nachträge):
     python skripte/aufnahme.py --klasse dose --serie S3 --person MH
 
 Optionen:
     --klasse       dose | einweg_plastik | bierflasche | mehrweg | kein_pfand | nichts
                    (Logo-Modell: dpg_logo | mehrweg_logo | kein_logo)
-    --serie        S1 ... S8, T (Hauptmodell) bzw. V, LG1 ... LG4, LT (Logo-Modell)
+    --serie        E = einfacher Modus (Standard), T = Testsitzung (auch einfach),
+                   S1 ... S8 alter Serien-Modus; Logo-Modell: V, LG1 ... LG4, LT
+    --ort          optional: kurzer Name für den Platz, z. B. kueche oder klassenzimmer
     --person       ER | KL | SS | MH
-    --objekt       Start-Objekt, z. B. O01 (bei "nichts": U01). Standard: erstes erlaubtes
+    --objekt       Start-Flasche, z. B. F03 (bei "nichts": U03). Standard: F01 bzw. U01
     --kamera       Index der Webcam, Standard 0
-    --datenordner  Ordner für Bilder und Protokoll, Standard: daten (im Repo-Ordner).
+    --datenordner  Ordner für Bilder und Protokolle, Standard: daten (im Repo-Ordner).
                    Hier kann auch der gemeinsame Cloud-Ordner angegeben werden.
 
 Tasten im Aufnahmefenster:
     Leertaste  Bild speichern
-    n / b      nächstes / vorheriges Objekt (bzw. Umgebung bei "nichts")
-    h l p a r g   Hintergrund / Licht / Perspektive / Abstand / Ausrichtung / Haltung
+    w          (einfacher Modus) Platz gewechselt
+    v          (einfacher Modus) Haltung selbst weiterschalten
+    n / b      nächste / vorherige Flasche (bzw. Umgebung bei "nichts")
+    h l p a r g   (nur Serien-Modus) Hintergrund / Licht / Perspektive / Abstand / Ausrichtung / Haltung
                auf den nächsten für diese Serie erlaubten Wert schalten
-    z          letztes Bild dieser Sitzung löschen (Datei und Protokollzeile)
+    z          letztes Bild dieser Sitzung löschen (Datei und Zeile im eigenen Protokoll)
     q / Esc    beenden
 
 Hinweis: Die Aufteilung in train / val / test macht später aufteilung.py.
@@ -79,6 +98,7 @@ PLAN_HAUPT = {
            "ausrichtung": ["R1", "R3", "R4"], "haltung": ["G1"]},
     "S8": {"ziel": 16, "ausrichtung": ["R3", "R4"], "haltung": ["G2", "G3"]},
     "T": {"ziel": 24},
+    "E": {"ziel": 136},  # einfacher Modus: Ziel gilt für alle Trainingsbilder der Klasse zusammen
 }
 # Logo-Modell (Drehbuch, Abschnitt 2.4)
 PLAN_LOGO = {
@@ -89,6 +109,21 @@ PLAN_LOGO = {
     "LG4": {"ziel": 20},
     "LT": {"ziel": 30},
 }
+
+# Einfacher Modus (ab 27.11.2026): keine festen Serien mehr, nur drei Haltungen reihum
+EINFACHE_SERIEN = {"E", "T"}
+HALTUNGEN = [  # (Anzeige im Bild, ausrichtung, haltung)
+    ("GERADE in der Hand", "R1", "G1"),
+    ("SCHRAEG oder GEDREHT in der Hand", "R2", "G1"),
+    ("OHNE HAND hinstellen oder hinlegen", "R1", "G3"),
+]
+HALTUNGEN_NICHTS = [  # Klasse "nichts": was ohne Gegenstand zu sehen ist
+    ("NUR HINTERGRUND (niemand im Bild)", "R1", "G3"),
+    ("LEERE HAND ins Bild halten", "R1", "G1"),
+    ("PERSON vor der Kamera, ohne Gegenstand", "R1", "G3"),
+]
+PLATZ_WECHSEL_NACH = {"nichts": 5}  # sonst 20
+ZIELRAHMEN = (0.40, 0.70)  # Breite, Höhe des Rahmens als Anteil des Bildes
 
 PROTOKOLL_SPALTEN = ["dateiname", "klasse", "serie", "objekt", "hintergrund", "licht", "perspektive",
                      "abstand", "ausrichtung", "haltung", "person", "datum", "split"]
@@ -114,11 +149,13 @@ def plan_fuer(klasse: str, serie: str) -> dict:
     return {m: eintrag.get(m, werte) for m, werte in ALLE_WERTE.items()} | {"ziel": eintrag["ziel"]}
 
 
+MAX_GEGENSTAENDE = 20  # pro Tag und Person
+
+
 def erlaubte_objekte(klasse: str, serie: str) -> list[str]:
-    """O01–O10 für S1–S8, O11/O12 zusätzlich in der Testsitzung. Bei 'nichts' Umgebungen U01–U12."""
-    buchstabe = "U" if klasse == "nichts" else "O"
-    nummern = range(1, 11) if re.fullmatch(r"S\d", serie) else range(1, 13)
-    return [f"{buchstabe}{n:02d}" for n in nummern]
+    """Gegenstände des Tages F01–F20, bei 'nichts' Umgebungen U01–U20 (Entscheidung vom 25.11.2026)."""
+    buchstabe = "U" if klasse == "nichts" else "F"
+    return [f"{buchstabe}{n:02d}" for n in range(1, MAX_GEGENSTAENDE + 1)]
 
 
 def serie_im_dateinamen(serie: str) -> str:
@@ -131,10 +168,20 @@ def split_fuer(serie: str) -> str:
     return "test" if serie in ("T", "LT") else ("vortest" if serie == "V" else "offen")
 
 
-def ordner_fuer(datenordner: Path, klasse: str) -> tuple[Path, Path]:
-    """Gibt (Bildordner, Protokolldatei) zurück."""
-    basis = datenordner / "logo" if ist_logo(klasse) else datenordner
-    return basis / "originale" / klasse, basis / "aufnahmeprotokoll.csv"
+def basis_fuer(datenordner: Path, klasse: str) -> Path:
+    """Ordner, in dem Bilder (originale/) und Protokolle liegen. Logo-Modell getrennt unter logo/."""
+    return datenordner / "logo" if ist_logo(klasse) else datenordner
+
+
+def ordner_fuer(datenordner: Path, klasse: str, person: str) -> tuple[Path, Path]:
+    """Gibt (Bildordner, eigene Protokolldatei der Person) zurück."""
+    basis = basis_fuer(datenordner, klasse)
+    return basis / "originale" / klasse, basis / f"aufnahmeprotokoll_{person}.csv"
+
+
+def alle_protokolle(basis: Path) -> list[Path]:
+    """Alle Personen-Protokolle (aufnahmeprotokoll_ER.csv usw.), ohne OneDrive-Konfliktkopien."""
+    return sorted(p for p in basis.glob("aufnahmeprotokoll_*.csv") if p.stem.split("_", 1)[1] in PERSONEN)
 
 
 def naechste_nummer(bildordner: Path, praefix: str) -> int:
@@ -174,15 +221,21 @@ def protokoll_zeile_entfernen(protokoll: Path, dateiname: str) -> None:
         schreiber.writerows(z for z in zeilen if z["dateiname"] != dateiname)
 
 
-def zaehlen(protokoll: Path, klasse: str, serie: str) -> tuple[int, dict[str, int]]:
-    """Anzahl Bilder dieser Klasse und Serie (alle Personen) und Anzahl je Objekt."""
+def zaehlen(basis: Path, klasse: str, serie: str, person: str = "", datum: str = "") -> tuple[int, dict[str, int]]:
+    """Anzahl Bilder dieser Klasse und Serie über alle Personen-Protokolle.
+
+    Die Anzahl je Gegenstand zählt nur die Bilder dieser Person an diesem Tag, weil F01 an jedem Tag
+    ein anderer Gegenstand sein kann.
+    """
     gesamt, je_objekt = 0, {}
-    if protokoll.exists():
+    for protokoll in alle_protokolle(basis):
         with protokoll.open(newline="", encoding="utf-8") as f:
             for z in csv.DictReader(f):
-                if z["klasse"] == klasse and z["serie"] == serie:
+                passt = z["serie"] not in ("T", "LT", "V") if serie == "E" else z["serie"] == serie
+                if z["klasse"] == klasse and passt:
                     gesamt += 1
-                    je_objekt[z["objekt"]] = je_objekt.get(z["objekt"], 0) + 1
+                    if z["person"] == person and z["datum"] == datum:
+                        je_objekt[z["objekt"]] = je_objekt.get(z["objekt"], 0) + 1
     return gesamt, je_objekt
 
 
@@ -200,7 +253,7 @@ def logo_ausschnitt(bild: np.ndarray) -> tuple[int, int, int, int]:
 def speichern(bild: np.ndarray, datenordner: Path, klasse: str, serie: str, objekt: str,
               person: str, merkmale: dict[str, str]) -> Path:
     """Speichert ein Bild mit Dateinamen nach Schema und schreibt die Protokollzeile."""
-    bildordner, protokoll = ordner_fuer(datenordner, klasse)
+    bildordner, protokoll = ordner_fuer(datenordner, klasse, person)
     bildordner.mkdir(parents=True, exist_ok=True)
     praefix = f"{klasse}_{serie_im_dateinamen(serie)}_{objekt}_{person}"
     pfad = bildordner / f"{praefix}_{naechste_nummer(bildordner, praefix):04d}.jpg"
@@ -238,12 +291,21 @@ def aufnehmen(args: argparse.Namespace) -> None:
     plan = plan_fuer(args.klasse, args.serie)
     objekte = erlaubte_objekte(args.klasse, args.serie)
     if args.objekt and args.objekt not in objekte:
-        sys.exit(f"Objekt {args.objekt} ist in Serie {args.serie} nicht erlaubt. Erlaubt: {objekte[0]}–{objekte[-1]}")
+        sys.exit(f"Gegenstand {args.objekt} gibt es nicht. Erlaubt: {objekte[0]}–{objekte[-1]}")
     objekt_nr = objekte.index(args.objekt) if args.objekt else 0
     merkmale = {m: plan[m][0] for m in ALLE_WERTE}
-    _, protokoll = ordner_fuer(args.datenordner, args.klasse)
+    _, protokoll = ordner_fuer(args.datenordner, args.klasse, args.person)
+    basis = basis_fuer(args.datenordner, args.klasse)
+    if (basis / "aufnahmeprotokoll.csv").exists():
+        print("Hinweis: Im Datenordner liegt noch ein altes aufnahmeprotokoll.csv ohne Kürzel. Es wird nicht "
+              "mitgezählt. Bitte in aufnahmeprotokoll_<Kürzel>.csv umbenennen (siehe ENTSCHEIDUNGEN.md).")
     sitzung: list[Path] = []
     meldung, meldung_farbe = "", (255, 255, 255)
+    bild_nr, gesamt, je_objekt = 0, 0, {}
+    einfach = args.serie in EINFACHE_SERIEN and not ist_logo(args.klasse)
+    haltung_nr, platz_nr, am_platz = 0, 1, 0
+    wechsel_nach = PLATZ_WECHSEL_NACH.get(args.klasse, 20)
+    haltungen = HALTUNGEN_NICHTS if args.klasse == "nichts" else HALTUNGEN
 
     kamera = kamera_oeffnen(args.kamera)
     fenster = "Aufnahme Pfandautomat"
@@ -261,16 +323,29 @@ def aufnehmen(args: argparse.Namespace) -> None:
             bild = cv2.resize(bild, (BILD_BREITE, BILD_HOEHE))
 
         objekt = objekte[objekt_nr]
-        gesamt, je_objekt = zaehlen(protokoll, args.klasse, args.serie)
+        if bild_nr % 30 == 0:  # Protokolle der anderen etwa einmal pro Sekunde neu einlesen
+            gesamt, je_objekt = zaehlen(basis, args.klasse, args.serie, args.person, dt.date.today().isoformat())
+        bild_nr += 1
         scharf = schaerfe(bild)
         anzeige = bild.copy()
         if ist_logo(args.klasse):
             x, y, b, h = logo_ausschnitt(anzeige)
             cv2.rectangle(anzeige, (x, y), (x + b, y + h), (0, 255, 255), 2)
-        text(anzeige, 0, f"{args.klasse} | Serie {args.serie} | {objekt} | {PERSONEN[args.person]}")
-        text(anzeige, 1, f"Serie: {gesamt}/{plan['ziel']} Bilder | {objekt}: {je_objekt.get(objekt, 0)}",
-             (0, 255, 0) if gesamt >= plan["ziel"] else (255, 255, 255))
-        text(anzeige, 2, "  ".join(merkmale.values()))
+        if einfach and args.klasse != "nichts":
+            rb, rh = int(BILD_BREITE * ZIELRAHMEN[0]), int(BILD_HOEHE * ZIELRAHMEN[1])
+            x, y = (BILD_BREITE - rb) // 2, (BILD_HOEHE - rh) // 2 + 20
+            cv2.rectangle(anzeige, (x, y), (x + rb, y + rh), (0, 200, 0), 2)
+        if einfach:
+            ziel_text = "Klasse gesamt" if args.serie == "E" else "Testsitzung"
+            text(anzeige, 0, f"{args.klasse} | {objekt} | {PERSONEN[args.person]} | Platz {platz_nr}")
+            text(anzeige, 1, f"{ziel_text}: {gesamt}/{plan['ziel']} | {objekt} heute: {je_objekt.get(objekt, 0)}"
+                 f" | hier: {am_platz}/{wechsel_nach}", (0, 255, 0) if gesamt >= plan["ziel"] else (255, 255, 255))
+            text(anzeige, 2, f"Jetzt: {haltungen[haltung_nr][0]}", (0, 255, 255))
+        else:
+            text(anzeige, 0, f"{args.klasse} | Serie {args.serie} | {objekt} | {PERSONEN[args.person]}")
+            text(anzeige, 1, f"Serie: {gesamt}/{plan['ziel']} Bilder | {objekt} heute: {je_objekt.get(objekt, 0)}",
+                 (0, 255, 0) if gesamt >= plan["ziel"] else (255, 255, 255))
+            text(anzeige, 2, "  ".join(merkmale.values()))
         text(anzeige, 3, f"Schaerfe {scharf:.0f}" + ("  UNSCHARF" if scharf < SCHAERFE_GRENZE else ""),
              (0, 0, 255) if scharf < SCHAERFE_GRENZE else (255, 255, 255))
         if meldung:
@@ -281,16 +356,33 @@ def aufnehmen(args: argparse.Namespace) -> None:
         if taste in (ord("q"), 27) or cv2.getWindowProperty(fenster, cv2.WND_PROP_VISIBLE) < 1:
             break
         if taste == ord(" "):
+            if einfach:
+                _, ausrichtung, haltung = haltungen[haltung_nr]
+                merkmale = {"hintergrund": args.ort or f"Platz{platz_nr}", "licht": "-", "perspektive": "-",
+                            "abstand": "-", "ausrichtung": ausrichtung, "haltung": haltung}
             pfad = speichern(bild, args.datenordner, args.klasse, args.serie, objekt, args.person, merkmale)
             sitzung.append(pfad)
+            bild_nr = 0
             meldung, meldung_farbe = f"Gespeichert: {pfad.name}", (0, 255, 0)
+            if einfach:
+                am_platz += 1
+                haltung_nr = (haltung_nr + 1) % len(haltungen)
+                if haltung_nr == 0 and args.klasse != "nichts":
+                    meldung = "Gespeichert. Naechster Gegenstand: n druecken"
+                if am_platz >= wechsel_nach:
+                    meldung, meldung_farbe = "Bitte PLATZ WECHSELN, danach w druecken", (0, 165, 255)
             if scharf < SCHAERFE_GRENZE:
                 meldung, meldung_farbe = "Gespeichert, aber unscharf: mit z loeschen?", (0, 165, 255)
+        elif taste == ord("w") and einfach:
+            platz_nr, am_platz = platz_nr + 1, 0
+            meldung, meldung_farbe = f"Neuer Platz: Platz {platz_nr}", (0, 255, 0)
+        elif taste == ord("v") and einfach:
+            haltung_nr = (haltung_nr + 1) % len(haltungen)
         elif taste == ord("n"):
             objekt_nr = (objekt_nr + 1) % len(objekte)
         elif taste == ord("b"):
             objekt_nr = (objekt_nr - 1) % len(objekte)
-        elif chr(taste) in MERKMAL_TASTEN:
+        elif chr(taste) in MERKMAL_TASTEN and not einfach:
             m = MERKMAL_TASTEN[chr(taste)]
             werte = plan[m]
             merkmale[m] = werte[(werte.index(merkmale[m]) + 1) % len(werte)]
@@ -299,6 +391,10 @@ def aufnehmen(args: argparse.Namespace) -> None:
                 letzte = sitzung.pop()
                 letzte.unlink(missing_ok=True)
                 protokoll_zeile_entfernen(protokoll, letzte.name)
+                bild_nr = 0
+                if einfach:
+                    haltung_nr = (haltung_nr - 1) % len(haltungen)
+                    am_platz = max(0, am_platz - 1)
                 meldung, meldung_farbe = f"Geloescht: {letzte.name}", (0, 165, 255)
             else:
                 meldung, meldung_farbe = "In dieser Sitzung noch kein Bild gespeichert", (0, 165, 255)
@@ -311,13 +407,18 @@ def aufnehmen(args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Webcam-Aufnahme für den Datensatz Pfandautomat")
     parser.add_argument("--klasse", required=True, choices=KLASSEN_HAUPT + KLASSEN_LOGO)
-    parser.add_argument("--serie", required=True, type=str.upper)
+    parser.add_argument("--serie", type=str.upper, help="E (Standard), T, S1–S8 oder Logo-Serie")
+    parser.add_argument("--ort", type=str, default="", help="kurzer Name für den Platz, z. B. kueche")
     parser.add_argument("--person", required=True, type=str.upper, choices=list(PERSONEN))
     parser.add_argument("--objekt", type=str.upper)
     parser.add_argument("--kamera", type=int, default=0)
     parser.add_argument("--datenordner", type=Path,
                         default=Path(__file__).resolve().parent.parent / "daten")
     args = parser.parse_args()
+    if args.serie is None:
+        if ist_logo(args.klasse):
+            parser.error("Für das Logo-Modell bitte --serie angeben (V, LG1 … LG4, LT).")
+        args.serie = "E"
     try:
         plan_fuer(args.klasse, args.serie)
     except ValueError as fehler:

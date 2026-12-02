@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-11-20
+Zuletzt aktualisiert: 2026-11-27
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
@@ -15,7 +15,7 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 **KI-Katha (für Katharina), bis 20.11.2026**
 
 - [x] `daten/objektliste.csv` anlegen, Spalten `objekt,klasse,beschreibung,nur_test`. Pro Klasse O01–O12, dabei O11 und O12 mit `nur_test = ja`. Für `nichts` Umgebungen U01–U12. Beschreibung kurz, z. B. „Energy-Drink-Dose 0,25 l, blau-silber“. Die Gegenstände nennt Katharina.
-- [ ] Katharina eine Liste geben, welche Gegenstände pro Klasse noch fehlen (Ziel: 12 je Klasse).
+- [x] ~~Katharina eine Liste geben, welche Gegenstände pro Klasse noch fehlen (Ziel: 12 je Klasse).~~ Entfällt seit 25.11.: keine feste Objektliste mehr, siehe ENTSCHEIDUNGEN.md.
 - [ ] Probelauf an Katharinas Laptop begleiten: `python skripte/aufnahme.py --klasse dose --serie S1 --person KL`, ca. 5 Bilder pro Klasse. Schärfewerte und Probleme als Eintrag ins KI-LOG, Probebilder danach löschen.
 
 **KI-Erika (für Erika), bis 20.11.2026**
@@ -29,6 +29,19 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 
 - [x] Probelauf an Manuels Laptop, Schärfegrenze in `aufnahme.py` anpassen (19.11., Grenze jetzt 70)
 - [ ] Logo-Vortest (20–30 Fotos, Serie V)
+
+## Wer fotografiert welche Klasse (Ziel: 136 Trainingsbilder pro Klasse, einfacher Modus seit 27.11.)
+
+Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
+
+| Klasse | Wer | Stand |
+| --- | --- | --- |
+| `dose` | Katharina Lutzky | offen |
+| `einweg_plastik` | Manuel Herrmann | 96 von 136, Rest (40) im einfachen Modus |
+| `bierflasche` | ? | offen |
+| `mehrweg` | ? (Erika hat 20 Bilder S1, Probelauf oder echt?) | offen |
+| `kein_pfand` | ? | offen |
+| `nichts` | ? | offen |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -47,7 +60,12 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 
 | Datum | Was | Wer |
 | --- | --- | --- |
-| 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), noch lokal bei Manuel | Manuel |
+| 27.11.2026 | Einfacher Aufnahmemodus in `aufnahme.py`, Anpassungen dokumentiert (`dokumente/Anpassungen_Drehbuch.md`) | KI-Manuel |
+| 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
+| 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
+| 25.11.2026 | Gegenstände pro Tag nummeriert (F01, F02 …) statt fester Objektliste, `aufnahme.py` angepasst | KI-Manuel |
+| 25.11.2026 | Ein Protokoll pro Person (`aufnahmeprotokoll_<Kürzel>.csv`), `aufnahme.py` angepasst | KI-Manuel |
+| 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), seit 25.11. im Cloud-Ordner | Manuel |
 | 20.11.2026 | Geänderte `einweg_plastik`-Liste (O01–O06 = Manuels fotografierte Flaschen) von Katharina bestätigt | Katharina, KI-Katha |
 | 18.11.2026 | Drehbuch zur Bilderstellung überarbeitet | Team |
 | 19.11.2026 | Uni-Brain-Dateien angelegt | KI-Manuel |
