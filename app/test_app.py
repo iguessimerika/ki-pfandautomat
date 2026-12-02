@@ -1,0 +1,102 @@
+"""Tests für Ablauf, Platzhalter-Logik, Auswertung und Simulation (ohne Kamera und ohne Fenster).
+
+    python -m unittest app.test_app -v
+"""
+
+import tempfile
+import unittest
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+from app import auswertung, logik_platzhalter as logik  # noqa: E402
+from app.ablauf import STABILE_BILDER, Ablauf  # noqa: E402
+from app.erkennung import KLASSEN, SimulationsErkenner, lade_erkenner  # noqa: E402
+
+
+def w(klasse, konfidenz=0.95):
+    rest = (1 - konfidenz) / (len(KLASSEN) - 1)
+    return {k: (konfidenz if k == klasse else rest) for k in KLASSEN}
+
+
+class AblaufTest(unittest.TestCase):
+    def test_bucht_erst_nach_stabilen_bildern_und_nur_einmal(self):
+        a = Ablauf()
+        aktionen = [a.schritt(w("dose")).aktion for _ in range(STABILE_BILDER * 3)]
+        self.assertEqual(aktionen.count("buchen"), 1)
+        self.assertEqual(aktionen.index("buchen"), STABILE_BILDER - 1)
+
+    def test_nach_nichts_wieder_buchbar(self):
+        a = Ablauf()
+        for _ in range(STABILE_BILDER):
+            a.schritt(w("dose"))
+        self.assertEqual(a.schritt(w("nichts")).art, "info")
+        aktionen = [a.schritt(w("dose")).aktion for _ in range(STABILE_BILDER)]
+        self.assertEqual(aktionen.count("buchen"), 1)
+
+    def test_kein_pfand_wird_abgelehnt(self):
+        a = Ablauf()
+        letzte = [a.schritt(w("kein_pfand")) for _ in range(STABILE_BILDER)][-1]
+        self.assertEqual(letzte.aktion, "ablehnen")
+
+    def test_unsicher_bucht_nicht_und_setzt_zurueck(self):
+        a = Ablauf()
+        for _ in range(STABILE_BILDER - 1):
+            a.schritt(w("dose"))
+        self.assertEqual(a.schritt(w("dose", 0.6)).art, "unsicher")
+        self.assertIsNone(a.schritt(w("dose")).aktion)  # Zähler beginnt neu
+
+    def test_wechsel_der_klasse_setzt_zaehler_zurueck(self):
+        a = Ablauf()
+        for _ in range(STABILE_BILDER - 1):
+            a.schritt(w("dose"))
+        self.assertIsNone(a.schritt(w("mehrweg")).aktion)
+
+
+class LogikTest(unittest.TestCase):
+    def test_buchen_stornieren_summe(self):
+        s = logik.Sitzung()
+        s.buchen("dose"); s.buchen("bierflasche"); s.buchen("mehrweg")
+        self.assertAlmostEqual(s.summe, 0.48)
+        self.assertEqual(s.stornieren().klasse, "mehrweg")
+        self.assertAlmostEqual(s.summe, 0.33)
+        self.assertEqual(s.anzahl_je_klasse(), {"dose": 1, "bierflasche": 1})
+        with self.assertRaises(ValueError):
+            s.buchen("kein_pfand")
+
+    def test_bon(self):
+        s = logik.Sitzung(); s.buchen("einweg_plastik"); s.buchen("einweg_plastik")
+        with tempfile.TemporaryDirectory() as d:
+            text = logik.bon_erstellen(s, Path(d)).read_text(encoding="utf-8")
+        self.assertIn("0,50 €", text)
+
+
+class AuswertungTest(unittest.TestCase):
+    def test_diagramm_speichern(self):
+        fig = auswertung.diagramm({"dose": 3, "mehrweg": 1}, logik.PFANDTABELLE)
+        with tempfile.TemporaryDirectory() as d:
+            pfad = auswertung.speichern(fig, Path(d) / "a.png")
+            self.assertGreater(pfad.stat().st_size, 1000)
+
+
+class SimulationTest(unittest.TestCase):
+    def test_tasten(self):
+        sim = SimulationsErkenner()
+        self.assertEqual(max(sim.vorhersage(None).items(), key=lambda x: x[1])[0], "nichts")
+        sim.taste("3")
+        werte = sim.vorhersage(None)
+        self.assertEqual(max(werte, key=werte.get), "bierflasche")
+        self.assertAlmostEqual(sum(werte.values()), 1)
+        sim.taste("u")
+        self.assertLess(max(sim.vorhersage(None).values()), 0.8)
+
+    def test_ohne_modell_simulation(self):
+        erkenner, hinweis = lade_erkenner(Path("gibt/es/nicht.keras"))
+        self.assertIsInstance(erkenner, SimulationsErkenner)
+        self.assertIn("Simulation", hinweis)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -60,6 +60,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 02.12.2026 | Oberfläche des Pfandautomaten (`pfandautomat.py`, `app/`): Kamerabild, Erkennung mit Schutz vor Doppelzählung, Guthaben, Liste, Stornieren, Bon, Neue Sitzung, Auswertung als Diagramm. Läuft schon ohne Modell (Simulation) und mit Platzhalter-Logik | KI-Manuel |
 | 02.12.2026 | `skripte/aufteilung.py` geschrieben (train/val/test, ganze Gegenstände in val, Übersicht was pro Klasse fehlt), Tests in `skripte/test_aufteilung.py` | KI-Erika |
 | 27.11.2026 | Einfacher Aufnahmemodus in `aufnahme.py`, Anpassungen dokumentiert (`dokumente/Anpassungen_Drehbuch.md`) | KI-Manuel |
 | 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
