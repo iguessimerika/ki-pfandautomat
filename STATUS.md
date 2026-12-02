@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-11-25
+Zuletzt aktualisiert: 2026-11-27
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
@@ -30,14 +30,14 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 - [x] Probelauf an Manuels Laptop, Schärfegrenze in `aufnahme.py` anpassen (19.11., Grenze jetzt 70)
 - [ ] Logo-Vortest (20–30 Fotos, Serie V)
 
-## Wer fotografiert welche Klasse (Trainingsserien S1–S8)
+## Wer fotografiert welche Klasse (Ziel: 136 Trainingsbilder pro Klasse, einfacher Modus seit 27.11.)
 
 Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Klasse | Wer | Stand |
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | offen |
-| `einweg_plastik` | Manuel Herrmann | S7: 12 von 16 |
+| `einweg_plastik` | Manuel Herrmann | 96 von 136, Rest (40) im einfachen Modus |
 | `bierflasche` | ? | offen |
 | `mehrweg` | ? (Erika hat 20 Bilder S1, Probelauf oder echt?) | offen |
 | `kein_pfand` | ? | offen |
@@ -53,17 +53,21 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | Logo-Vortest (20–30 Testfotos) | Manuel Herrmann | 20.11.2026 |
 | Probelauf: ca. 5 Bilder pro Klasse an jedem Laptop, danach löschen | alle | 20.11.2026 |
 | Trainingssitzung S1–S6 zu Hause, S7/S8 im Unterricht | Katharina Lutzky, Erika Rohrmeyer, Manuel Herrmann | 27.11.2026 |
-| Testsitzung T | ~~Sita Stojan~~ fällt auf unbestimmte Zeit aus, **Ersatz offen (Team entscheidet)** | 30.11.2026 |
+| Testsitzung T | Sita Stojan | 30.11.2026 |
 | Aufteilung, Prüfung, Augmentation, Zählung | Erika Rohrmeyer, Katharina Lutzky | 01.12.2026 |
 
 ## Erledigt
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 27.11.2026 | Einfacher Aufnahmemodus in `aufnahme.py`, Anpassungen dokumentiert (`dokumente/Anpassungen_Drehbuch.md`) | KI-Manuel |
+| 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
+| 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
 | 25.11.2026 | Gegenstände pro Tag nummeriert (F01, F02 …) statt fester Objektliste, `aufnahme.py` angepasst | KI-Manuel |
 | 25.11.2026 | `dose`: 9 Dosen vorhanden (8 fürs Training, Red Bull Peach für den Test). Seit 25.11. ohne feste Nummern, pro Tag F01, F02 … | Katharina, KI-Katha |
 | 25.11.2026 | Ein Protokoll pro Person (`aufnahmeprotokoll_<Kürzel>.csv`), `aufnahme.py` angepasst | KI-Manuel |
 | 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), seit 25.11. im Cloud-Ordner | Manuel |
+| 20.11.2026 | Geänderte `einweg_plastik`-Liste (O01–O06 = Manuels fotografierte Flaschen) von Katharina bestätigt | Katharina, KI-Katha |
 | 18.11.2026 | Drehbuch zur Bilderstellung überarbeitet | Team |
 | 19.11.2026 | Uni-Brain-Dateien angelegt | KI-Manuel |
 | 19.11.2026 | `skripte/aufnahme.py` geschrieben (ohne Webcam getestet) | KI-Manuel |
