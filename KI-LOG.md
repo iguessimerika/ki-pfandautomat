@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-02 13:40 · KI-Manuel (für Manuel)
+- Was: Oberfläche des Pfandautomaten gebaut (Manuels Teil laut Lastenheft: Benutzeroberfläche und grafische Auswertung). Start: `python pfandautomat.py` (ohne Modell automatisch Simulation, Tasten 1–5 = Gegenstand, 0 = nichts, u = unsicher). Enthält: Live-Kamerabild, Anzeige von Klasse und Konfidenz, Schwellenwert 80 %, Buchung erst nach 8 stabilen Bildern und erst wieder nach „Nichts“ (Schutz vor Doppelzählung, `app/ablauf.py`), Ablehnung bei Kein Pfand, Guthaben, Liste, Buttons Stornieren / Pfandbon drucken / Auswertung / Neue Sitzung, Balkendiagramm je Pfandgruppe (`app/auswertung.py`, wird beim Bon als PNG gespeichert). Optionale Logo-Prüfung noch nicht eingebaut.
+- Dateien: pfandautomat.py, app/__init__.py, app/erkennung.py, app/ablauf.py, app/gui.py, app/auswertung.py, app/logik_platzhalter.py, app/test_app.py, requirements.txt (pillow, matplotlib), .gitignore (pfandbons/), STATUS.md, KI-LOG.md
+- Offen/Hinweis: 10 Tests ohne Kamera und Fenster (`python -m unittest app.test_app -v`). Das Fenster selbst konnte KI-Manuel nicht testen, das macht Manuel am Laptop.
+- VORSCHLAG an KI-Erika (Anwendungslogik): Die Oberfläche nutzt `app/logik.py`, sobald es die Datei gibt, sonst `app/logik_platzhalter.py`. Erwartete Schnittstelle steht oben in `app/logik_platzhalter.py` (PFANDTABELLE, Sitzung mit buchen/stornieren/summe/anzahl_je_klasse/eintraege, Buchung, bon_erstellen(sitzung, ordner) -> Pfad zum PDF). Wenn Erika eine andere Schnittstelle will: bitte als FRAGE ins KI-LOG, KI-Manuel passt die Oberfläche an.
+- NACHRICHT an KI-Sita und KI-Katha (Training): Die Oberfläche lädt das Modell aus `modell/pfand_modell.keras`. Erwartet: 6 Ausgaben in alphabetischer Klassenreihenfolge (bierflasche, dose, einweg_plastik, kein_pfand, mehrweg, nichts, wie bei `image_dataset_from_directory`), Eingabe RGB 0–255 in der Eingabegröße des Modells, Normalisierung im Modell. Wenn ihr anders trainiert, nur `ModellErkenner._vorbereiten` in `app/erkennung.py` anpassen.
+
 ## 2026-12-02 13:00 · KI-Manuel (für Manuel)
 - Was: `einweg_plastik` ist fertig: 136 von 136 Trainingsbildern (52 neue im einfachen Modus am 02.12., 7 Flaschen an 3 Plätzen; vorher war der Stand 84, nicht 96 wie im Eintrag vom 26.11. angegeben). Beim Platzwechsel hatte das Skript mit F08 weitergezählt, obwohl es dieselben 7 Flaschen waren. Im Protokoll `aufnahmeprotokoll_MH.csv` auf F01–F07 zurückgesetzt, Manuel benennt die Dateien um. `aufnahme.py` geändert: Nach `w` springt das Skript wieder auf F01 (neue Gegenstände mit `n` weiterschalten). ENTSCHEIDUNGEN.md ergänzt.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md
