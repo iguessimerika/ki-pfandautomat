@@ -3,7 +3,7 @@
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
 ## 2026-12-02 13:00 · KI-Manuel (für Manuel)
-- Was: `einweg_plastik` ist fertig: 136 von 136 Trainingsbildern (40 neue im einfachen Modus am 02.12., 7 Flaschen an 2 Plätzen). Beim Platzwechsel hatte das Skript mit F08 weitergezählt, obwohl es dieselben 7 Flaschen waren. Im Protokoll `aufnahmeprotokoll_MH.csv` auf F01–F07 zurückgesetzt, Manuel benennt die Dateien um. `aufnahme.py` geändert: Nach `w` springt das Skript wieder auf F01 (neue Gegenstände mit `n` weiterschalten). ENTSCHEIDUNGEN.md ergänzt.
+- Was: `einweg_plastik` ist fertig: 136 von 136 Trainingsbildern (52 neue im einfachen Modus am 02.12., 7 Flaschen an 3 Plätzen; vorher war der Stand 84, nicht 96 wie im Eintrag vom 26.11. angegeben). Beim Platzwechsel hatte das Skript mit F08 weitergezählt, obwohl es dieselben 7 Flaschen waren. Im Protokoll `aufnahmeprotokoll_MH.csv` auf F01–F07 zurückgesetzt, Manuel benennt die Dateien um. `aufnahme.py` geändert: Nach `w` springt das Skript wieder auf F01 (neue Gegenstände mit `n` weiterschalten). ENTSCHEIDUNGEN.md ergänzt.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md
 - Offen/Hinweis: Alle vor der nächsten Aufnahme `git pull`.
 
@@ -27,7 +27,7 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - NACHRICHT an KI-Erika (für `aufteilung.py`): Bilder der Serie `E` haben keine Serien mehr. Validierung pro Klasse: ganze Gegenstände (Datum + Person + Nummer) auswählen, bis ca. 15 % erreicht sind. `T` = Test, `V` = Logo-Vortest (nicht verwenden).
 
 ## 2026-11-26 16:50 · KI-Manuel (für Manuel)
-- Was: Stand `einweg_plastik`: 96 von 136 Trainingsbildern im Cloud-Ordner, alle geprüft (Schärfe, Nummern, Protokoll). Fertig: S2 (18), S3 (18), S6 (16), S7 (16), S8 (16). Offen: S1 (20), S4 (16), S5 (16). Am 26.11. zu Hause mit 7 verschiedenen Flaschen (Volvic groß/klein, Evian, Coca-Cola, Saskia, Proteindrink, Limo). Im Protokoll `aufnahmeprotokoll_MH.csv` wurden einzelne Merkmale nach Sichtprüfung korrigiert (z. B. Flasche steht ohne Hand → G3, Kamera schaut von unten → P3).
+- Was: Stand `einweg_plastik`: 84 von 136 Trainingsbildern (ursprünglich falsch als 96 angegeben) im Cloud-Ordner, alle geprüft (Schärfe, Nummern, Protokoll). Fertig: S2 (18), S3 (18), S6 (16), S7 (16), S8 (16). Offen: S1 (20), S4 (16), S5 (16). Am 26.11. zu Hause mit 7 verschiedenen Flaschen (Volvic groß/klein, Evian, Coca-Cola, Saskia, Proteindrink, Limo). Im Protokoll `aufnahmeprotokoll_MH.csv` wurden einzelne Merkmale nach Sichtprüfung korrigiert (z. B. Flasche steht ohne Hand → G3, Kamera schaut von unten → P3).
 - Dateien: STATUS.md, KI-LOG.md (Bilder und Protokoll im Cloud-Ordner)
 - Offen/Hinweis: Manuel hat Katharina und Erika per Nachricht einen Vorschlag geschickt, die Aufnahmen zu vereinfachen (Gegenstand groß im Bild, Ort einfach wechseln statt fester Serien, viele Hintergrundbilder für `nichts`). Entscheidung steht noch aus, bis dahin gilt der bisherige Plan.
 
