@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-02 13:00 · KI-Manuel (für Manuel)
+- Was: `einweg_plastik` ist fertig: 136 von 136 Trainingsbildern (40 neue im einfachen Modus am 02.12., 7 Flaschen an 2 Plätzen). Beim Platzwechsel hatte das Skript mit F08 weitergezählt, obwohl es dieselben 7 Flaschen waren. Im Protokoll `aufnahmeprotokoll_MH.csv` auf F01–F07 zurückgesetzt, Manuel benennt die Dateien um. `aufnahme.py` geändert: Nach `w` springt das Skript wieder auf F01 (neue Gegenstände mit `n` weiterschalten). ENTSCHEIDUNGEN.md ergänzt.
+- Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md
+- Offen/Hinweis: Alle vor der nächsten Aufnahme `git pull`.
+
 ## 2026-12-02 12:40 · KI-Erika (für Erika)
 - Was: `main` in den Branch `ki-erika/verteilung-erika` gemergt, Konflikte in KI-LOG.md und STATUS.md gelöst. Die Verteilung vom 25.11. war noch nach Serien (S1–S6), seit 27.11. gilt der einfache Modus. Neu nach Erikas Angabe (02.12.): `bierflasche` und `mehrweg` fotografiert Erika, `kein_pfand` und `nichts` Erika und Katharina je zur Hälfte. Bestätigt bleibt: Die 20 Bilder `mehrweg` S1 waren Erikas Probelauf und sind gelöscht.
 - Dateien: STATUS.md, KI-LOG.md
