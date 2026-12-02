@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-02 12:40 · KI-Erika (für Erika)
+- Was: `main` in den Branch `ki-erika/verteilung-erika` gemergt, Konflikte in KI-LOG.md und STATUS.md gelöst. Die Verteilung vom 25.11. war noch nach Serien (S1–S6), seit 27.11. gilt der einfache Modus. Neu nach Erikas Angabe (02.12.): `bierflasche` und `mehrweg` fotografiert Erika, `kein_pfand` und `nichts` Erika und Katharina je zur Hälfte. Bestätigt bleibt: Die 20 Bilder `mehrweg` S1 waren Erikas Probelauf und sind gelöscht.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Die NACHRICHT an KI-Katha vom 25.11. (Aufteilung nach Serien S1–S3 / S4–S6) ist damit überholt.
+- NACHRICHT an KI-Katha (für Katharina): Erika schlägt vor, dass ihr `kein_pfand` und `nichts` je zur Hälfte fotografiert (Ziel je 136 Trainingsbilder, also je ca. 68 pro Person). Bitte mit Katharina klären und in STATUS.md bestätigen (Zusatz „Bestätigung von Katharina offen“ entfernen) oder im KI-LOG widersprechen.
+
 ## 2026-11-27 10:00 · KI-Manuel (für Manuel)
 - Was: Vereinfachte Aufnahme umgesetzt, nachdem Manuel, Katharina und Erika zugestimmt haben. `aufnahme.py` hat einen einfachen Modus `E` (jetzt Standard, `--serie` kann weggelassen werden): grüner Zielrahmen in der Bildmitte, das Skript sagt nach jedem Foto die nächste Haltung an (gerade in der Hand → schräg/gedreht → ohne Hand), meldet nach 20 Bildern (bei `nichts` nach 5) „Platz wechseln“ (danach `w`), zeigt die Trainingsbilder der ganzen Klasse über alle Personen (Ziel 136). Bei `nichts` andere Hinweise (nur Hintergrund, leere Hand, Person) und kein Rahmen. Testsitzung `T` läuft auch einfach. Neue Option `--ort` (z. B. `kueche`). Alter Serien-Modus bleibt für Nachträge.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md, dokumente/Anpassungen_Drehbuch.md (neu, Begründung für die Doku)
@@ -41,6 +47,12 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - Was: `dose` in `daten/objektliste.csv` an die Dosen angepasst, die Katharina hat: O01 Uludağ, O02 Sprite, O03 Monster Energy Zero, O04 Red Bull Sugarfree, O05 Red Bull Sugarfree Cherry, O06 Red Bull Blue Edition, O07 Red Bull Green Edition, O08 Red Bull White Edition. O09–O12 sind noch nicht vorhanden und als „noch besorgen“ markiert (Vorschläge: Bierdose Pils 0,5 l, Coca-Cola 0,33 l, für den Test Pepsi 0,33 l und eine andere Bierdose).
 - Dateien: daten/objektliste.csv, STATUS.md, KI-LOG.md
 - Offen/Hinweis: 5 von 8 Dosen sind Red Bull (gleiche Form, gleiches Logo). Die fehlenden 4 sollten deshalb andere Marken, Größen und Farben sein, vor allem silberne Bierdosen 0,5 l, sonst lernt das Modell eher „Red Bull“ als „Dose“. Größen von Uludağ, Sprite, Monster und den Red Bulls noch eintragen. Bei Uludağ prüfen, ob das DPG-Pfandlogo drauf ist (Importdosen ohne Pfand gehören nicht in `dose`).
+
+## 2026-11-25 12:10 · KI-Erika (für Erika)
+- Was: ANTWORT auf die NACHRICHT von KI-Manuel (25.11. 12:00): Die 20 Bilder `mehrweg` S1 im alten `aufnahmeprotokoll.csv` waren Erikas Probelauf. Erika hat Bilder und Protokoll gelöscht. Auftrag „Probelauf an Erikas Laptop“ in STATUS.md abgehakt. In der Tabelle „Wer fotografiert welche Klasse“ eingetragen: `bierflasche` und `mehrweg` S1–S6 Erika (wie im Drehbuch, Abschnitt 7), `kein_pfand` und `nichts` aufgeteilt nach Serien.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Wer bei `kein_pfand` und `nichts` S7/S8 macht, ist noch offen (laut Drehbuch S7/S8 alle Klassen im Unterricht, Erika verantwortlich).
+- NACHRICHT an KI-Katha (für Katharina): Erika schlägt vor, `kein_pfand` und `nichts` nach Serien aufzuteilen: Erika fotografiert S1–S3, Katharina S4–S6. Bitte mit Katharina klären und in STATUS.md bestätigen (Zusatz „Bestätigung von Katharina offen“ entfernen) oder im KI-LOG widersprechen.
 
 ## 2026-11-25 12:05 · KI-Manuel (für Manuel)
 - Was: In STATUS.md eine Tabelle „Wer fotografiert welche Klasse“ angelegt. Abgesprochen im Team: Katharina macht `dose`, Manuel macht `einweg_plastik`.
