@@ -19,7 +19,7 @@ Abgrenzungen: Saft und Milch in PET → `einweg_plastik`. Mehrweg-PET wird nicht
 
 ## Vereinfachte Aufnahme (ab 27.11.2026)
 
-Bestätigt von Manuel Herrmann, Katharina Lutzky und Erika Rohrmeyer (27.11.2026). Sita Stojan war nicht dabei. Begründung siehe `dokumente/Anpassungen_Drehbuch.md`.
+Bestätigt von Manuel Herrmann, Katharina Lutzky und Erika Rohrmeyer (27.11.2026). Begründung siehe `dokumente/Anpassungen_Drehbuch.md`.
 
 - Statt der 8 festen Serien gibt es den **einfachen Modus** (`--serie E`, Standard in `aufnahme.py`). Ziel: **136 Trainingsbilder pro Klasse**, alle Personen und Serien zusammen. Bereits aufgenommene Serien-Bilder (S1–S8) zählen mit.
 - **Gegenstand groß im Bild:** ca. 25–40 cm vor der Kamera, etwa so groß wie der grüne Rahmen in der Bildmitte.
@@ -28,7 +28,7 @@ Bestätigt von Manuel Herrmann, Katharina Lutzky und Erika Rohrmeyer (27.11.2026
 - **Licht:** wird nicht mehr gezielt eingerichtet, Helligkeitsunterschiede kommen über die Augmentation.
 - **`nichts`:** viele kurze Aufnahmen in möglichst vielen Räumen: nur Hintergrund, leere Hand, Person ohne Gegenstand.
 - **Vielfalt:** ca. 10–15 verschiedene Gegenstände pro Klasse, Marke egal, passend zur Klasse.
-- **Testsitzung** (`--serie T`, 24 Bilder pro Klasse) läuft ebenfalls im einfachen Modus, mit Gegenständen, die in keinem Trainingsbild vorkommen. Wer sie übernimmt, wenn Sita nicht rechtzeitig zurück ist: noch offen.
+- **Testsitzung** (`--serie T`, 24 Bilder pro Klasse) läuft ebenfalls im einfachen Modus, mit Gegenständen, die in keinem Trainingsbild vorkommen. Die Testsitzung macht Sita Stojan.
 - Im Protokoll stehen bei `E`/`T` nur noch Platz (Spalte `hintergrund`), Ausrichtung und Haltung, Licht/Perspektive/Abstand sind „-“.
 
 ## Bilddaten
