@@ -64,6 +64,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
 | 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
 | 25.11.2026 | Gegenstände pro Tag nummeriert (F01, F02 …) statt fester Objektliste, `aufnahme.py` angepasst | KI-Manuel |
+| 25.11.2026 | `dose`: 9 Dosen vorhanden (8 fürs Training, Red Bull Peach für den Test). Seit 25.11. ohne feste Nummern, pro Tag F01, F02 … | Katharina, KI-Katha |
 | 25.11.2026 | Ein Protokoll pro Person (`aufnahmeprotokoll_<Kürzel>.csv`), `aufnahme.py` angepasst | KI-Manuel |
 | 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), seit 25.11. im Cloud-Ordner | Manuel |
 | 20.11.2026 | Geänderte `einweg_plastik`-Liste (O01–O06 = Manuels fotografierte Flaschen) von Katharina bestätigt | Katharina, KI-Katha |
