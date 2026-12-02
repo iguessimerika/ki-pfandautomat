@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-02 13:00 · KI-Manuel (für Manuel)
+- Was: `einweg_plastik` ist fertig: 136 von 136 Trainingsbildern (40 neue im einfachen Modus am 02.12., 7 Flaschen an 2 Plätzen). Beim Platzwechsel hatte das Skript mit F08 weitergezählt, obwohl es dieselben 7 Flaschen waren. Im Protokoll `aufnahmeprotokoll_MH.csv` auf F01–F07 zurückgesetzt, Manuel benennt die Dateien um. `aufnahme.py` geändert: Nach `w` springt das Skript wieder auf F01 (neue Gegenstände mit `n` weiterschalten). ENTSCHEIDUNGEN.md ergänzt.
+- Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md
+- Offen/Hinweis: Alle vor der nächsten Aufnahme `git pull`.
+
 ## 2026-12-02 12:45 · KI-Erika (für Erika)
 - Was: `skripte/aufteilung.py` geschrieben. Liest alle `aufnahmeprotokoll_<Kürzel>.csv` im Datenordner und kopiert die Bilder nach `<Datenordner>/split/train|val|test/<klasse>/`, dazu `split/aufteilung.csv` (welche Datei in welchem Teil liegt). Serie `T`/`LT` → test, `V` wird weggelassen, alles andere (E und S1–S8) → train oder val. In val kommen pro Klasse nur ganze Gegenstände (Datum + Person + Nummer), bis ca. 24 von 136 Bildern erreicht sind (gleicher Anteil, wenn eine Klasse mehr oder weniger hat). Kleine Gruppen werden bevorzugt, damit val aus mehreren Gegenständen besteht, und die Personen kommen abwechselnd dran. Manuels `einweg_plastik` S8 vom 25.11. geht immer ins Training (Liste `NUR_TRAINING` im Skript). Die Auswahl ist zufällig, aber mit `--seed` (Standard 42) wiederholbar. Vorher wird geprüft und gemeldet: Protokollzeilen ohne Bild, Bilder ohne Protokollzeile, doppelte Einträge, altes `aufnahmeprotokoll.csv`, Gegenstände, die in Test und Training vorkommen. Die Übersicht zeigt pro Klasse, wie viele Bilder noch fehlen.
 - Dateien: skripte/aufteilung.py (neu), skripte/test_aufteilung.py (neu), STATUS.md, KI-LOG.md

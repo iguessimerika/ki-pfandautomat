@@ -16,7 +16,8 @@ EINFACHER MODUS (Standard seit 27.11.2026, siehe ENTSCHEIDUNGEN.md):
     - Das Skript sagt nach jedem Foto, wie der Gegenstand als Nächstes gehalten wird:
       gerade in der Hand -> schräg/gedreht in der Hand -> ohne Hand. Danach mit n zum nächsten Gegenstand.
     - Nach ca. 20 Fotos (bei "nichts" nach 5) meldet das Skript "Platz wechseln": Laptop woanders
-      hinstellen oder umdrehen und w drücken.
+      hinstellen oder umdrehen und w drücken. Danach geht es wieder bei F01 los, weil man meist dieselben
+      Gegenstände weiterverwendet. Neue Gegenstände bekommen neue Nummern: mit n weiterschalten.
     - Oben steht, wie viele Trainingsbilder die Klasse schon hat (Ziel 136, alle Personen zusammen).
 
 Start im alten Serien-Modus (S1–S8, nur noch für Nachträge):
@@ -374,8 +375,9 @@ def aufnehmen(args: argparse.Namespace) -> None:
             if scharf < SCHAERFE_GRENZE:
                 meldung, meldung_farbe = "Gespeichert, aber unscharf: mit z loeschen?", (0, 165, 255)
         elif taste == ord("w") and einfach:
-            platz_nr, am_platz = platz_nr + 1, 0
-            meldung, meldung_farbe = f"Neuer Platz: Platz {platz_nr}", (0, 255, 0)
+            platz_nr, am_platz, objekt_nr, haltung_nr = platz_nr + 1, 0, 0, 0
+            meldung = f"Platz {platz_nr}: wieder ab {objekte[0]}. Neue Gegenstaende? Mit n weiter"
+            meldung_farbe = (0, 255, 0)
         elif taste == ord("v") and einfach:
             haltung_nr = (haltung_nr + 1) % len(haltungen)
         elif taste == ord("n"):

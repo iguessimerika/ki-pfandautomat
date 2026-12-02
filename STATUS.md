@@ -37,7 +37,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | Klasse | Wer | Stand |
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | offen |
-| `einweg_plastik` | Manuel Herrmann | 96 von 136, Rest (40) im einfachen Modus |
+| `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
 | `kein_pfand` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
