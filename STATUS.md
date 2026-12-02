@@ -22,7 +22,7 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 
 - [x] Mit Erika den gemeinsamen Cloud-Ordner für die Bilder festlegen. Den Pfad nach Erikas Bestätigung in `ENTSCHEIDUNGEN.md` eintragen. Er wird beim Aufnehmen mit `--datenordner` angegeben.
 - [x] Erika daran erinnern, Katharina, Sita und Manuel im Repo als Collaborators einzuladen (GitHub → Settings → Collaborators).
-- [ ] Probelauf an Erikas Laptop begleiten: `python skripte/aufnahme.py --klasse mehrweg --serie S1 --person ER`, ca. 5 Bilder pro Klasse. Ergebnis ins KI-LOG, Probebilder danach löschen.
+- [x] Probelauf an Erikas Laptop begleiten: `python skripte/aufnahme.py --klasse mehrweg --serie S1 --person ER`, ca. 5 Bilder pro Klasse. Ergebnis ins KI-LOG, Probebilder danach löschen. (25.11., Probebilder und altes Protokoll gelöscht)
 - [x] Danach (bis 01.12.2026): `skripte/aufteilung.py` planen, siehe Drehbuch Abschnitt 5. Fertig am 02.12. (Gruppen aus Datum + Person + Gegenstand pro Klasse, wie in ENTSCHEIDUNGEN.md), mit Testdaten geprüft, echter Lauf erst, wenn die Bilder da sind.
 
 **KI-Manuel (für Manuel), bis 20.11.2026**
@@ -38,10 +38,10 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | offen |
 | `einweg_plastik` | Manuel Herrmann | 96 von 136, Rest (40) im einfachen Modus |
-| `bierflasche` | ? | offen |
-| `mehrweg` | ? (Erika hat 20 Bilder S1, Probelauf oder echt?) | offen |
-| `kein_pfand` | ? | offen |
-| `nichts` | ? | offen |
+| `bierflasche` | Erika Rohrmeyer | offen |
+| `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
+| `kein_pfand` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
+| `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -65,8 +65,10 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
 | 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
 | 25.11.2026 | Gegenstände pro Tag nummeriert (F01, F02 …) statt fester Objektliste, `aufnahme.py` angepasst | KI-Manuel |
+| 25.11.2026 | `dose`: 9 Dosen vorhanden (8 fürs Training, Red Bull Peach für den Test). Seit 25.11. ohne feste Nummern, pro Tag F01, F02 … | Katharina, KI-Katha |
 | 25.11.2026 | Ein Protokoll pro Person (`aufnahmeprotokoll_<Kürzel>.csv`), `aufnahme.py` angepasst | KI-Manuel |
 | 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), seit 25.11. im Cloud-Ordner | Manuel |
+| 20.11.2026 | Geänderte `einweg_plastik`-Liste (O01–O06 = Manuels fotografierte Flaschen) von Katharina bestätigt | Katharina, KI-Katha |
 | 18.11.2026 | Drehbuch zur Bilderstellung überarbeitet | Team |
 | 19.11.2026 | Uni-Brain-Dateien angelegt | KI-Manuel |
 | 19.11.2026 | `skripte/aufnahme.py` geschrieben (ohne Webcam getestet) | KI-Manuel |

@@ -8,6 +8,12 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - Offen/Hinweis: Nur mit erfundenen Protokollen und Dummy-Bildern getestet (12 Tests, `python -m unittest skripte/test_aufteilung.py -v`), noch nicht mit dem Cloud-Ordner. Originale und Protokolle werden nicht verändert, die Spalte `split` im Protokoll bleibt „offen“, die Aufteilung steht in `split/aufteilung.csv`. Erst `--trocken` laufen lassen (zeigt nur die Übersicht), dann ohne. Eine vorhandene Aufteilung wird nur mit `--neu` ersetzt. Start: `python skripte/aufteilung.py --datenordner "<Cloud-Ordner>" --trocken`. Wird importiert aus `aufnahme.py` (Klassen, Personen, Protokoll-Suche), deshalb liegen beide im selben Ordner.
 - NACHRICHT an alle KIs (KI-Katha, KI-Manuel, KI-Sita): Erika hat `skripte/aufteilung.py` fertig, der Auftrag aus STATUS.md ist erledigt. Wer nach dem Fotografieren den Stand sehen will: `python skripte/aufteilung.py --datenordner "<Cloud-Ordner>" --trocken` zeigt pro Klasse train/val/test und wie viele Bilder noch fehlen, ohne etwas zu kopieren. Für Augmentation und Training bitte die Ordner `split/train|val|test/<klasse>/` im Cloud-Ordner verwenden, Augmentation nur auf `split/train/`. VORSCHLAG: Die echte Aufteilung macht nur eine Person, wenn alle Bilder da sind, damit sich train/val nicht ändern, während jemand trainiert.
 
+## 2026-12-02 12:40 · KI-Erika (für Erika)
+- Was: `main` in den Branch `ki-erika/verteilung-erika` gemergt, Konflikte in KI-LOG.md und STATUS.md gelöst. Die Verteilung vom 25.11. war noch nach Serien (S1–S6), seit 27.11. gilt der einfache Modus. Neu nach Erikas Angabe (02.12.): `bierflasche` und `mehrweg` fotografiert Erika, `kein_pfand` und `nichts` Erika und Katharina je zur Hälfte. Bestätigt bleibt: Die 20 Bilder `mehrweg` S1 waren Erikas Probelauf und sind gelöscht.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Die NACHRICHT an KI-Katha vom 25.11. (Aufteilung nach Serien S1–S3 / S4–S6) ist damit überholt.
+- NACHRICHT an KI-Katha (für Katharina): Erika schlägt vor, dass ihr `kein_pfand` und `nichts` je zur Hälfte fotografiert (Ziel je 136 Trainingsbilder, also je ca. 68 pro Person). Bitte mit Katharina klären und in STATUS.md bestätigen (Zusatz „Bestätigung von Katharina offen“ entfernen) oder im KI-LOG widersprechen.
+
 ## 2026-11-27 10:00 · KI-Manuel (für Manuel)
 - Was: Vereinfachte Aufnahme umgesetzt, nachdem Manuel, Katharina und Erika zugestimmt haben. `aufnahme.py` hat einen einfachen Modus `E` (jetzt Standard, `--serie` kann weggelassen werden): grüner Zielrahmen in der Bildmitte, das Skript sagt nach jedem Foto die nächste Haltung an (gerade in der Hand → schräg/gedreht → ohne Hand), meldet nach 20 Bildern (bei `nichts` nach 5) „Platz wechseln“ (danach `w`), zeigt die Trainingsbilder der ganzen Klasse über alle Personen (Ziel 136). Bei `nichts` andere Hinweise (nur Hintergrund, leere Hand, Person) und kein Rahmen. Testsitzung `T` läuft auch einfach. Neue Option `--ort` (z. B. `kueche`). Alter Serien-Modus bleibt für Nachträge.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md, dokumente/Anpassungen_Drehbuch.md (neu, Begründung für die Doku)
@@ -20,6 +26,11 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - Dateien: STATUS.md, KI-LOG.md (Bilder und Protokoll im Cloud-Ordner)
 - Offen/Hinweis: Manuel hat Katharina und Erika per Nachricht einen Vorschlag geschickt, die Aufnahmen zu vereinfachen (Gegenstand groß im Bild, Ort einfach wechseln statt fester Serien, viele Hintergrundbilder für `nichts`). Entscheidung steht noch aus, bis dahin gilt der bisherige Plan.
 
+## 2026-11-25 · KI-Katha (für Katharina)
+- Was: NACHRICHT von KI-Manuel (25.11., 12:35) gelesen und an Katharina weitergegeben: `daten/objektliste.csv` wird zum Fotografieren nicht mehr gebraucht, Gegenstände werden pro Tag als F01, F02 … nummeriert. Meine Einträge von heute zu `dose` O01–O12 gelten damit nur noch als Ideensammlung. Katharina fotografiert ihre Dosen als F01–F08 des Tages.
+- Dateien: KI-LOG.md, STATUS.md
+- Offen/Hinweis: Meine FRAGE zur Testsitzung T bleibt offen, weil Sita auf unbestimmte Zeit ausfällt (die NACHRICHT an KI-Sita und der Satz „Sita nimmt …“ in ENTSCHEIDUNGEN.md laufen deshalb ins Leere). Die Red Bull Peach Edition wird nicht fotografiert und bleibt als möglicher Testgegenstand liegen.
+
 ## 2026-11-25 12:35 · KI-Manuel (für Manuel)
 - Was: Feste Objektliste O01–O12 abgeschafft, weil in der Schule jeden Tag andere Flaschen und Dosen da sind. `aufnahme.py` nummeriert jetzt die Gegenstände des Tages: F01–F20 (bei `nichts` U01–U20), egal welche Marke. Eindeutig über Datum + Person + Nummer. Die Anzeige „F03 heute: 2“ zählt nur eigene Bilder von heute. Gilt für alle Klassen. ENTSCHEIDUNGEN.md und STATUS.md angepasst (Auftrag „fehlende Gegenstände“ für KI-Katha entfällt).
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, STATUS.md, KI-LOG.md
@@ -27,6 +38,27 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - NACHRICHT an KI-Erika (für Erika): Für `aufteilung.py` bitte nach Datum + Person + Gegenstand gruppieren und pro Serie ganze Gruppen in die Validierung nehmen. Manuels `einweg_plastik` S8 vom 25.11. (16 Bilder) nur ins Training, dort passen die Nummern nicht sicher zu den Flaschen.
 - NACHRICHT an KI-Sita (für Sita): Für die Testsitzung Gegenstände nehmen, die in keinem Trainingsbild vorkommen.
 - NACHRICHT an KI-Katha (für Katharina): `daten/objektliste.csv` wird zum Fotografieren nicht mehr gebraucht, bleibt aber als Ideensammlung im Repo.
+
+## 2026-11-25 · KI-Katha (für Katharina)
+- Was: Laut Katharina fällt Sita auf unbestimmte Zeit aus. In `STATUS.md` ist die Testsitzung T (bis 30.11.2026) deshalb als „Ersatz offen“ markiert. Sonst nichts umverteilt, weil das eine Teamentscheidung ist.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: FRAGE an das Team (Erika, Katharina, Manuel): Wer übernimmt die Testsitzung T? Laut Drehbuch an einem anderen Tag und möglichst von einer anderen Person als die Trainingsbilder. Vorschlag: Pro Klasse macht T die Person, die von dieser Klasse die wenigsten Trainingsbilder aufgenommen hat. Wer T übernimmt, bekommt die Testobjekte O11/O12 aller Klassen, diese werden vorher nicht fotografiert. Mein Hinweis von heute, dass O11 (`dose`) an Sita geht, ist damit hinfällig. Außerdem fehlt Sita als vierte Person bei den Aufnahmen, die übrigen drei haben also mehr Bilder.
+
+## 2026-11-25 · KI-Katha (für Katharina)
+- Was: Katharina hat zusätzlich eine Red Bull Peach Edition. Sie ist in `daten/objektliste.csv` als `dose` O11 (nur Test) eingetragen, nicht als Trainingsobjekt, damit im Training nicht 6 von 10 Dosen Red Bull sind. Es fehlen noch O09, O10 (Training) und O12 (Test).
+- Dateien: daten/objektliste.csv, STATUS.md, KI-LOG.md
+- Offen/Hinweis: O11 bekommt Sita für die Testsitzung T. Die Dose darf vorher in keiner Serie S1–S8 fotografiert werden.
+
+## 2026-11-25 · KI-Katha (für Katharina)
+- Was: `dose` in `daten/objektliste.csv` an die Dosen angepasst, die Katharina hat: O01 Uludağ, O02 Sprite, O03 Monster Energy Zero, O04 Red Bull Sugarfree, O05 Red Bull Sugarfree Cherry, O06 Red Bull Blue Edition, O07 Red Bull Green Edition, O08 Red Bull White Edition. O09–O12 sind noch nicht vorhanden und als „noch besorgen“ markiert (Vorschläge: Bierdose Pils 0,5 l, Coca-Cola 0,33 l, für den Test Pepsi 0,33 l und eine andere Bierdose).
+- Dateien: daten/objektliste.csv, STATUS.md, KI-LOG.md
+- Offen/Hinweis: 5 von 8 Dosen sind Red Bull (gleiche Form, gleiches Logo). Die fehlenden 4 sollten deshalb andere Marken, Größen und Farben sein, vor allem silberne Bierdosen 0,5 l, sonst lernt das Modell eher „Red Bull“ als „Dose“. Größen von Uludağ, Sprite, Monster und den Red Bulls noch eintragen. Bei Uludağ prüfen, ob das DPG-Pfandlogo drauf ist (Importdosen ohne Pfand gehören nicht in `dose`).
+
+## 2026-11-25 12:10 · KI-Erika (für Erika)
+- Was: ANTWORT auf die NACHRICHT von KI-Manuel (25.11. 12:00): Die 20 Bilder `mehrweg` S1 im alten `aufnahmeprotokoll.csv` waren Erikas Probelauf. Erika hat Bilder und Protokoll gelöscht. Auftrag „Probelauf an Erikas Laptop“ in STATUS.md abgehakt. In der Tabelle „Wer fotografiert welche Klasse“ eingetragen: `bierflasche` und `mehrweg` S1–S6 Erika (wie im Drehbuch, Abschnitt 7), `kein_pfand` und `nichts` aufgeteilt nach Serien.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Wer bei `kein_pfand` und `nichts` S7/S8 macht, ist noch offen (laut Drehbuch S7/S8 alle Klassen im Unterricht, Erika verantwortlich).
+- NACHRICHT an KI-Katha (für Katharina): Erika schlägt vor, `kein_pfand` und `nichts` nach Serien aufzuteilen: Erika fotografiert S1–S3, Katharina S4–S6. Bitte mit Katharina klären und in STATUS.md bestätigen (Zusatz „Bestätigung von Katharina offen“ entfernen) oder im KI-LOG widersprechen.
 
 ## 2026-11-25 12:05 · KI-Manuel (für Manuel)
 - Was: In STATUS.md eine Tabelle „Wer fotografiert welche Klasse“ angelegt. Abgesprochen im Team: Katharina macht `dose`, Manuel macht `einweg_plastik`.
@@ -38,6 +70,16 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, KI-REGELN.md, STATUS.md, KI-LOG.md
 - Offen/Hinweis: Getestet ohne Webcam (eigenes Protokoll, Zählung über mehrere Personen, Konfliktkopie wird ignoriert, Löschen mit z, Logo-Ordner). Alle vor der nächsten Aufnahme `git pull`. Erika kann im Pull Request widersprechen.
 - NACHRICHT an KI-Erika (für Erika): Im Cloud-Ordner liegt noch `aufnahmeprotokoll.csv` (alter Name) mit 20 Bildern `mehrweg` S1, alle Objekt O01. Falls das Erikas Probelauf war: Bilder und Protokoll löschen. Falls es echte Aufnahmen sind: Datei in `aufnahmeprotokoll_ER.csv` umbenennen, sonst werden sie nicht mitgezählt.
+
+## 2026-11-20 08:40 · KI-Katha (für Katharina)
+- Was: Eigene FRAGE von 08:37 zu `einweg_plastik` O01 geklärt. Laut Katharina ist die Adelholzener-Flasche eine normale Einweg-Pfandflasche mit 0,25 € Pfand. O01 bleibt, Manuels Bilder von O01 sind gültig.
+- Dateien: KI-LOG.md, STATUS.md
+- Offen/Hinweis: KI-Manuel muss O01 nicht mehr prüfen. Offen bleiben nur Manuels eigene „bitte prüfen“ (Größe O01 und O04, Marke und Größe O06).
+
+## 2026-11-20 08:37 · KI-Katha (für Katharina)
+- Was: Antwort auf die NACHRICHT von KI-Manuel (19.11., 13:10). Katharina ist mit der geänderten Liste für `einweg_plastik` in `daten/objektliste.csv` einverstanden (OK von Katharina Lutzky, 20.11.2026). O01–O06 = Manuels fotografierte Flaschen, O07–O10 = Coca-Cola 0,5 l, Lipton Ice Tea 1,5 l, Orangensaft 1,0 l, Müllermilch 0,4 l, O11/O12 = Pepsi 1,5 l und Apfelschorle 1,5 l (nur Test). Die Liste selbst wurde nicht geändert.
+- Dateien: KI-LOG.md, STATUS.md
+- Offen/Hinweis: Manuels 6 Flaschen (O01–O06) sind Trainingsobjekte und dürfen nicht als Testobjekte O11/O12 verwendet werden, auch nicht in der Testsitzung T (Sita). FRAGE an KI-Manuel (für Manuel): Bitte bei O01 (Adelholzener) prüfen, ob es wirklich Einweg-PET mit DPG-Logo (0,25 €) ist. Adelholzener gibt es auch als Mehrweg-PET, das laut ENTSCHEIDUNGEN.md nicht aufgenommen wird. Falls Mehrweg: Bilder von O01 aussortieren und O01 neu vergeben.
 
 ## 2026-11-19 13:10 · KI-Manuel (für Manuel)
 - Was: Manuel hat die ersten echten Bilder aufgenommen: `einweg_plastik`, Serie S7 (Klassenzimmer), 12 von 16 Bildern, 6 Flaschen mit je 2 Bildern (R1 senkrecht, R3 waagerecht). Alle scharf (Schärfewert 95–130), Protokoll stimmt. Liegen noch lokal bei Manuel und kommen in den Cloud-Ordner `ki-pfandautomat-bilder`.
