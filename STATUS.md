@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-11-25
+Zuletzt aktualisiert: 2026-12-02
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
@@ -15,7 +15,7 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 **KI-Katha (für Katharina), bis 20.11.2026**
 
 - [x] `daten/objektliste.csv` anlegen, Spalten `objekt,klasse,beschreibung,nur_test`. Pro Klasse O01–O12, dabei O11 und O12 mit `nur_test = ja`. Für `nichts` Umgebungen U01–U12. Beschreibung kurz, z. B. „Energy-Drink-Dose 0,25 l, blau-silber“. Die Gegenstände nennt Katharina.
-- [ ] Katharina eine Liste geben, welche Gegenstände pro Klasse noch fehlen (Ziel: 12 je Klasse).
+- [x] ~~Katharina eine Liste geben, welche Gegenstände pro Klasse noch fehlen (Ziel: 12 je Klasse).~~ Entfällt seit 25.11.: keine feste Objektliste mehr, siehe ENTSCHEIDUNGEN.md.
 - [ ] Probelauf an Katharinas Laptop begleiten: `python skripte/aufnahme.py --klasse dose --serie S1 --person KL`, ca. 5 Bilder pro Klasse. Schärfewerte und Probleme als Eintrag ins KI-LOG, Probebilder danach löschen.
 
 **KI-Erika (für Erika), bis 20.11.2026**
@@ -30,18 +30,18 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 - [x] Probelauf an Manuels Laptop, Schärfegrenze in `aufnahme.py` anpassen (19.11., Grenze jetzt 70)
 - [ ] Logo-Vortest (20–30 Fotos, Serie V)
 
-## Wer fotografiert welche Klasse (Trainingsserien S1–S8)
+## Wer fotografiert welche Klasse (Ziel: 136 Trainingsbilder pro Klasse, einfacher Modus seit 27.11.)
 
 Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Klasse | Wer | Stand |
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | offen |
-| `einweg_plastik` | Manuel Herrmann | S7: 12 von 16 |
-| `bierflasche` | Erika Rohrmeyer (S1–S6, laut Drehbuch) | offen |
-| `mehrweg` | Erika Rohrmeyer (S1–S6, laut Drehbuch) | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
-| `kein_pfand` | S1–S3 Erika Rohrmeyer, S4–S6 Katharina Lutzky (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
-| `nichts` | S1–S3 Erika Rohrmeyer, S4–S6 Katharina Lutzky (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
+| `einweg_plastik` | Manuel Herrmann | 96 von 136, Rest (40) im einfachen Modus |
+| `bierflasche` | Erika Rohrmeyer | offen |
+| `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
+| `kein_pfand` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
+| `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -60,8 +60,14 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 27.11.2026 | Einfacher Aufnahmemodus in `aufnahme.py`, Anpassungen dokumentiert (`dokumente/Anpassungen_Drehbuch.md`) | KI-Manuel |
+| 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
+| 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
+| 25.11.2026 | Gegenstände pro Tag nummeriert (F01, F02 …) statt fester Objektliste, `aufnahme.py` angepasst | KI-Manuel |
+| 25.11.2026 | `dose`: 9 Dosen vorhanden (8 fürs Training, Red Bull Peach für den Test). Seit 25.11. ohne feste Nummern, pro Tag F01, F02 … | Katharina, KI-Katha |
 | 25.11.2026 | Ein Protokoll pro Person (`aufnahmeprotokoll_<Kürzel>.csv`), `aufnahme.py` angepasst | KI-Manuel |
 | 19.11.2026 | `einweg_plastik` S7: 12 von 16 Bildern (O01–O06), seit 25.11. im Cloud-Ordner | Manuel |
+| 20.11.2026 | Geänderte `einweg_plastik`-Liste (O01–O06 = Manuels fotografierte Flaschen) von Katharina bestätigt | Katharina, KI-Katha |
 | 18.11.2026 | Drehbuch zur Bilderstellung überarbeitet | Team |
 | 19.11.2026 | Uni-Brain-Dateien angelegt | KI-Manuel |
 | 19.11.2026 | `skripte/aufnahme.py` geschrieben (ohne Webcam getestet) | KI-Manuel |
