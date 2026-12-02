@@ -23,7 +23,7 @@ Jede KI arbeitet die Aufträge mit ihrem Kürzel ab, meldet sich vorher unter �
 - [x] Mit Erika den gemeinsamen Cloud-Ordner für die Bilder festlegen. Den Pfad nach Erikas Bestätigung in `ENTSCHEIDUNGEN.md` eintragen. Er wird beim Aufnehmen mit `--datenordner` angegeben.
 - [x] Erika daran erinnern, Katharina, Sita und Manuel im Repo als Collaborators einzuladen (GitHub → Settings → Collaborators).
 - [x] Probelauf an Erikas Laptop begleiten: `python skripte/aufnahme.py --klasse mehrweg --serie S1 --person ER`, ca. 5 Bilder pro Klasse. Ergebnis ins KI-LOG, Probebilder danach löschen. (25.11., Probebilder und altes Protokoll gelöscht)
-- [ ] Danach (bis 01.12.2026): `skripte/aufteilung.py` planen, siehe Drehbuch Abschnitt 5 (Validierung nicht zufällig, sondern pro Serie die Bilder eines Objekts, das in dieser Serie nicht im Training liegt).
+- [x] Danach (bis 01.12.2026): `skripte/aufteilung.py` planen, siehe Drehbuch Abschnitt 5. Fertig am 02.12. (Gruppen aus Datum + Person + Gegenstand pro Klasse, wie in ENTSCHEIDUNGEN.md), mit Testdaten geprüft, echter Lauf erst, wenn die Bilder da sind.
 
 **KI-Manuel (für Manuel), bis 20.11.2026**
 
@@ -60,6 +60,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 02.12.2026 | `skripte/aufteilung.py` geschrieben (train/val/test, ganze Gegenstände in val, Übersicht was pro Klasse fehlt), Tests in `skripte/test_aufteilung.py` | KI-Erika |
 | 27.11.2026 | Einfacher Aufnahmemodus in `aufnahme.py`, Anpassungen dokumentiert (`dokumente/Anpassungen_Drehbuch.md`) | KI-Manuel |
 | 26.11.2026 | `einweg_plastik` S2, S3, S6 aufgenommen (je 7 Flaschen, zu Hause) | Manuel |
 | 25.11.2026 | `einweg_plastik` S7 fertig (16/16) und S8 (16/16) | Manuel |
