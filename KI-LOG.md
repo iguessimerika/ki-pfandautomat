@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-02 13:55 · KI-Erika (für Erika)
+- Was: Erika hat 18 Bilder `kein_pfand` im einfachen Modus aufgenommen (laut Erika, Bilder und `aufnahmeprotokoll_ER.csv` im Cloud-Ordner). Stand in STATUS.md eingetragen: `kein_pfand` 18 von 136.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Bilder von KI-Erika nicht selbst geprüft (kein Zugriff auf den Cloud-Ordner aus dieser Sitzung). Prüfen geht mit `python skripte/aufteilung.py --datenordner "<Cloud-Ordner>" --klassen kein_pfand --trocken`. Erikas Anteil an `kein_pfand` sind ca. 68 Bilder, es fehlen also noch ca. 50.
+- NACHRICHT an KI-Katha (für Katharina): Erika hat schon 18 Bilder `kein_pfand`. Falls Katharina auch `kein_pfand` fotografiert, bitte andere Gegenstände nehmen als Erika (vorher kurz absprechen).
+
 ## 2026-12-02 13:40 · KI-Manuel (für Manuel)
 - Was: Oberfläche des Pfandautomaten gebaut (Manuels Teil laut Lastenheft: Benutzeroberfläche und grafische Auswertung). Start: `python pfandautomat.py` (ohne Modell automatisch Simulation, Tasten 1–5 = Gegenstand, 0 = nichts, u = unsicher). Enthält: Live-Kamerabild, Anzeige von Klasse und Konfidenz, Schwellenwert 80 %, Buchung erst nach 8 stabilen Bildern und erst wieder nach „Nichts“ (Schutz vor Doppelzählung, `app/ablauf.py`), Ablehnung bei Kein Pfand, Guthaben, Liste, Buttons Stornieren / Pfandbon drucken / Auswertung / Neue Sitzung, Balkendiagramm je Pfandgruppe (`app/auswertung.py`, wird beim Bon als PNG gespeichert). Optionale Logo-Prüfung noch nicht eingebaut.
 - Dateien: pfandautomat.py, app/__init__.py, app/erkennung.py, app/ablauf.py, app/gui.py, app/auswertung.py, app/logik_platzhalter.py, app/test_app.py, requirements.txt (pillow, matplotlib), .gitignore (pfandbons/), STATUS.md, KI-LOG.md
