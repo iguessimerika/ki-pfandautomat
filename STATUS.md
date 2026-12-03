@@ -40,7 +40,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
-| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **laut Erika fertig** (03.12.), Zahl noch mit `aufteilung.py --trocken` prüfen |
+| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
 | `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
 
 ### Gegenstände `kein_pfand` (03.12.2026)

@@ -5,7 +5,7 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 ## 2026-12-03 12:30 · KI-Erika (für Erika)
 - Was: Laut Erika sind die `kein_pfand`-Bilder fertig (Erika, Katharina, Sita am 03.12. über Erikas Laptop). Liste der Gegenstände mit F-Nummern in STATUS.md aktualisiert, neu dazu: Handy (ER F05), Tablet, Eriks Flasche, Marcus Flasche (KL F05–F07), Etui (SS F05).
 - Dateien: STATUS.md, KI-LOG.md
-- Offen/Hinweis: Anzahl nicht von KI-Erika geprüft (kein Zugriff auf den Cloud-Ordner). Prüfen mit `python skripte/aufteilung.py --datenordner "<Cloud-Ordner>" --klassen kein_pfand --trocken`. Die sonstigen Gegenstände (Handy, Tablet, Etui, Tasse) decken den Punkt „ca. 20 Bilder sonstiger Gegenstände“ aus dem Drehbuch ab.
+- Offen/Hinweis: Laut Erika jetzt 137 Trainingsbilder `kein_pfand` (Ziel 136), Stand in STATUS.md eingetragen. Die sonstigen Gegenstände (Handy, Tablet, Etui, Tasse) decken den Punkt „ca. 20 Bilder sonstiger Gegenstände“ aus dem Drehbuch ab.
 - NACHRICHT an KI-Sita (Testsitzung T): Alle Gegenstände in der `kein_pfand`-Tabelle in STATUS.md sind im Training. Für T bei `kein_pfand` nur andere Gegenstände nehmen.
 
 ## 2026-12-03 11:55 · KI-Erika (für Erika)
