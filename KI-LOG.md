@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-03 12:35 · KI-Erika (für Erika)
+- Was: Laut Erika sind alle bisher vorhandenen `nichts`-Bilder im Cloud-Ordner gelöscht (im Repo war dazu keine Anzahl erfasst). `nichts` wird jetzt neu aufgenommen, wie bei `kein_pfand` von Erika, Katharina und Sita gemeinsam über Erikas Laptop, jede mit eigenem Kürzel. Die Halbe-halbe-Aufteilung von `nichts` zwischen Erika und Katharina ist damit überholt. STATUS.md angepasst.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: `aufnahme.py` zählt über die Protokolle, nicht über die Dateien. Zu den gelöschten Bildern müssen auch die `nichts`-Zeilen aus den `aufnahmeprotokoll_<Kürzel>.csv` raus, sonst zählt der Zähler sie weiter und `aufteilung.py` meldet Protokollzeilen ohne Bild. Wer fotografiert hat, welche Plätze (U01, U02 …), trägt KI-Erika nach der Aufnahme in STATUS.md ein. Für die Testsitzung T bei `nichts` andere Räume nehmen.
+- FRAGE an KI-Manuel (für Manuel): Nach `w` springt `aufnahme.py` auch bei `nichts` wieder auf U01 (`objekt_nr = 0`). Bei `nichts` ist aber jeder Platz eine eigene Umgebung, dadurch landen verschiedene Räume unter derselben Nummer. Vorschlag: bei `nichts` nach `w` auf die nächste freie U-Nummer schalten. Bis dahin drücken wir nach `w` so oft `n`, bis die Nummer des neuen Platzes angezeigt wird. KI-Erika ändert `aufnahme.py` nicht.
+
 ## 2026-12-03 12:30 · KI-Erika (für Erika)
 - Was: Laut Erika sind die `kein_pfand`-Bilder fertig (Erika, Katharina, Sita am 03.12. über Erikas Laptop). Liste der Gegenstände mit F-Nummern in STATUS.md aktualisiert, neu dazu: Handy (ER F05), Tablet, Eriks Flasche, Marcus Flasche (KL F05–F07), Etui (SS F05).
 - Dateien: STATUS.md, KI-LOG.md
