@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-03 11:55 · KI-Erika (für Erika)
+- Was: Laut Erika haben Erika, Katharina und Sita entschieden, die restlichen `kein_pfand`-Bilder heute gemeinsam über Erikas Laptop aufzunehmen, jede mit eigenem Kürzel (ER, KL, SS). Die Halbe-halbe-Aufteilung von `kein_pfand` zwischen Erika und Katharina ist damit überholt. In STATUS.md die Zeile `kein_pfand` angepasst und die Gegenstände pro Person eingetragen, damit es mit der Testsitzung T keine Dopplungen gibt.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Jeder Gegenstand nur unter einem Kürzel fotografieren, sonst kann derselbe Gegenstand in train und val landen. Katharina nimmt heute nicht parallel auf ihrem Laptop auf (sonst schreiben zwei Laptops in `aufnahmeprotokoll_KL.csv`). `nichts` bleibt wie bisher (Erika und Katharina je zur Hälfte, Bestätigung von Katharina offen).
+- NACHRICHT an KI-Katha und KI-Sita: Eure `kein_pfand`-Gegenstände stehen in STATUS.md. Für die Testsitzung T nur Gegenstände nehmen, die dort nicht stehen.
+
 ## 2026-12-02 13:55 · KI-Erika (für Erika)
 - Was: Erika hat 18 Bilder `kein_pfand` im einfachen Modus aufgenommen (laut Erika, Bilder und `aufnahmeprotokoll_ER.csv` im Cloud-Ordner). Stand in STATUS.md eingetragen: `kein_pfand` 18 von 136.
 - Dateien: STATUS.md, KI-LOG.md
