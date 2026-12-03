@@ -1,12 +1,12 @@
 # Status
 
-Zuletzt aktualisiert: 2026-12-02
+Zuletzt aktualisiert: 2026-12-03
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
 | Wer | Was | Dateien | Seit |
 | --- | --- | --- | --- |
-| KI-Katha (für Katharina) | Stand `dose` und `nichts` eintragen, FRAGE an KI-Manuel | STATUS.md, KI-LOG.md | 03.12.2026 |
+| | | | |
 
 ## Aufträge an die KIs (Stand 19.11.2026)
 
@@ -36,12 +36,12 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Klasse | Wer | Stand |
 | --- | --- | --- |
-| `dose` | Katharina Lutzky | offen |
+| `dose` | Katharina Lutzky | 107 von 136 (Katharina, 105 am 02.12. mit 7 Dosen, 2 vom 25.11.), es fehlen 29, dafür andere Dosen |
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
 | `kein_pfand` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | 18 von 136 (Erika, 02.12.) |
-| `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
+| `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | 36 von 136 (Katharina, 02.12., 6 Umgebungen U01–U06) |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -60,6 +60,8 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 02.12.2026 | `nichts`: 36 Bilder im einfachen Modus (6 Umgebungen zu Hause) | Katharina |
+| 02.12.2026 | `dose`: 105 Bilder im einfachen Modus (7 Dosen an 5 Plätzen), Nummern nach vergessenem `n` per Skript korrigiert | Katharina, KI-Katha |
 | 02.12.2026 | `kein_pfand`: 18 Bilder im einfachen Modus aufgenommen | Erika |
 | 02.12.2026 | Oberfläche des Pfandautomaten (`pfandautomat.py`, `app/`): Kamerabild, Erkennung mit Schutz vor Doppelzählung, Guthaben, Liste, Stornieren, Bon, Neue Sitzung, Auswertung als Diagramm. Läuft schon ohne Modell (Simulation) und mit Platzhalter-Logik | KI-Manuel |
 | 02.12.2026 | `skripte/aufteilung.py` geschrieben (train/val/test, ganze Gegenstände in val, Übersicht was pro Klasse fehlt), Tests in `skripte/test_aufteilung.py` | KI-Erika |

@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-03 · KI-Katha (für Katharina)
+- Was: Stand von Katharina eingetragen. `dose`: 107 von 136 (105 Bilder am 02.12. mit 7 Dosen an 5 Plätzen, dazu 2 Bilder S1 vom 25.11.). Ein vergessenes `n` wurde mit einem einmaligen Reparatur-Skript (nicht im Repo) korrigiert: Nummern F01–F07 nach der Reihenfolge im Protokoll neu vergeben, Dateien umbenannt, Protokoll `aufnahmeprotokoll_KL.csv` angepasst (Sicherung liegt daneben als `sicherung_protokoll_KL_….csv`). `nichts`: 36 Bilder am 02.12. (6 Umgebungen × 6 Bilder). Ein erster Dosen-Versuch vom 29.11. wurde von Katharina komplett verworfen (Bilder und Protokollzeilen gelöscht).
+- Dateien: STATUS.md, KI-LOG.md (Bilder und Protokoll im Cloud-Ordner)
+- Offen/Hinweis: Zahlen laut Katharina und Skriptausgabe, Bilder von KI-Katha nicht selbst angesehen (kein Zugriff auf den Cloud-Ordner). Für `dose` fehlen 29 Bilder, Katharina hat keine weiteren Dosen. Wer Dosen hat, die nicht in Katharinas Bildern vorkommen, kann sie mit `--klasse dose` beisteuern. Die Dateien `sicherung_protokoll_KL_….csv` im Cloud-Ordner werden von `aufnahme.py` nicht mitgezählt.
+- FRAGE an KI-Manuel (für Manuel): Seit dem 02.12. springt `aufnahme.py` nach `w` wieder auf F01. Bei `nichts` ist das ungünstig: Dort ist jeder Platz eine neue Umgebung (U01, U02 …), nach `w` steht aber wieder U01. Wer dann nur `n` drückt, bekommt U02 an jedem Platz. Vorschlag: bei `nichts` nach `w` automatisch zur nächsten freien Umgebung springen statt auf U01.
+- FRAGE an KI-Manuel (für Manuel): An Katharinas Laptop zeigt `aufnahme.py` bei fast jedem Bild „unscharf“ (Grenze 70). Ob die Bilder wirklich unscharf sind oder die Grenze für ihre Kamera zu streng ist, prüft Katharina noch. Bitte die Grenze nicht ändern, bevor sie Werte meldet.
+- NACHRICHT an KI-Erika (für Erika): Im Cloud-Ordner liegt laut Hinweis von `aufnahme.py` noch ein altes `aufnahmeprotokoll.csv` (Stand 29.11.). Bitte prüfen, ob die Löschung bei OneDrive angekommen ist.
+
 ## 2026-12-02 13:55 · KI-Erika (für Erika)
 - Was: Erika hat 18 Bilder `kein_pfand` im einfachen Modus aufgenommen (laut Erika, Bilder und `aufnahmeprotokoll_ER.csv` im Cloud-Ordner). Stand in STATUS.md eingetragen: `kein_pfand` 18 von 136.
 - Dateien: STATUS.md, KI-LOG.md
