@@ -40,18 +40,18 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
-| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | 18 von 136 (Erika, 02.12.), Rest am 03.12. |
+| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **laut Erika fertig** (03.12.), Zahl noch mit `aufteilung.py --trocken` prüfen |
 | `nichts` | Erika Rohrmeyer und Katharina Lutzky, je zur Hälfte (Vorschlag von Erika, Bestätigung von Katharina offen) | offen |
 
 ### Gegenstände `kein_pfand` (03.12.2026)
 
-Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilung.py` = Datum + Person + Nummer). Was hier steht, ist im Training und darf nicht in die Testsitzung T. Für T andere Gegenstände nehmen. Festgelegt von Erika Rohrmeyer am 03.12.2026.
+Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilung.py` = Datum + Person + Nummer). Was hier steht, ist im Training und darf nicht in die Testsitzung T. Für T andere Gegenstände nehmen. Festgelegt von Erika Rohrmeyer am 03.12.2026, Nummern nach der Aufnahme von Erika angegeben.
 
-| Person | Kürzel | Gegenstände |
+| Person | Kürzel | Gegenstände (Nummer am 03.12.) |
 | --- | --- | --- |
-| Erika Rohrmeyer | ER | Spüli, Seife, Tasse, Marios Trinkflasche |
-| Katharina Lutzky | KL | Trinkflasche, Board Cleaner, Sprühflasche, Shaker |
-| Sita Stojan | SS | true fruits, Trinkflasche, Deodose, Medikamentverpackung |
+| Erika Rohrmeyer | ER | F01 Marios Trinkflasche, F02 Spüli, F03 Seife, F04 Tasse, F05 Handy |
+| Katharina Lutzky | KL | F01 Board Cleaner, F02 Sprühflasche, F03 Shaker, F04 Trinkflasche, F05 Tablet, F06 Eriks Flasche, F07 Marcus Flasche |
+| Sita Stojan | SS | F01 true fruits, F02 Trinkflasche, F03 Medikamentverpackung, F04 Deodose, F05 Etui |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
