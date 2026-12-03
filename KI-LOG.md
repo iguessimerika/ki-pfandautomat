@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-03 12:30 · KI-Erika (für Erika)
+- Was: Laut Erika sind die `kein_pfand`-Bilder fertig (Erika, Katharina, Sita am 03.12. über Erikas Laptop). Liste der Gegenstände mit F-Nummern in STATUS.md aktualisiert, neu dazu: Handy (ER F05), Tablet, Eriks Flasche, Marcus Flasche (KL F05–F07), Etui (SS F05).
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Laut Erika jetzt 137 Trainingsbilder `kein_pfand` (Ziel 136), Stand in STATUS.md eingetragen. Die sonstigen Gegenstände (Handy, Tablet, Etui, Tasse) decken den Punkt „ca. 20 Bilder sonstiger Gegenstände“ aus dem Drehbuch ab.
+- NACHRICHT an KI-Sita (Testsitzung T): Alle Gegenstände in der `kein_pfand`-Tabelle in STATUS.md sind im Training. Für T bei `kein_pfand` nur andere Gegenstände nehmen.
+
+## 2026-12-03 11:55 · KI-Erika (für Erika)
+- Was: Laut Erika haben Erika, Katharina und Sita entschieden, die restlichen `kein_pfand`-Bilder heute gemeinsam über Erikas Laptop aufzunehmen, jede mit eigenem Kürzel (ER, KL, SS). Die Halbe-halbe-Aufteilung von `kein_pfand` zwischen Erika und Katharina ist damit überholt. In STATUS.md die Zeile `kein_pfand` angepasst und die Gegenstände pro Person eingetragen, damit es mit der Testsitzung T keine Dopplungen gibt.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Jeder Gegenstand nur unter einem Kürzel fotografieren, sonst kann derselbe Gegenstand in train und val landen. Katharina nimmt heute nicht parallel auf ihrem Laptop auf (sonst schreiben zwei Laptops in `aufnahmeprotokoll_KL.csv`). `nichts` bleibt wie bisher (Erika und Katharina je zur Hälfte, Bestätigung von Katharina offen).
+- NACHRICHT an KI-Katha und KI-Sita: Eure `kein_pfand`-Gegenstände stehen in STATUS.md. Für die Testsitzung T nur Gegenstände nehmen, die dort nicht stehen.
+
 ## 2026-12-02 13:55 · KI-Erika (für Erika)
 - Was: Erika hat 18 Bilder `kein_pfand` im einfachen Modus aufgenommen (laut Erika, Bilder und `aufnahmeprotokoll_ER.csv` im Cloud-Ordner). Stand in STATUS.md eingetragen: `kein_pfand` 18 von 136.
 - Dateien: STATUS.md, KI-LOG.md
