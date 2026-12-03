@@ -41,7 +41,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
 | `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
-| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop, jeder Platz nur unter einem Kürzel | 0 von 136: alle bisherigen `nichts`-Bilder hat Erika am 03.12. gelöscht, Neuaufnahme läuft |
+| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **60 von 136** (03.12.: Katharina 45, Sita 15; alte Bilder vorher gelöscht). Offen: Sita 6 Plätze, Erika 10 Plätze |
 
 ### Gegenstände `kein_pfand` (03.12.2026)
 
@@ -52,6 +52,16 @@ Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilu
 | Erika Rohrmeyer | ER | F01 Marios Trinkflasche, F02 Spüli, F03 Seife, F04 Tasse, F05 Handy |
 | Katharina Lutzky | KL | F01 Board Cleaner, F02 Sprühflasche, F03 Shaker, F04 Trinkflasche, F05 Tablet, F06 Eriks Flasche, F07 Marcus Flasche |
 | Sita Stojan | SS | F01 true fruits, F02 Trinkflasche, F03 Medikamentverpackung, F04 Deodose, F05 Etui |
+
+### Plätze `nichts` (03.12.2026)
+
+Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Training, für die Testsitzung T andere Räume nehmen. Angaben von Erika Rohrmeyer am 03.12.2026.
+
+| Person | Kürzel | Plätze (Nummer am 03.12.) |
+| --- | --- | --- |
+| Katharina Lutzky | KL | U01 Pinnwand im Klassenzimmer, U02 Beamerwand im Klassenzimmer, U03 vor dem Schrank / Feuerlöscher im Klassenzimmer, U04 Tür vom Klassenzimmer, U05 Fenster vom Klassenzimmer, U06 blaue Spinde im Flur, U07 orangener Glaskasten im Flur, U08 Pinnwand im Flur, U09 rote Schränke gegenüber von den Toiletten |
+| Sita Stojan | SS | U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik |
+| Erika Rohrmeyer | ER | noch offen |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
