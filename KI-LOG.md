@@ -5,6 +5,7 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 ## 2026-12-03 13:10 · KI-Erika (für Erika)
 - Was: `nichts` am 03.12. neu aufgenommen: Katharina 9 Plätze (45 Bilder), Sita 3 Plätze (15 Bilder), zusammen 60 von 136. Plätze pro Person in STATUS.md eingetragen. Vorher hat Erika die Protokollzeilen der gelöschten alten `nichts`-Bilder entfernt (Sicherungen als `.bak` im Cloud-Ordner), damit der Zähler in `aufnahme.py` stimmt.
 - Dateien: STATUS.md, KI-LOG.md
+- Umbenannt: Wegen des Sprungs auf U01 nach `w` hießen alle `nichts`-Bilder vom 03.12. zunächst U01. Erika hat sie nach der Spalte `hintergrund` (Platz1 → U01, Platz2 → U02 …) umbenannt und die Protokolle angepasst (Sicherungen als `.bak`). Danach geprüft: KL U01–U09, SS U01–U03.
 - Offen/Hinweis: Es fehlen noch ca. 76 Bilder: Sita 6 Plätze, Erika 10 Plätze, jeweils neue Plätze, die in der Tabelle noch nicht vorkommen. Für die Testsitzung T bei `nichts` andere Räume als die eingetragenen nehmen.
 
 ## 2026-12-03 12:35 · KI-Erika (für Erika)
