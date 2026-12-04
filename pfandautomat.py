@@ -30,7 +30,7 @@ def main() -> None:
     print(hinweis)
     from app.gui import starten  # erst hier, damit --help auch ohne Tkinter-Fenster geht
 
-    starten(erkenner, f"{erkenner.name}. {hinweis}", args.kamera)
+    starten(erkenner, hinweis, args.kamera)
 
 
 if __name__ == "__main__":

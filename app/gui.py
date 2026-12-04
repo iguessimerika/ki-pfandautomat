@@ -6,6 +6,7 @@ Start aus dem Repo-Ordner:  python pfandautomat.py
 
 from __future__ import annotations
 
+import datetime as dt
 import os
 import tkinter as tk
 from pathlib import Path
@@ -16,7 +17,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from PIL import Image, ImageTk
 
 from app import auswertung
-from app.ablauf import Ablauf, Anzeige
+from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige
 from app.erkennung import ANZEIGENAMEN, Erkenner, SimulationsErkenner
 
 try:  # Erikas Anwendungslogik, sobald es sie gibt
@@ -24,20 +25,77 @@ try:  # Erikas Anwendungslogik, sobald es sie gibt
     LOGIK_HINWEIS = ""
 except ImportError:
     from app import logik_platzhalter as logik
-    LOGIK_HINWEIS = "Hinweis: Platzhalter-Logik (Bon als Textdatei), bis app/logik.py fertig ist."
+    LOGIK_HINWEIS = "Platzhalter-Logik aktiv (Bon als Textdatei), bis app/logik.py fertig ist."
 
 BON_ORDNER = Path(__file__).resolve().parent.parent / "pfandbons"
 BILD_BREITE, BILD_HOEHE = 640, 480
 TAKT_MS = 40  # ca. 25 Bilder pro Sekunde
 
-FARBEN = {  # Hintergrund der Meldungszeile je Art
-    "info": "#e8eef5", "erkennen": "#fff4cc", "unsicher": "#ffe0b3", "gebucht": "#c8f0d4",
-    "abgelehnt": "#f8c9c9", "entfernen": "#e8eef5",
+# ---------- Gestaltung ----------
+SCHRIFT = "Segoe UI" if os.name == "nt" else "DejaVu Sans"
+
+FARBE = {
+    "hintergrund": "#eef2f0",
+    "karte": "#ffffff",
+    "rand": "#d9e1dd",
+    "text": "#1d2b25",
+    "grau": "#6b7a73",
+    "kopf": "#1f6f54",
+    "kopf_text": "#ffffff",
+    "kopf_grau": "#cfe5dc",
+    "primaer": "#1f6f54",
+    "primaer_hover": "#185a44",
+    "sekundaer": "#e4ebe8",
+    "sekundaer_hover": "#d4ddd9",
+    "gefahr": "#b3261e",
 }
+
+MELDUNG = {  # Art -> (Symbol, Hintergrund, Textfarbe)
+    "info": ("ℹ", "#e6eef7", "#1f3b5c"),
+    "erkennen": ("⏳", "#fff4cf", "#6b5100"),
+    "unsicher": ("⚠", "#ffe6cc", "#7a3e00"),
+    "gebucht": ("✔", "#d8f3e3", "#145a38"),
+    "abgelehnt": ("✖", "#fbe0de", "#8a1c16"),
+    "entfernen": ("↑", "#e6eef7", "#1f3b5c"),
+}
+
+SIM_TASTEN = "1 Dose   2 Einweg   3 Bier   4 Mehrweg   5 Kein Pfand   0 nichts   u unsicher"
 
 
 def euro(betrag: float) -> str:
     return f"{betrag:.2f} €".replace(".", ",")
+
+
+def stile_einrichten(fenster: tk.Tk) -> None:
+    stil = ttk.Style(fenster)
+    stil.theme_use("clam")  # Standard-Theme, bei dem sich Farben zuverlässig setzen lassen
+    f = FARBE
+    stil.configure(".", background=f["hintergrund"], foreground=f["text"], font=(SCHRIFT, 10))
+    stil.configure("Karte.TFrame", background=f["karte"])
+    stil.configure("Karte.TLabel", background=f["karte"], foreground=f["text"], font=(SCHRIFT, 10))
+    stil.configure("Klein.TLabel", background=f["karte"], foreground=f["grau"], font=(SCHRIFT, 9))
+    stil.configure("Titel.TLabel", background=f["karte"], foreground=f["grau"], font=(SCHRIFT, 9, "bold"))
+    stil.configure("Guthaben.TLabel", background=f["karte"], foreground=f["primaer"], font=(SCHRIFT, 34, "bold"))
+    stil.configure("Fuss.TLabel", background=f["hintergrund"], foreground=f["grau"], font=(SCHRIFT, 9))
+
+    for name, grund, hover, text in (("Primaer", f["primaer"], f["primaer_hover"], "#ffffff"),
+                                     ("Sekundaer", f["sekundaer"], f["sekundaer_hover"], f["text"]),
+                                     ("Gefahr", f["sekundaer"], f["sekundaer_hover"], f["gefahr"])):
+        stil.configure(f"{name}.TButton", background=grund, foreground=text, borderwidth=0, focusthickness=0,
+                       padding=(14, 10), font=(SCHRIFT, 10, "bold"))
+        stil.map(f"{name}.TButton", background=[("pressed", hover), ("active", hover)],
+                 foreground=[("active", text)])
+
+    stil.configure("Treeview", background=f["karte"], fieldbackground=f["karte"], foreground=f["text"],
+                   rowheight=28, borderwidth=0, font=(SCHRIFT, 10))
+    stil.configure("Treeview.Heading", background=f["sekundaer"], foreground=f["grau"], relief="flat",
+                   font=(SCHRIFT, 9, "bold"))
+    stil.map("Treeview", background=[("selected", "#cfe5dc")], foreground=[("selected", f["text"])])
+    stil.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])  # ohne eigenen Rahmen
+
+    for name, farbe in (("Sicher", f["primaer"]), ("Unsicher", "#e08a00")):
+        stil.configure(f"{name}.Horizontal.TProgressbar", background=farbe, troughcolor=f["sekundaer"],
+                       bordercolor=f["sekundaer"], lightcolor=farbe, darkcolor=farbe, thickness=8)
 
 
 class PfandautomatApp:
@@ -48,46 +106,100 @@ class PfandautomatApp:
         self.sitzung = logik.Sitzung()
         self.kamera = self._kamera_oeffnen(kamera_index)
         self._bild_tk: ImageTk.PhotoImage | None = None
+        self._meldung_art = ""
 
         fenster.title("Pfandautomat")
-        fenster.configure(padx=12, pady=12)
+        fenster.configure(bg=FARBE["hintergrund"])
+        fenster.resizable(False, False)
         fenster.protocol("WM_DELETE_WINDOW", self.beenden)
+        stile_einrichten(fenster)
         self._oberflaeche_bauen(hinweis)
         fenster.bind("<Key>", self._taste)
+        self._meldung("Bitte Gegenstand vor die Kamera halten", "info")
         self._aktualisieren()
 
     # ---------- Aufbau ----------
     def _oberflaeche_bauen(self, hinweis: str) -> None:
-        stil = ttk.Style()
-        stil.configure("Gross.TLabel", font=("Segoe UI", 26, "bold"))
-        stil.configure("Titel.TLabel", font=("Segoe UI", 12, "bold"))
-        stil.configure("Klein.TLabel", font=("Segoe UI", 9), foreground="#555555")
+        f = FARBE
+        # Kopfzeile
+        kopf = tk.Frame(self.fenster, bg=f["kopf"], padx=20, pady=12)
+        kopf.pack(fill="x")
+        tk.Label(kopf, text="♻  Pfandautomat", bg=f["kopf"], fg=f["kopf_text"],
+                 font=(SCHRIFT, 18, "bold")).pack(side="left")
+        modus = "Simulation" if isinstance(self.erkenner, SimulationsErkenner) else "KI-Modell"
+        tk.Label(kopf, text=f"{modus}  ·  {dt.date.today():%d.%m.%Y}", bg=f["kopf"], fg=f["kopf_grau"],
+                 font=(SCHRIFT, 10)).pack(side="right")
 
-        links = ttk.Frame(self.fenster)
-        links.grid(row=0, column=0, sticky="n")
-        self.video = ttk.Label(links)
+        inhalt = tk.Frame(self.fenster, bg=f["hintergrund"], padx=16, pady=16)
+        inhalt.pack(fill="both", expand=True)
+
+        # Linke Karte: Kamera, Meldung, Erkennung
+        links = self._karte(inhalt)
+        links.grid(row=0, column=0, sticky="nsew")
+        self.video = tk.Label(links, bg="#000000", bd=0)
         self.video.pack()
-        self.meldung = tk.Label(links, text="", font=("Segoe UI", 15, "bold"), anchor="w",
-                                padx=10, pady=8, bg=FARBEN["info"])
-        self.meldung.pack(fill="x", pady=(8, 0))
-        self.erkannt = ttk.Label(links, text="", style="Klein.TLabel")
-        self.erkannt.pack(anchor="w", pady=(4, 0))
-        hinweise = [text for text in (hinweis, LOGIK_HINWEIS) if text]
-        ttk.Label(links, text="\n".join(hinweise), style="Klein.TLabel").pack(anchor="w", pady=(4, 0))
 
-        rechts = ttk.Frame(self.fenster, padding=(16, 0, 0, 0))
-        rechts.grid(row=0, column=1, sticky="ns")
-        ttk.Label(rechts, text="Guthaben", style="Titel.TLabel").pack(anchor="w")
-        self.guthaben = ttk.Label(rechts, text=euro(0), style="Gross.TLabel")
-        self.guthaben.pack(anchor="w", pady=(0, 12))
-        ttk.Label(rechts, text="Angenommene Gegenstände", style="Titel.TLabel").pack(anchor="w")
-        self.liste = tk.Listbox(rechts, width=36, height=16, font=("Consolas", 10), activestyle="none")
-        self.liste.pack(fill="both", expand=True, pady=(4, 12))
-        for text, befehl in (("Letzten Eintrag stornieren", self.stornieren),
-                             ("Pfandbon drucken", self.bon_drucken),
-                             ("Auswertung anzeigen", self.auswertung_zeigen),
-                             ("Neue Sitzung", self.neue_sitzung)):
-            ttk.Button(rechts, text=text, command=befehl).pack(fill="x", pady=2)
+        self.meldung_rahmen = tk.Frame(links, padx=14, pady=10)
+        self.meldung_rahmen.pack(fill="x", pady=(12, 0))
+        self.meldung_symbol = tk.Label(self.meldung_rahmen, font=(SCHRIFT, 18, "bold"), width=2)
+        self.meldung_symbol.pack(side="left")
+        self.meldung_text = tk.Label(self.meldung_rahmen, font=(SCHRIFT, 14, "bold"), anchor="w",
+                                     justify="left", wraplength=560)
+        self.meldung_text.pack(side="left", fill="x", expand=True)
+
+        erkennung = ttk.Frame(links, style="Karte.TFrame")
+        erkennung.pack(fill="x", pady=(10, 0))
+        self.erkannt = ttk.Label(erkennung, text="", style="Karte.TLabel")
+        self.erkannt.pack(side="left")
+        ttk.Label(erkennung, text=f"Schwelle {SCHWELLENWERT:.0%}", style="Klein.TLabel").pack(side="right")
+        self.konfidenz = ttk.Progressbar(links, maximum=1.0, style="Sicher.Horizontal.TProgressbar")
+        self.konfidenz.pack(fill="x", pady=(4, 0))
+
+        # Rechte Karte: Guthaben, Liste, Buttons
+        rechts = self._karte(inhalt)
+        rechts.grid(row=0, column=1, sticky="nsew", padx=(16, 0))
+        ttk.Label(rechts, text="GUTHABEN", style="Titel.TLabel").pack(anchor="w")
+        self.guthaben = ttk.Label(rechts, text=euro(0), style="Guthaben.TLabel")
+        self.guthaben.pack(anchor="w")
+        self.anzahl = ttk.Label(rechts, text="0 Gegenstände", style="Klein.TLabel")
+        self.anzahl.pack(anchor="w", pady=(0, 14))
+
+        ttk.Label(rechts, text="ANGENOMMEN", style="Titel.TLabel").pack(anchor="w", pady=(0, 6))
+        tabelle_rahmen = tk.Frame(rechts, bg=f["rand"], padx=1, pady=1)
+        tabelle_rahmen.pack(fill="both", expand=True)
+        self.liste = ttk.Treeview(tabelle_rahmen, columns=("nr", "gegenstand", "pfand"), show="headings",
+                                  height=9, selectmode="browse")
+        for spalte, titel, breite, ausrichtung in (("nr", "#", 40, "center"), ("gegenstand", "Gegenstand", 200, "w"),
+                                                  ("pfand", "Pfand", 80, "e")):
+            self.liste.heading(spalte, text=titel, anchor=ausrichtung)
+            self.liste.column(spalte, width=breite, anchor=ausrichtung, stretch=spalte == "gegenstand")
+        self.liste.tag_configure("ungerade", background="#f6f9f7")
+        self.liste.pack(fill="both", expand=True)
+
+        knoepfe = ttk.Frame(rechts, style="Karte.TFrame")
+        knoepfe.pack(fill="x", pady=(14, 0))
+        ttk.Button(knoepfe, text="Pfandbon drucken", style="Primaer.TButton",
+                   command=self.bon_drucken).pack(fill="x")
+        reihe = ttk.Frame(knoepfe, style="Karte.TFrame")
+        reihe.pack(fill="x", pady=(8, 0))
+        ttk.Button(reihe, text="Auswertung", style="Sekundaer.TButton",
+                   command=self.auswertung_zeigen).pack(side="left", fill="x", expand=True)
+        ttk.Button(reihe, text="Neue Sitzung", style="Sekundaer.TButton",
+                   command=self.neue_sitzung).pack(side="left", fill="x", expand=True, padx=(8, 0))
+        ttk.Button(knoepfe, text="↩  Letzten Eintrag stornieren", style="Gefahr.TButton",
+                   command=self.stornieren).pack(fill="x", pady=(8, 0))
+
+        # Fußzeile
+        fuss = [text for text in (hinweis, LOGIK_HINWEIS) if text]
+        if isinstance(self.erkenner, SimulationsErkenner):
+            fuss.insert(0, f"Tasten:  {SIM_TASTEN}")
+        ttk.Label(self.fenster, text="\n".join(fuss), style="Fuss.TLabel", padding=(16, 0, 16, 12),
+                  justify="left").pack(anchor="w")
+
+    @staticmethod
+    def _karte(eltern: tk.Widget) -> tk.Frame:
+        return tk.Frame(eltern, bg=FARBE["karte"], padx=16, pady=16, highlightthickness=1,
+                        highlightbackground=FARBE["rand"])
 
     @staticmethod
     def _kamera_oeffnen(index: int) -> cv2.VideoCapture:
@@ -113,15 +225,19 @@ class PfandautomatApp:
         if anzeige.aktion == "buchen":
             buchung = self.sitzung.buchen(anzeige.klasse)
             self.fenster.bell()
-            self._meldung(f"{anzeige.meldung}: +{euro(buchung.betrag)}", anzeige.art)
+            self._meldung(f"{anzeige.meldung}  +{euro(buchung.betrag)}", anzeige.art)
             self._liste_aktualisieren()
         elif anzeige.aktion == "ablehnen":
             self._meldung(anzeige.meldung, anzeige.art)
-        elif anzeige.art == "entfernen" and self.meldung.cget("bg") in (FARBEN["gebucht"], FARBEN["abgelehnt"]):
+        elif anzeige.art == "entfernen" and self._meldung_art in ("gebucht", "abgelehnt"):
             pass  # Bestätigung bzw. Ablehnung stehen lassen, bis der Gegenstand weggenommen wurde
         else:
             self._meldung(anzeige.meldung, anzeige.art)
-        self.erkannt.configure(text=f"Erkannt: {ANZEIGENAMEN[anzeige.klasse]} ({anzeige.konfidenz:.0%})")
+
+        sicher = anzeige.konfidenz >= SCHWELLENWERT
+        self.erkannt.configure(text=f"Erkannt: {ANZEIGENAMEN[anzeige.klasse]}  ·  {anzeige.konfidenz:.0%}")
+        self.konfidenz.configure(value=anzeige.konfidenz,
+                                 style=("Sicher" if sicher else "Unsicher") + ".Horizontal.TProgressbar")
 
     def _bild_zeigen(self, bild) -> None:
         rgb = cv2.cvtColor(bild, cv2.COLOR_BGR2RGB)
@@ -129,20 +245,31 @@ class PfandautomatApp:
         self.video.configure(image=self._bild_tk)
 
     def _meldung(self, text: str, art: str) -> None:
-        self.meldung.configure(text=text, bg=FARBEN.get(art, FARBEN["info"]))
+        if art == self._meldung_art and text == self.meldung_text.cget("text"):
+            return  # nichts geändert, Flackern vermeiden
+        symbol, grund, farbe = MELDUNG.get(art, MELDUNG["info"])
+        self._meldung_art = art
+        self.meldung_rahmen.configure(bg=grund)
+        self.meldung_symbol.configure(text=symbol, bg=grund, fg=farbe)
+        self.meldung_text.configure(text=text, bg=grund, fg=farbe)
 
     def _liste_aktualisieren(self) -> None:
-        self.liste.delete(0, "end")
+        self.liste.delete(*self.liste.get_children())
         for nr, b in enumerate(self.sitzung.eintraege, start=1):
-            self.liste.insert("end", f"{nr:>3}. {ANZEIGENAMEN[b.klasse]:<24}{euro(b.betrag):>8}")
-        self.liste.see("end")
+            self.liste.insert("", "end", values=(nr, ANZEIGENAMEN[b.klasse], euro(b.betrag)),
+                              tags=("ungerade",) if nr % 2 else ())
+        kinder = self.liste.get_children()
+        if kinder:
+            self.liste.see(kinder[-1])
+        anzahl = len(self.sitzung.eintraege)
         self.guthaben.configure(text=euro(self.sitzung.summe))
+        self.anzahl.configure(text="1 Gegenstand" if anzahl == 1 else f"{anzahl} Gegenstände")
 
     # ---------- Buttons ----------
     def stornieren(self) -> None:
         buchung = self.sitzung.stornieren()
         if buchung:
-            self._meldung(f"Storniert: {ANZEIGENAMEN[buchung.klasse]} (−{euro(buchung.betrag)})", "info")
+            self._meldung(f"Storniert: {ANZEIGENAMEN[buchung.klasse]}  −{euro(buchung.betrag)}", "info")
             self._liste_aktualisieren()
 
     def bon_drucken(self) -> None:
@@ -157,7 +284,7 @@ class PfandautomatApp:
         self.auswertung_zeigen()
 
     def auswertung_zeigen(self) -> None:
-        fenster = tk.Toplevel(self.fenster)
+        fenster = tk.Toplevel(self.fenster, bg=FARBE["karte"], padx=12, pady=12)
         fenster.title("Auswertung der Sitzung")
         fig = auswertung.diagramm(self.sitzung.anzahl_je_klasse(), logik.PFANDTABELLE)
         FigureCanvasTkAgg(fig, master=fenster).get_tk_widget().pack(fill="both", expand=True)
@@ -169,7 +296,7 @@ class PfandautomatApp:
         self.sitzung = logik.Sitzung()
         self.ablauf.zuruecksetzen()
         self._liste_aktualisieren()
-        self._meldung("Neue Sitzung gestartet", "info")
+        self._meldung("Neue Sitzung gestartet – bitte Gegenstand vor die Kamera halten", "info")
 
     def _taste(self, ereignis: tk.Event) -> None:
         if isinstance(self.erkenner, SimulationsErkenner) and ereignis.char:

@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-04 09:10 · KI-Manuel (für Manuel)
+- Was: Oberfläche optisch überarbeitet: grüne Kopfzeile mit Modus (Simulation/KI-Modell) und Datum, Kamerabild und Liste als weiße Karten, farbige Statusleiste mit Symbol (angenommen grün, abgelehnt rot, unsicher orange), Balken für die Konfidenz mit Schwelle 80 %, großes Guthaben, Tabelle mit Nr./Gegenstand/Pfand, Buttons nach Wichtigkeit (Pfandbon drucken hervorgehoben, Stornieren rot), Tastenhilfe in der Fußzeile bei Simulation. Funktion unverändert.
+- Dateien: app/gui.py, app/auswertung.py (Farbe), pfandautomat.py (Hinweistext), KI-LOG.md
+- Offen/Hinweis: Aussehen wird an Manuels Laptop geprüft (Tkinter ist in KI-Manuels Umgebung nicht verfügbar). Tests der Logik laufen weiter (10/10).
+
 ## 2026-12-04 08:50 · KI-Manuel (für Manuel)
 - Was: ANTWORT auf die FRAGE von KI-Erika (03.12.): Vorschlag umgesetzt. Bei `nichts` springt `aufnahme.py` nach `w` jetzt auf die nächste heute noch freie U-Nummer, statt auf U01. Auch beim Start nimmt das Skript bei `nichts` die erste heute freie U-Nummer, damit eine zweite Sitzung am selben Tag nicht wieder bei U01 beginnt. Bei allen anderen Klassen bleibt es bei „nach `w` wieder ab F01“. Danke für den Hinweis und das Umbenennen der Bilder vom 03.12.
 - Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, KI-LOG.md
