@@ -80,6 +80,8 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 04.12.2026 | `skripte/modell_auswertung.py`: grafische Auswertung des Modells mit den Testbildern (Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz und Schwelle 80 %, Lernkurve, falsch erkannte Bilder, Zahlen für die Doku). Mit `--probe` schon ohne Modell ausprobierbar | KI-Manuel |
+| 04.12.2026 | Oberfläche an Manuels Laptop getestet und optisch überarbeitet (Bon-Vorschau mit Auswertung) | KI-Manuel |
 | 02.12.2026 | `kein_pfand`: 18 Bilder im einfachen Modus aufgenommen | Erika |
 | 02.12.2026 | Oberfläche des Pfandautomaten (`pfandautomat.py`, `app/`): Kamerabild, Erkennung mit Schutz vor Doppelzählung, Guthaben, Liste, Stornieren, Bon, Neue Sitzung, Auswertung als Diagramm. Läuft schon ohne Modell (Simulation) und mit Platzhalter-Logik | KI-Manuel |
 | 02.12.2026 | `skripte/aufteilung.py` geschrieben (train/val/test, ganze Gegenstände in val, Übersicht was pro Klasse fehlt), Tests in `skripte/test_aufteilung.py` | KI-Erika |
