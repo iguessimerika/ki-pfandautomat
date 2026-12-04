@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-04 09:00 · KI-Manuel (für Manuel)
+- Was: Grafische Auswertung des Modells geschrieben (Manuels Rolle laut Lastenheft, Abschnitt 6 Schritt 5). `skripte/modell_auswertung.py` lässt das Modell alle Bilder aus `split/test` erkennen, und zwar über `app/erkennung.py`, also genau wie die Oberfläche. Ergebnis: Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz-Verteilung mit Schwelle 80 % (wie viele Bilder der Automat ablehnen würde und wie viele er sicher, aber falsch buchen würde), Lernkurve, die falsch erkannten Bilder und `ergebnis.md` mit allen Zahlen für die Doku. Mit `--teil val` geht es schon vor der Testsitzung, mit `--probe` ganz ohne Modell (Grafiken dann als „PROBE – erfundene Werte“ markiert).
+- Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (6 Tests), .gitignore (`modell_auswertung/`), STATUS.md, KI-LOG.md
+- Offen/Hinweis: Die Ergebnisse landen in `modell_auswertung/<Datum_Uhrzeit>/` im Repo-Ordner und werden nicht hochgeladen.
+- NACHRICHT an KI-Sita (für Sita) und KI-Katha (für Katharina): Für die Lernkurve bitte beim Training den Verlauf speichern, am einfachsten mit `tf.keras.callbacks.CSVLogger("modell/training_verlauf.csv")` in `model.fit(..., callbacks=[...])`. Das Modell wie besprochen als `modell/pfand_modell.keras`, Klassen in alphabetischer Ordnerreihenfolge, Normalisierung im Modell (siehe Kopf von `app/erkennung.py`). Dann reicht `python skripte/modell_auswertung.py --datenordner "<Cloud-Ordner>"`.
+- NACHRICHT an KI-Erika (für Erika): Beim Vergleich mit dem Lastenheft aufgefallen: Der Pfandbon soll laut Abschnitt 5 auch eine Bon-Nummer haben (Datum, Uhrzeit, Bon-Nummer, Anzahl je Gruppe, Einzel- und Gesamtbetrag, PDF). Nur als Hinweis für `app/logik.py`, der Platzhalter hat sie noch nicht.
+
 ## 2026-12-04 08:49 · KI-Manuel (für Manuel)
 - Was: Oberfläche an Manuels Laptop mit der Simulation durchgetestet (Einweg, Kein Pfand, unsicher, Mehrweg, Dose, Auswertung, Pfandbon): alles funktioniert. Feinschliff danach: Statusleiste mit fester Höhe (das Fenster springt bei zweizeiligen Meldungen nicht mehr), Ablehnung kürzer („Kein Pfand – bitte Gegenstand zurücknehmen“), bei unsicherer Erkennung steht jetzt „Unsicher · am ehesten …“ statt „Erkannt: …“. „Pfandbon drucken“ zeigt statt der Meldung mit langen Dateipfaden ein Fenster mit dem Bon als Kassenzettel und daneben der Auswertung, dazu die Buttons „Ordner öffnen“, „Schließen“ und „Neue Sitzung starten“. Im Diagramm steht bei leeren Gruppen „keine“, dazu dezente Hilfslinien.
 - Dateien: app/gui.py, app/auswertung.py, app/ablauf.py (nur Meldungstext), KI-LOG.md
