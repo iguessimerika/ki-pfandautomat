@@ -18,6 +18,8 @@ EINFACHER MODUS (Standard seit 27.11.2026, siehe ENTSCHEIDUNGEN.md):
     - Nach ca. 20 Fotos (bei "nichts" nach 5) meldet das Skript "Platz wechseln": Laptop woanders
       hinstellen oder umdrehen und w drücken. Danach geht es wieder bei F01 los, weil man meist dieselben
       Gegenstände weiterverwendet. Neue Gegenstände bekommen neue Nummern: mit n weiterschalten.
+      Bei "nichts" ist jeder Platz eine eigene Umgebung: nach w (und beim Start) nimmt das Skript
+      automatisch die nächste heute noch freie U-Nummer.
     - Oben steht, wie viele Trainingsbilder die Klasse schon hat (Ziel 136, alle Personen zusammen).
 
 Start im alten Serien-Modus (S1–S8, nur noch für Nachträge):
@@ -157,6 +159,14 @@ def erlaubte_objekte(klasse: str, serie: str) -> list[str]:
     """Gegenstände des Tages F01–F20, bei 'nichts' Umgebungen U01–U20 (Entscheidung vom 25.11.2026)."""
     buchstabe = "U" if klasse == "nichts" else "F"
     return [f"{buchstabe}{n:02d}" for n in range(1, MAX_GEGENSTAENDE + 1)]
+
+
+def naechste_freie(objekte: list[str], belegt: set[str], ab: int = 0) -> int:
+    """Index der ersten Nummer ab `ab`, die heute noch nicht belegt ist (für "nichts": neuer Platz = neue U-Nummer)."""
+    for i in range(ab, len(objekte)):
+        if objekte[i] not in belegt:
+            return i
+    return min(ab, len(objekte) - 1)
 
 
 def serie_im_dateinamen(serie: str) -> str:
@@ -305,6 +315,11 @@ def aufnehmen(args: argparse.Namespace) -> None:
     bild_nr, gesamt, je_objekt = 0, 0, {}
     einfach = args.serie in EINFACHE_SERIEN and not ist_logo(args.klasse)
     haltung_nr, platz_nr, am_platz = 0, 1, 0
+    heute = dt.date.today().isoformat()
+    if einfach and args.klasse == "nichts" and not args.objekt:
+        # Jeder Platz ist eine eigene Umgebung: mit der ersten heute noch freien U-Nummer beginnen
+        _, heute_belegt = zaehlen(basis, args.klasse, args.serie, args.person, heute)
+        objekt_nr = naechste_freie(objekte, set(heute_belegt))
     wechsel_nach = PLATZ_WECHSEL_NACH.get(args.klasse, 20)
     haltungen = HALTUNGEN_NICHTS if args.klasse == "nichts" else HALTUNGEN
 
@@ -325,7 +340,7 @@ def aufnehmen(args: argparse.Namespace) -> None:
 
         objekt = objekte[objekt_nr]
         if bild_nr % 30 == 0:  # Protokolle der anderen etwa einmal pro Sekunde neu einlesen
-            gesamt, je_objekt = zaehlen(basis, args.klasse, args.serie, args.person, dt.date.today().isoformat())
+            gesamt, je_objekt = zaehlen(basis, args.klasse, args.serie, args.person, heute)
         bild_nr += 1
         scharf = schaerfe(bild)
         anzeige = bild.copy()
@@ -375,8 +390,14 @@ def aufnehmen(args: argparse.Namespace) -> None:
             if scharf < SCHAERFE_GRENZE:
                 meldung, meldung_farbe = "Gespeichert, aber unscharf: mit z loeschen?", (0, 165, 255)
         elif taste == ord("w") and einfach:
-            platz_nr, am_platz, objekt_nr, haltung_nr = platz_nr + 1, 0, 0, 0
-            meldung = f"Platz {platz_nr}: wieder ab {objekte[0]}. Neue Gegenstaende? Mit n weiter"
+            platz_nr, am_platz, haltung_nr, bild_nr = platz_nr + 1, 0, 0, 0
+            if args.klasse == "nichts":  # neuer Platz = neue Umgebung = naechste freie U-Nummer
+                _, heute_belegt = zaehlen(basis, args.klasse, args.serie, args.person, heute)
+                objekt_nr = naechste_freie(objekte, set(heute_belegt), objekt_nr + 1)
+                meldung = f"Platz {platz_nr}: neue Umgebung {objekte[objekt_nr]}"
+            else:  # meist dieselben Gegenstaende -> wieder ab F01
+                objekt_nr = 0
+                meldung = f"Platz {platz_nr}: wieder ab {objekte[0]}. Neue Gegenstaende? Mit n weiter"
             meldung_farbe = (0, 255, 0)
         elif taste == ord("v") and einfach:
             haltung_nr = (haltung_nr + 1) % len(haltungen)

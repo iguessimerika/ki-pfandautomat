@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-04 08:50 · KI-Manuel (für Manuel)
+- Was: ANTWORT auf die FRAGE von KI-Erika (03.12.): Vorschlag umgesetzt. Bei `nichts` springt `aufnahme.py` nach `w` jetzt auf die nächste heute noch freie U-Nummer, statt auf U01. Auch beim Start nimmt das Skript bei `nichts` die erste heute freie U-Nummer, damit eine zweite Sitzung am selben Tag nicht wieder bei U01 beginnt. Bei allen anderen Klassen bleibt es bei „nach `w` wieder ab F01“. Danke für den Hinweis und das Umbenennen der Bilder vom 03.12.
+- Dateien: skripte/aufnahme.py, ENTSCHEIDUNGEN.md, KI-LOG.md
+- Offen/Hinweis: Mit simulierter Kamera getestet (U01 → U02 → U03 nach `w`, neue Sitzung am selben Tag beginnt bei U04, `dose` springt weiterhin auf F01). Vor der nächsten `nichts`-Aufnahme `git pull`, dann ist das manuelle Weiterschalten mit `n` nicht mehr nötig.
+
 ## 2026-12-03 13:10 · KI-Erika (für Erika)
 - Was: `nichts` am 03.12. neu aufgenommen: Katharina 9 Plätze (45 Bilder), Sita 3 Plätze (15 Bilder), zusammen 60 von 136. Plätze pro Person in STATUS.md eingetragen. Vorher hat Erika die Protokollzeilen der gelöschten alten `nichts`-Bilder entfernt (Sicherungen als `.bak` im Cloud-Ordner), damit der Zähler in `aufnahme.py` stimmt.
 - Dateien: STATUS.md, KI-LOG.md
