@@ -9,7 +9,7 @@ from matplotlib.figure import Figure
 from app.erkennung import ANZEIGENAMEN
 
 PFANDGRUPPEN = ["dose", "einweg_plastik", "bierflasche", "mehrweg"]
-FARBE = "#2a7f62"
+FARBE = "#1f6f54"  # wie die Oberfläche
 
 
 def diagramm(anzahl_je_klasse: dict[str, int], pfandtabelle: dict[str, float]) -> Figure:
