@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-04 08:49 · KI-Manuel (für Manuel)
+- Was: Oberfläche an Manuels Laptop mit der Simulation durchgetestet (Einweg, Kein Pfand, unsicher, Mehrweg, Dose, Auswertung, Pfandbon): alles funktioniert. Feinschliff danach: Statusleiste mit fester Höhe (das Fenster springt bei zweizeiligen Meldungen nicht mehr), Ablehnung kürzer („Kein Pfand – bitte Gegenstand zurücknehmen“), bei unsicherer Erkennung steht jetzt „Unsicher · am ehesten …“ statt „Erkannt: …“. „Pfandbon drucken“ zeigt statt der Meldung mit langen Dateipfaden ein Fenster mit dem Bon als Kassenzettel und daneben der Auswertung, dazu die Buttons „Ordner öffnen“, „Schließen“ und „Neue Sitzung starten“. Im Diagramm steht bei leeren Gruppen „keine“, dazu dezente Hilfslinien.
+- Dateien: app/gui.py, app/auswertung.py, app/ablauf.py (nur Meldungstext), KI-LOG.md
+- Offen/Hinweis: Die Bon-Vorschau baut sich aus der Sitzung auf, nicht aus der Datei. Wenn Erikas `app/logik.py` den Bon als PDF erzeugt, bleibt die Vorschau gleich. Tests 10/10.
+
 ## 2026-12-04 09:10 · KI-Manuel (für Manuel)
 - Was: Oberfläche optisch überarbeitet: grüne Kopfzeile mit Modus (Simulation/KI-Modell) und Datum, Kamerabild und Liste als weiße Karten, farbige Statusleiste mit Symbol (angenommen grün, abgelehnt rot, unsicher orange), Balken für die Konfidenz mit Schwelle 80 %, großes Guthaben, Tabelle mit Nr./Gegenstand/Pfand, Buttons nach Wichtigkeit (Pfandbon drucken hervorgehoben, Stornieren rot), Tastenhilfe in der Fußzeile bei Simulation. Funktion unverändert.
 - Dateien: app/gui.py, app/auswertung.py (Farbe), pfandautomat.py (Hinweistext), KI-LOG.md

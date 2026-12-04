@@ -68,6 +68,6 @@ class Ablauf:
 
         self.zustand = ENTFERNEN
         if klasse == "kein_pfand":
-            return Anzeige("Dieser Gegenstand ist nicht pfandpflichtig – bitte zurücknehmen",
+            return Anzeige("Kein Pfand – bitte Gegenstand zurücknehmen",
                            "abgelehnt", klasse, konfidenz, aktion="ablehnen")
         return Anzeige(f"{ANZEIGENAMEN[klasse]} angenommen", "gebucht", klasse, konfidenz, aktion="buchen")
