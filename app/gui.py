@@ -30,6 +30,7 @@ except ImportError:
 BON_ORDNER = Path(__file__).resolve().parent.parent / "pfandbons"
 BILD_BREITE, BILD_HOEHE = 640, 480
 TAKT_MS = 40  # ca. 25 Bilder pro Sekunde
+MELDUNG_HOEHE = 64
 
 # ---------- Gestaltung ----------
 SCHRIFT = "Segoe UI" if os.name == "nt" else "DejaVu Sans"
@@ -139,12 +140,14 @@ class PfandautomatApp:
         self.video = tk.Label(links, bg="#000000", bd=0)
         self.video.pack()
 
-        self.meldung_rahmen = tk.Frame(links, padx=14, pady=10)
+        # feste Höhe, damit das Fenster bei zweizeiligen Meldungen nicht springt
+        self.meldung_rahmen = tk.Frame(links, padx=14, height=MELDUNG_HOEHE)
         self.meldung_rahmen.pack(fill="x", pady=(12, 0))
+        self.meldung_rahmen.pack_propagate(False)
         self.meldung_symbol = tk.Label(self.meldung_rahmen, font=(SCHRIFT, 18, "bold"), width=2)
         self.meldung_symbol.pack(side="left")
         self.meldung_text = tk.Label(self.meldung_rahmen, font=(SCHRIFT, 14, "bold"), anchor="w",
-                                     justify="left", wraplength=560)
+                                     justify="left", wraplength=540)
         self.meldung_text.pack(side="left", fill="x", expand=True)
 
         erkennung = ttk.Frame(links, style="Karte.TFrame")
@@ -235,7 +238,9 @@ class PfandautomatApp:
             self._meldung(anzeige.meldung, anzeige.art)
 
         sicher = anzeige.konfidenz >= SCHWELLENWERT
-        self.erkannt.configure(text=f"Erkannt: {ANZEIGENAMEN[anzeige.klasse]}  ·  {anzeige.konfidenz:.0%}")
+        name = ANZEIGENAMEN[anzeige.klasse]
+        self.erkannt.configure(text=f"Erkannt: {name}  ·  {anzeige.konfidenz:.0%}" if sicher
+                               else f"Unsicher  ·  am ehesten {name}  ·  {anzeige.konfidenz:.0%}")
         self.konfidenz.configure(value=anzeige.konfidenz,
                                  style=("Sicher" if sicher else "Unsicher") + ".Horizontal.TProgressbar")
 
@@ -280,17 +285,75 @@ class PfandautomatApp:
         diagramm_pfad = auswertung.speichern(
             auswertung.diagramm(self.sitzung.anzahl_je_klasse(), logik.PFANDTABELLE),
             pfad.with_name(pfad.stem + "_auswertung.png"))
-        messagebox.showinfo("Pfandbon", f"Pfandbon gespeichert:\n{pfad}\n\nAuswertung:\n{diagramm_pfad}")
-        self.auswertung_zeigen()
+        self._bon_fenster(pfad, diagramm_pfad)
+
+    def _bon_fenster(self, pfad: Path, diagramm_pfad: Path) -> None:
+        """Zeigt den Bon wie einen Kassenzettel, daneben die Auswertung."""
+        f = FARBE
+        fenster = tk.Toplevel(self.fenster, bg=f["hintergrund"], padx=16, pady=16)
+        fenster.title("Pfandbon")
+        fenster.resizable(False, False)
+        fenster.transient(self.fenster)
+
+        inhalt = tk.Frame(fenster, bg=f["hintergrund"])
+        inhalt.pack()
+
+        # Kassenzettel
+        zettel = tk.Frame(inhalt, bg="#ffffff", padx=22, pady=18, highlightthickness=1,
+                          highlightbackground=f["rand"])
+        zettel.grid(row=0, column=0, sticky="n")
+        mono = ("Consolas", 11) if os.name == "nt" else ("DejaVu Sans Mono", 10)
+        jetzt = dt.datetime.now()
+        tk.Label(zettel, text="♻ PFANDBON", bg="#ffffff", fg=f["primaer"], font=(SCHRIFT, 16, "bold")).pack()
+        tk.Label(zettel, text=f"{jetzt:%d.%m.%Y   %H:%M} Uhr", bg="#ffffff", fg=f["grau"], font=mono).pack()
+        tk.Label(zettel, text="-" * 36, bg="#ffffff", fg=f["rand"], font=mono).pack()
+        zeilen = []
+        for klasse, anzahl in self.sitzung.anzahl_je_klasse().items():
+            betrag = euro(anzahl * logik.PFANDTABELLE[klasse])
+            zeilen.append(f"{anzahl:>2} × {ANZEIGENAMEN[klasse]:<22}{betrag:>9}")
+        tk.Label(zettel, text="\n".join(zeilen), bg="#ffffff", fg=f["text"], font=mono, justify="left").pack()
+        tk.Label(zettel, text="-" * 36, bg="#ffffff", fg=f["rand"], font=mono).pack()
+        summe = tk.Frame(zettel, bg="#ffffff")
+        summe.pack(fill="x")
+        tk.Label(summe, text="SUMME", bg="#ffffff", fg=f["text"], font=(SCHRIFT, 14, "bold")).pack(side="left")
+        tk.Label(summe, text=euro(self.sitzung.summe), bg="#ffffff", fg=f["primaer"],
+                 font=(SCHRIFT, 20, "bold")).pack(side="right")
+        tk.Label(zettel, text="Bitte an der Kasse vorzeigen.", bg="#ffffff", fg=f["grau"],
+                 font=(SCHRIFT, 9)).pack(pady=(10, 0))
+
+        # Auswertung daneben
+        karte = self._karte(inhalt)
+        karte.grid(row=0, column=1, sticky="n", padx=(16, 0))
+        fig = auswertung.diagramm(self.sitzung.anzahl_je_klasse(), logik.PFANDTABELLE)
+        FigureCanvasTkAgg(fig, master=karte).get_tk_widget().pack()
+
+        # Fußzeile mit Speicherort und Buttons
+        unten = tk.Frame(fenster, bg=f["hintergrund"])
+        unten.pack(fill="x", pady=(14, 0))
+        tk.Label(unten, text=f"Gespeichert in „{pfad.parent.name}“:  {pfad.name}  ·  {diagramm_pfad.name}",
+                 bg=f["hintergrund"], fg=f["grau"], font=(SCHRIFT, 9)).pack(side="left")
+
+        def neu() -> None:
+            fenster.destroy()
+            self.neue_sitzung(nachfragen=False)
+
+        ttk.Button(unten, text="Neue Sitzung starten", style="Primaer.TButton", command=neu).pack(side="right")
+        ttk.Button(unten, text="Schließen", style="Sekundaer.TButton",
+                   command=fenster.destroy).pack(side="right", padx=(0, 8))
+        if os.name == "nt":
+            ttk.Button(unten, text="Ordner öffnen", style="Sekundaer.TButton",
+                       command=lambda: os.startfile(pfad.parent)).pack(side="right", padx=(0, 8))
 
     def auswertung_zeigen(self) -> None:
-        fenster = tk.Toplevel(self.fenster, bg=FARBE["karte"], padx=12, pady=12)
+        fenster = tk.Toplevel(self.fenster, bg=FARBE["karte"], padx=16, pady=16)
         fenster.title("Auswertung der Sitzung")
+        fenster.resizable(False, False)
+        fenster.transient(self.fenster)
         fig = auswertung.diagramm(self.sitzung.anzahl_je_klasse(), logik.PFANDTABELLE)
         FigureCanvasTkAgg(fig, master=fenster).get_tk_widget().pack(fill="both", expand=True)
 
-    def neue_sitzung(self) -> None:
-        if self.sitzung.eintraege and not messagebox.askyesno(
+    def neue_sitzung(self, nachfragen: bool = True) -> None:
+        if nachfragen and self.sitzung.eintraege and not messagebox.askyesno(
                 "Neue Sitzung", "Die aktuelle Sitzung wird verworfen. Wurde der Bon schon gedruckt?"):
             return
         self.sitzung = logik.Sitzung()
