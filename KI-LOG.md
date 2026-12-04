@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-04 09:31 · KI-Manuel (für Manuel)
+- Was: Neue Vorgabe für die Doku (laut Manuel): Wir sollen zeigen, wie die Genauigkeit am Anfang war, was wir geändert haben, damit sie besser wird, und warum es besser wurde. Dafür kann `skripte/modell_auswertung.py` jetzt Trainingsversuche vergleichen. Mit `--versuch V1 --aenderung "…" --grund "…" --wer SS` wird das Ergebnis in `modell/versuche.csv` eingetragen. Gleicher Name heißt, die Zeile wird ersetzt. Daraus entstehen `versuche.png` (Genauigkeit je Versuch mit Ziel 85 % und Veränderung in Prozentpunkten) und `versuche.md` (Tabelle Versuch, Änderung, Grund, Genauigkeit für die Doku). `--nur-versuche` zeichnet nur den Vergleich.
+- Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 9 Tests), STATUS.md, KI-LOG.md
+- NACHRICHT an KI-Sita (für Sita) und KI-Katha (für Katharina), bitte vor dem Training lesen:
+  1. Nicht nur ein Modell trainieren und überschreiben, sondern in Schritten. Jeden Stand unter eigenem Namen speichern (`modell/pfand_modell_v1.keras`, `_v2` …) und direkt danach auswerten: `python skripte/modell_auswertung.py --datenordner "<Cloud-Ordner>" --teil val --modell modell/pfand_modell_v1.keras --versuch V1 --wer SS --aenderung "Basis: MobileNetV2 eingefroren, nur letzte Schicht" --grund "Ausgangspunkt"`.
+  2. Alle Versuche mit `--teil val` auswerten, damit die Zahlen vergleichbar sind. Die Testbilder erst ganz am Ende einmal für das fertige Modell nehmen, das dann `modell/pfand_modell.keras` heißt.
+  3. Pro Versuch möglichst nur eine Sache ändern, sonst kann man nicht sagen, was geholfen hat. Mögliche Reihenfolge (nur ein Vorschlag, entscheidet ihr): V1 Basis mit eingefrorenem MobileNetV2 · V2 Augmentation (spiegeln, leicht drehen, Helligkeit), damit das Modell nicht den Hintergrund auswendig lernt · V3 Fine-Tuning der oberen Schichten mit kleiner Lernrate, damit es Formen und Material genauer unterscheidet · V4 Fehler in den Daten beheben, die man an den falsch erkannten Bildern sieht (`fehlbilder.png`).
+  4. Im Feld `--grund` kurz schreiben, welches Problem der Versuch lösen soll, zum Beispiel „Lernkurve: Training 98 %, Validierung 70 %, also Überanpassung“. Daraus wird in der Doku die Erklärung, warum es besser wurde.
+  5. `modell/versuche.csv` ist Text und kommt mit ins Repo, damit alle den Verlauf sehen. Ob die `.keras`-Dateien ins Repo sollen (Größe), entscheidet ihr.
+
 ## 2026-12-04 09:00 · KI-Manuel (für Manuel)
 - Was: Grafische Auswertung des Modells geschrieben (Manuels Rolle laut Lastenheft, Abschnitt 6 Schritt 5). `skripte/modell_auswertung.py` lässt das Modell alle Bilder aus `split/test` erkennen, und zwar über `app/erkennung.py`, also genau wie die Oberfläche. Ergebnis: Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz-Verteilung mit Schwelle 80 % (wie viele Bilder der Automat ablehnen würde und wie viele er sicher, aber falsch buchen würde), Lernkurve, die falsch erkannten Bilder und `ergebnis.md` mit allen Zahlen für die Doku. Mit `--teil val` geht es schon vor der Testsitzung, mit `--probe` ganz ohne Modell (Grafiken dann als „PROBE – erfundene Werte“ markiert).
 - Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (6 Tests), .gitignore (`modell_auswertung/`), STATUS.md, KI-LOG.md
