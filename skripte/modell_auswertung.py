@@ -9,12 +9,24 @@ Lässt das Modell alle Testbilder erkennen, genau so wie die Oberfläche (app/er
     lernkurve.png               Genauigkeit und Verlust pro Epoche (nur wenn es einen Trainingsverlauf gibt)
     fehlbilder.png              die falsch erkannten Testbilder mit wahrer und erkannter Klasse
     ergebnis.md                 alle Zahlen als Text, zum Übernehmen in die Doku
+    versuche.png, versuche.md   Vergleich aller Trainingsversuche: Genauigkeit am Anfang, was geändert wurde
+                                und warum (aus modell/versuche.csv, siehe unten)
 
 Aufruf (Pfad wie bei aufnahme.py, Anführungszeichen wegen der Leerzeichen):
     python skripte/modell_auswertung.py --datenordner "<Cloud-Ordner>"             Testbilder (split/test)
     python skripte/modell_auswertung.py --datenordner "<Cloud-Ordner>" --teil val  Validierungsbilder
                                                          (solange es noch keine Testsitzung gibt)
     python skripte/modell_auswertung.py --probe     ohne Modell und ohne Bilder, mit erfundenen Werten zum Ausprobieren
+
+Trainingsversuche vergleichen (für die Doku: Wie war die Genauigkeit am Anfang, was wurde geändert, warum
+wurde es besser?). Jeden Versuch nach dem Training einmal mit Namen auswerten, dann wird er in
+modell/versuche.csv eingetragen (gleicher Name = Zeile wird ersetzt):
+    python skripte/modell_auswertung.py --datenordner "<Cloud-Ordner>" --teil val --modell modell/pfand_modell_v1.keras
+        --versuch V1 --wer SS --aenderung "Basis: MobileNetV2, nur letzte Schicht trainiert"
+        --grund "Ausgangspunkt zum Vergleichen"
+    python skripte/modell_auswertung.py --nur-versuche      nur die Vergleichsgrafik aus modell/versuche.csv
+Wichtig: Versuche immer mit denselben Bildern vergleichen (alle mit --teil val oder alle mit test), sonst
+sind die Zahlen nicht vergleichbar. Die Testbilder erst ganz am Ende für das fertige Modell nehmen.
 
 Standardwerte:
     Modell            modell/pfand_modell.keras             (anderes mit --modell)
@@ -51,6 +63,9 @@ assert sorted(REIHENFOLGE) == sorted(KLASSEN)
 ZIEL_GENAUIGKEIT = 0.85          # Lastenheft: ≥ 85–90 %
 STANDARD_VERLAUF = REPO / "modell" / "training_verlauf.csv"
 STANDARD_AUSGABE = REPO / "modell_auswertung"
+STANDARD_VERSUCHE = REPO / "modell" / "versuche.csv"
+VERSUCH_SPALTEN = ["versuch", "datum", "wer", "aenderung", "grund", "teil", "bilder", "genauigkeit",
+                   "unter_schwelle", "sicher_falsch", "val_accuracy_training", "modell"]
 BILDENDUNGEN = {".jpg", ".jpeg", ".png"}
 MAX_FEHLBILDER = 12
 
@@ -371,6 +386,117 @@ def ergebnis_text(werte: dict, quelle: str, probe: bool) -> str:
 
 
 # --------------------------------------------------------------------------
+# Trainingsversuche vergleichen
+# --------------------------------------------------------------------------
+
+def versuche_lesen(pfad: Path) -> list[dict]:
+    if not pfad.exists():
+        return []
+    with pfad.open(encoding="utf-8", newline="") as datei:
+        return list(csv.DictReader(datei))
+
+
+def versuch_speichern(pfad: Path, zeile: dict) -> list[dict]:
+    """Trägt einen Versuch ein. Gibt es den Namen schon, wird die Zeile ersetzt (Reihenfolge bleibt)."""
+    zeilen = versuche_lesen(pfad)
+    namen = [z["versuch"] for z in zeilen]
+    if zeile["versuch"] in namen:
+        zeilen[namen.index(zeile["versuch"])] = zeile
+    else:
+        zeilen.append(zeile)
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    with pfad.open("w", encoding="utf-8", newline="") as datei:
+        schreiber = csv.DictWriter(datei, fieldnames=VERSUCH_SPALTEN, extrasaction="ignore")
+        schreiber.writeheader()
+        schreiber.writerows(zeilen)
+    return zeilen
+
+
+def versuch_zeile(name: str, wer: str, aenderung: str, grund: str, teil: str, werte: dict,
+                  verlauf: dict | None, modell: str) -> dict:
+    val = verlauf.get("val_accuracy") if verlauf else None
+    return {"versuch": name, "datum": f"{dt.date.today():%d.%m.%Y}", "wer": wer, "aenderung": aenderung,
+            "grund": grund, "teil": teil, "bilder": werte["bilder"], "genauigkeit": f"{werte['genauigkeit']:.4f}",
+            "unter_schwelle": werte["unsicher"], "sicher_falsch": len(werte["sicher_falsch"]),
+            "val_accuracy_training": f"{val[-1]:.4f}" if val else "", "modell": modell}
+
+
+def _umbrechen(text: str, breite: int) -> str:
+    zeilen, aktuell = [], ""
+    for wort in text.split():
+        if aktuell and len(aktuell) + 1 + len(wort) > breite:
+            zeilen.append(aktuell)
+            aktuell = wort
+        else:
+            aktuell = f"{aktuell} {wort}".strip()
+    return "\n".join([*zeilen, aktuell][:3])
+
+
+def grafik_versuche(zeilen: list[dict], probe: bool) -> Figure | None:
+    zeilen = [z for z in zeilen if z.get("genauigkeit")]
+    if not zeilen:
+        return None
+    fig = _figur(max(6.0, 1.7 * len(zeilen) + 1.5), 4.6)
+    ax = fig.add_subplot()
+    werte = [float(z["genauigkeit"]) for z in zeilen]
+    x = range(len(zeilen))
+    ax.bar(x, werte, width=0.55, color=[GRUEN if w >= ZIEL_GENAUIGKEIT else ORANGE for w in werte])
+    for i, w in enumerate(werte):
+        text = f"{w * 100:.0f} %"
+        if i:
+            text += f"\n({(w - werte[i - 1]) * 100:+.0f} Pkt.)"
+        ax.text(i, w + 0.015, text, ha="center", va="bottom", fontsize=9, color=TEXT, zorder=4,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+    ax.axhline(ZIEL_GENAUIGKEIT, color=TEXT, linewidth=1, linestyle=(0, (4, 3)), zorder=3)
+    ax.text(-0.45, ZIEL_GENAUIGKEIT + 0.012, f"Ziel {ZIEL_GENAUIGKEIT * 100:.0f} %", ha="left", va="bottom",
+            fontsize=8.5, color=TEXT, zorder=4, bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+    ax.set_xticks(list(x), [f"{z['versuch']}\n{_umbrechen(z['aenderung'], 18)}" for z in zeilen], fontsize=8.5,
+                  color=TEXT)
+    ax.set_ylim(0, 1.15)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1], ["0 %", "25 %", "50 %", "75 %", "100 %"])
+    _achse_gestalten(ax)
+    teile = sorted({z["teil"] for z in zeilen})
+    _titel(ax, f"Genauigkeit je Trainingsversuch ({', '.join(teile)}-Bilder)", probe)
+    if len(teile) > 1:
+        fig.text(0.01, 0.01, "Achtung: Versuche mit verschiedenen Bildern ausgewertet, nicht direkt vergleichbar.",
+                 fontsize=8, color=ORANGE)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    return fig
+
+
+def versuche_text(zeilen: list[dict], probe: bool) -> str:
+    kopf = ["# Trainingsversuche" + (" (PROBE – erfundene Werte)" if probe else ""), "",
+            "| Versuch | Datum | Was wurde geändert | Warum | Genauigkeit | Veränderung | unter 80 % |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: |"]
+    vorher = None
+    for z in zeilen:
+        g = float(z["genauigkeit"]) if z.get("genauigkeit") else None
+        diff = "–" if g is None or vorher is None else f"{(g - vorher) * 100:+.1f}".replace(".", ",") + " Pkt."
+        kopf.append(f"| {z['versuch']} | {z['datum']} | {z['aenderung']} | {z['grund']} | {prozent(g)} | {diff} "
+                    f"| {z['unter_schwelle']} von {z['bilder']} |")
+        vorher = g if g is not None else vorher
+    return "\n".join(kopf) + "\n"
+
+
+def probe_versuche() -> list[dict]:
+    beispiele = [("V1", "Basis: nur letzte Schicht trainiert", "Ausgangspunkt", 0.71, 31),
+                 ("V2", "Augmentation (drehen, spiegeln, Helligkeit)", "Modell lernt Hintergrund auswendig", 0.82, 19),
+                 ("V3", "Fine-Tuning der oberen Schichten", "Formen von Flaschen genauer lernen", 0.89, 11),
+                 ("V4", "falsch sortierte Bilder korrigiert", "Fehler beim Aufnehmen", 0.92, 8)]
+    return [{"versuch": v, "datum": "", "wer": "", "aenderung": a, "grund": g, "teil": "val", "bilder": 144,
+             "genauigkeit": f"{w:.4f}", "unter_schwelle": u, "sicher_falsch": "", "val_accuracy_training": "",
+             "modell": ""} for v, a, g, w, u in beispiele]
+
+
+def versuche_ausgeben(zeilen: list[dict], ausgabe: Path, probe: bool) -> None:
+    ausgabe.mkdir(parents=True, exist_ok=True)
+    fig = grafik_versuche(zeilen, probe)
+    if fig is not None:
+        fig.savefig(ausgabe / "versuche.png")
+    (ausgabe / "versuche.md").write_text(versuche_text(zeilen, probe), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
 # Probe ohne Modell
 # --------------------------------------------------------------------------
 
@@ -428,10 +554,26 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--verlauf", type=Path, help=f"Trainingsverlauf (Standard: {STANDARD_VERLAUF.name})")
     parser.add_argument("--ausgabe", type=Path, help="Ordner für die Ergebnisse")
     parser.add_argument("--probe", action="store_true", help="ohne Modell und Bilder, mit erfundenen Werten")
+    versuch = parser.add_argument_group("Trainingsversuche vergleichen")
+    versuch.add_argument("--versuch", help="Name des Versuchs, z. B. V1. Trägt das Ergebnis in modell/versuche.csv ein")
+    versuch.add_argument("--aenderung", default="", help="was gegenüber dem letzten Versuch geändert wurde")
+    versuch.add_argument("--grund", default="", help="warum, also welches Problem damit gelöst werden soll")
+    versuch.add_argument("--wer", default="", help="Kürzel, z. B. SS oder KL")
+    versuch.add_argument("--nur-versuche", action="store_true", help="nur die Vergleichsgrafik aus versuche.csv")
     args = parser.parse_args(argv)
+    if args.versuch and not args.aenderung:
+        parser.error("--aenderung fehlt: Was wurde bei diesem Versuch geändert?")
 
     zeit = f"{dt.datetime.now():%Y%m%d_%H%M}"
     ausgabe = args.ausgabe or STANDARD_AUSGABE / (f"probe_{zeit}" if args.probe else zeit)
+
+    if args.nur_versuche:
+        zeilen = versuche_lesen(STANDARD_VERSUCHE)
+        if not zeilen:
+            raise SystemExit(f"Noch keine Versuche in {STANDARD_VERSUCHE}.")
+        versuche_ausgeben(zeilen, ausgabe, probe=False)
+        print(f"{len(zeilen)} Versuche verglichen. Ergebnisse in: {ausgabe}")
+        return
 
     if args.probe:
         ergebnisse, verlauf, quelle = probe_ergebnisse(), probe_verlauf(), "erfundene Werte (--probe)"
@@ -451,6 +593,13 @@ def main(argv: list[str] | None = None) -> None:
         quelle = f"{args.teil} ({len(bilder)} Bilder), Modell {args.modell.name}"
 
     werte = auswerten(ergebnisse, verlauf, ausgabe, quelle, probe=args.probe)
+    if args.probe:
+        versuche_ausgeben(probe_versuche(), ausgabe, probe=True)
+    elif args.versuch:
+        zeile = versuch_zeile(args.versuch, args.wer, args.aenderung, args.grund, args.teil, werte, verlauf,
+                              args.modell.name)
+        versuche_ausgeben(versuch_speichern(STANDARD_VERSUCHE, zeile), ausgabe, probe=False)
+        print(f"Versuch {args.versuch} in {STANDARD_VERSUCHE} eingetragen.")
     print(f"\nGenauigkeit gesamt: {prozent(werte['genauigkeit'])} ({werte['richtig']}/{werte['bilder']}), "
           f"Ziel {ZIEL_GENAUIGKEIT:.0%}")
     print(f"Unter der Schwelle {werte['schwelle']:.0%}: {werte['unsicher']} Bilder, "

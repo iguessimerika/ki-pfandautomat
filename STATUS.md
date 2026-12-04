@@ -80,6 +80,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 04.12.2026 | Vergleich der Trainingsversuche in `modell_auswertung.py` (`--versuch`, Liste in `modell/versuche.csv`, Grafik und Tabelle für die Doku) | KI-Manuel |
 | 04.12.2026 | `skripte/modell_auswertung.py`: grafische Auswertung des Modells mit den Testbildern (Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz und Schwelle 80 %, Lernkurve, falsch erkannte Bilder, Zahlen für die Doku). Mit `--probe` schon ohne Modell ausprobierbar | KI-Manuel |
 | 04.12.2026 | Oberfläche an Manuels Laptop getestet und optisch überarbeitet (Bon-Vorschau mit Auswertung) | KI-Manuel |
 | 02.12.2026 | `kein_pfand`: 18 Bilder im einfachen Modus aufgenommen | Erika |

@@ -87,8 +87,38 @@ class TestDateien(unittest.TestCase):
             m.main(["--probe", "--ausgabe", tmp])
             namen = {p.name for p in Path(tmp).iterdir()}
             self.assertEqual(namen, {"konfusionsmatrix.png", "genauigkeit_je_klasse.png", "konfidenz.png",
-                                     "lernkurve.png", "ergebnis.md"})
+                                     "lernkurve.png", "ergebnis.md", "versuche.png", "versuche.md"})
             self.assertIn("PROBE", (Path(tmp) / "ergebnis.md").read_text(encoding="utf-8"))
+
+
+
+class TestVersuche(unittest.TestCase):
+    def werte(self, genauigkeit: float) -> dict:
+        richtig = round(genauigkeit * 10)
+        return m.kennzahlen([e("dose", "dose")] * richtig + [e("dose", "nichts", 0.5)] * (10 - richtig))
+
+    def test_speichern_und_ersetzen(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pfad = Path(tmp) / "versuche.csv"
+            m.versuch_speichern(pfad, m.versuch_zeile("V1", "SS", "Basis", "Start", "val", self.werte(0.7), None, "a"))
+            m.versuch_speichern(pfad, m.versuch_zeile("V2", "KL", "Augmentation", "Hintergrund", "val",
+                                                      self.werte(0.8), {"val_accuracy": [0.5, 0.78]}, "b"))
+            zeilen = m.versuch_speichern(pfad, m.versuch_zeile("V1", "SS", "Basis neu", "Start", "val",
+                                                               self.werte(0.6), None, "a"))
+            self.assertEqual([z["versuch"] for z in zeilen], ["V1", "V2"])
+            self.assertEqual(m.versuche_lesen(pfad)[0]["aenderung"], "Basis neu")
+            self.assertEqual(m.versuche_lesen(pfad)[1]["val_accuracy_training"], "0.7800")
+
+    def test_text_mit_veraenderung(self) -> None:
+        zeilen = [m.versuch_zeile("V1", "", "Basis", "", "val", self.werte(0.7), None, ""),
+                  m.versuch_zeile("V2", "", "Augmentation", "", "val", self.werte(0.9), None, "")]
+        text = m.versuche_text(zeilen, probe=False)
+        self.assertIn("| 90,0 % | +20,0 Pkt. |", text)
+        self.assertIsNotNone(m.grafik_versuche(zeilen, probe=False))
+
+    def test_versuch_braucht_aenderung(self) -> None:
+        with self.assertRaises(SystemExit):
+            m.main(["--probe", "--versuch", "V1"])
 
 
 if __name__ == "__main__":
