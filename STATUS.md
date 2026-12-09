@@ -36,7 +36,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Klasse | Wer | Stand |
 | --- | --- | --- |
-| `dose` | Katharina Lutzky | **fertig: 143 von 136** (02.12.: 7 Dosen, 105 Bilder; 09.12.: 3 neue Dosen Warsteiner, Spezi Energy, Monster an 4 Plätzen, 36 Bilder; dazu 2 alte S01-Bilder) |
+| `dose` | Katharina Lutzky | **fertig: 143 von 136** (02.12.: 7 Dosen, 105 Bilder; 09.12.: 3 neue Dosen Warsteiner, Spezi Energy, Monster an 4 Plätzen, 36 Bilder; dazu 2 alte S01-Bilder; 11 Gegenstände, `aufteilung.py --trocken`: train 117, val 26, test 0) |
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
@@ -52,6 +52,16 @@ Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilu
 | Erika Rohrmeyer | ER | F01 Marios Trinkflasche, F02 Spüli, F03 Seife, F04 Tasse, F05 Handy |
 | Katharina Lutzky | KL | F01 Board Cleaner, F02 Sprühflasche, F03 Shaker, F04 Trinkflasche, F05 Tablet, F06 Eriks Flasche, F07 Marcus Flasche |
 | Sita Stojan | SS | F01 true fruits, F02 Trinkflasche, F03 Medikamentverpackung, F04 Deodose, F05 Etui |
+
+### Gegenstände `dose` (Katharina, KL)
+
+Alle diese Dosen sind im Training und dürfen nicht in die Testsitzung T. Für T andere Dosen nehmen (zurückgelegt: Red Bull Peach Edition).
+
+| Datum | Dosen |
+| --- | --- |
+| 25.11.2026 | 1 Dose (2 Bilder, Serie S1) |
+| 02.12.2026 | F01–F07 (15 Bilder je Dose, 5 Plätze): Red Bull Sugarfree Cherry 0,33 l, Uludağ Gazoz 0,33 l, Red Bull Sugarfree 0,25 l, Sprite 0,33 l, rosa Dose mit „J“-Logo 0,33 l, Monster Ultra weiß 0,5 l, Coca-Cola 0,33 l |
+| 09.12.2026 | F01 Warsteiner (gold, 0,5 l), F02 Spezi Energy (schwarz), F03 Monster Energy (orange); je 12 Bilder, 4 Plätze |
 
 ### Plätze `nichts` (03.12. und 09.12.2026)
 
@@ -81,7 +91,8 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 | Datum | Was | Wer |
 | --- | --- | --- |
 | 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
-| 09.12.2026 | `dose` fertig: 36 neue Bilder mit 3 neuen Dosen an 4 Plätzen, zusammen 143 | Katharina, Manuel |
+| 09.12.2026 | `dose` fertig: 36 Bilder mit 3 neuen Dosen (Warsteiner, Spezi Energy, Monster orange) an 4 Plätzen, zusammen 143 von 136 | Katharina, Manuel |
+| 02.12.2026 | `dose`: 105 Bilder mit 7 Dosen an 5 Plätzen, Nummern nach vergessenem `n` per Skript korrigiert | Katharina, KI-Katha |
 | 04.12.2026 | Vergleich der Trainingsversuche in `modell_auswertung.py` (`--versuch`, Liste in `modell/versuche.csv`, Grafik und Tabelle für die Doku) | KI-Manuel |
 | 04.12.2026 | `skripte/modell_auswertung.py`: grafische Auswertung des Modells mit den Testbildern (Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz und Schwelle 80 %, Lernkurve, falsch erkannte Bilder, Zahlen für die Doku). Mit `--probe` schon ohne Modell ausprobierbar | KI-Manuel |
 | 04.12.2026 | Oberfläche an Manuels Laptop getestet und optisch überarbeitet (Bon-Vorschau mit Auswertung) | KI-Manuel |
