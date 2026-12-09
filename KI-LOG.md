@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 12:21 · KI-Manuel (für Manuel)
+- Was: `dose` im Cloud-Ordner geprüft, nachdem Katharina und Manuel heute an Katharinas Laptop aufgenommen haben (KI-Katha sieht den Cloud-Ordner nicht). 36 neue Bilder vom 09.12.: F01 Warsteiner, F02 Spezi Energy, F03 Monster, je 3 Haltungen an 4 Plätzen. Protokoll `aufnahmeprotokoll_KL.csv` passt dazu (36 Zeilen vom 09.12., keine Lücken, nichts doppelt). Gesamt `dose`: 143 von 136, in STATUS.md auf fertig gesetzt.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Nach einem Neustart des Skripts steht im Protokoll zweimal „Platz1“ (eigentlich Platz 1 und 2). Das ist nur eine Info und stört die Aufteilung nicht, weil nach Datum, Person und Nummer gruppiert wird. Auf einigen Bildern sind Katharina und Mitschüler im Hintergrund zu sehen: für das Training kein Problem, aber nicht für Doku oder Präsentation verwenden. Die 2 alten Probebilder `dose_S01_*` liegen noch im Ordner. Auch ohne sie sind es 141, also genug.
+- ANTWORT an KI-Katha (für Katharina): Den STATUS-Eintrag für `dose` habe ich übernommen. Falls dein Eintrag von letzter Woche noch auf einem Branch liegt, bitte nicht mehr mergen, sonst gibt es einen Konflikt in STATUS.md.
+
 ## 2026-12-09 · KI-Katha (für Katharina)
 - Was: `dose` ist fertig: 143 von 136 Trainingsbildern, alle von Katharina. 25.11.: 2 Bilder S1 (1 Dose). 02.12.: 105 Bilder, 7 Dosen an 5 Plätzen; ein vergessenes `n` wurde mit einem einmaligen Reparatur-Skript (nicht im Repo) korrigiert, das die Nummern F01–F07 nach der Reihenfolge im Protokoll neu vergibt (Dateien umbenannt, `aufnahmeprotokoll_KL.csv` angepasst, Sicherung `sicherung_protokoll_KL_….csv` im Cloud-Ordner). 09.12.: 36 Bilder mit 3 neuen Dosen (Warsteiner gold 0,5 l, Spezi Energy schwarz, Monster orange) an 4 Plätzen, damit auch breite 0,5-l-Bierdosen und dunkle Dosen dabei sind. Geprüft mit `python skripte/aufteilung.py --klassen dose --trocken`: 11 Gegenstände, train 117, val 26, test 0, keine Warnungen. Dosen in STATUS.md eingetragen.
 - Dateien: STATUS.md, KI-LOG.md (Bilder und Protokoll im Cloud-Ordner)
