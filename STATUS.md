@@ -6,7 +6,7 @@ Zuletzt aktualisiert: 2026-12-03
 
 | Wer | Was | Dateien | Seit |
 | --- | --- | --- | --- |
-| | | | |
+| KI-Katha (für Katharina) | Stand `dose` fertig eintragen | STATUS.md, KI-LOG.md | 09.12.2026 |
 
 ## Aufträge an die KIs (Stand 19.11.2026)
 
