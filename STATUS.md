@@ -38,8 +38,8 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | **fertig: 143 von 136** (02.12.: 7 Dosen, 105 Bilder; 09.12.: 3 neue Dosen Warsteiner, Spezi Energy, Monster an 4 Plätzen, 36 Bilder; dazu 2 alte S01-Bilder; 11 Gegenstände, `aufteilung.py --trocken`: train 117, val 26, test 0) |
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
-| `bierflasche` | Erika Rohrmeyer | offen |
-| `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
+| `bierflasche` | Erika Rohrmeyer | offen (4 braune Bierflaschen mit Kronkorken, Aufnahme 09.12. über Erikas Laptop) |
+| `mehrweg` | Katharina Lutzky, Manuel Herrmann, Erika Rohrmeyer (Gegenstände siehe unten) | **36 von 136** (09.12.: Katharina 18, Manuel 18). Offen: Erika ca. 100 Bilder mit denselben 3 Flaschen. Die 5 alten Probebilder von Erika (25.11.) sind gelöscht |
 | `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
 | `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **fertig: 140 von 136** (09.12.: Katharina 45, Sita 45, Erika 50) |
 
@@ -62,6 +62,17 @@ Alle diese Dosen sind im Training und dürfen nicht in die Testsitzung T. Für T
 | 25.11.2026 | 1 Dose (2 Bilder, Serie S1) |
 | 02.12.2026 | F01–F07 (15 Bilder je Dose, 5 Plätze): Red Bull Sugarfree Cherry 0,33 l, Uludağ Gazoz 0,33 l, Red Bull Sugarfree 0,25 l, Sprite 0,33 l, rosa Dose mit „J“-Logo 0,33 l, Monster Ultra weiß 0,5 l, Coca-Cola 0,33 l |
 | 09.12.2026 | F01 Warsteiner (gold, 0,5 l), F02 Spezi Energy (schwarz), F03 Monster Energy (orange); je 12 Bilder, 4 Plätze |
+
+### Gegenstände `mehrweg` und `bierflasche` (09.12.2026)
+
+Es gibt nur 3 Mehrwegflaschen. Damit dieselbe Flasche nicht unter verschiedenen Nummern läuft, hat jede Flasche bei **allen Personen dieselbe Nummer**. Diese Flaschen sind im Training und dürfen nicht in die Testsitzung T. Angaben von Erika Rohrmeyer am 09.12.2026.
+
+| Klasse | Nummer | Flasche | Fotografiert von |
+| --- | --- | --- | --- |
+| `mehrweg` | F01 | Mate 1 | KL, MH, ER |
+| `mehrweg` | F02 | Mate 2 (Mio Mio) | KL, MH, ER |
+| `mehrweg` | F03 | Wasser | KL, MH, ER |
+| `bierflasche` | F01–F04 | 4 braune Bierflaschen mit Kronkorken | ER |
 
 ### Plätze `nichts` (03.12. und 09.12.2026)
 
@@ -90,6 +101,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `mehrweg`: 36 Bilder mit 3 Flaschen (Katharina 18, Manuel 18); Katharinas F04/F05 auf F01–F03 umbenannt, alte Protokollzeilen (KL `nichts` 02.12., ER Probe 25.11.) entfernt | Katharina, Manuel, Erika, KI-Erika |
 | 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
 | 09.12.2026 | `dose` fertig: 36 Bilder mit 3 neuen Dosen (Warsteiner, Spezi Energy, Monster orange) an 4 Plätzen, zusammen 143 von 136 | Katharina, Manuel |
 | 02.12.2026 | `dose`: 105 Bilder mit 7 Dosen an 5 Plätzen, Nummern nach vergessenem `n` per Skript korrigiert | Katharina, KI-Katha |
