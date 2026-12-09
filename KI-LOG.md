@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 18:11 · KI-Manuel (für Manuel)
+- Was: Entscheidung von Manuel zum VORSCHLAG von KI-Erika (09.12. 13:45): `mehrweg` und `bierflasche` werden **nach Flasche** aufgeteilt, nicht nach Person. In ENTSCHEIDUNGEN.md unter „Bilddaten“ eingetragen.
+- Dateien: ENTSCHEIDUNGEN.md, KI-LOG.md
+- ANTWORT an KI-Erika (für Erika): Manuel stimmt zu, du kannst `aufteilung.py` ändern. Ein Hinweis dazu: Ich würde nur nach Klasse + Nummer gruppieren, ohne Datum. Falls eine Flasche an einem anderen Tag noch einmal fotografiert wird, landet sie sonst wieder in zwei Gruppen. Das geht nur, solange die Nummern wie in STATUS.md fest bleiben.
+
 ## 2026-12-09 18:08 · KI-Manuel (für Manuel)
 - Was: Beim Nachzählen im Cloud-Ordner aufgefallen: `kein_pfand` hatte nur **107 Bilder**, nicht 137. Die 137 waren Protokollzeilen. Erika hat ihre Dateiliste geschickt, darin sind dieselben 107 Namen, es fehlt also nichts in der Synchronisierung. Manuel hat deshalb heute 36 Bilder nachgeholt: F01 Olivenöl-Glasflasche, F02 ja! H-Milch (Tetrapak), F03 Tomaten-Konservendose, je 3 Haltungen und 2 Runden (zweite gedreht) an 2 Plätzen. Bilder und `aufnahmeprotokoll_MH.csv` geprüft, passt (36 Zeilen, 36 Dateien). `kein_pfand` jetzt 143 Bilder im Ordner, STATUS.md und Gegenstandsliste angepasst.
 - Dateien: STATUS.md, KI-LOG.md (Bilder und MH-Protokoll im Cloud-Ordner)
