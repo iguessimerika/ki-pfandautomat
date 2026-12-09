@@ -41,7 +41,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
 | `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
-| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **60 von 136** (03.12.: Katharina 45, Sita 15; alte Bilder vorher gelöscht). Offen: Sita 6 Plätze, Erika 10 Plätze |
+| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **fertig: 140 von 136** (09.12.: Katharina 45, Sita 45, Erika 50) |
 
 ### Gegenstände `kein_pfand` (03.12.2026)
 
@@ -63,15 +63,15 @@ Alle diese Dosen sind im Training und dürfen nicht in die Testsitzung T. Für T
 | 02.12.2026 | F01–F07 (15 Bilder je Dose, 5 Plätze): Red Bull Sugarfree Cherry 0,33 l, Uludağ Gazoz 0,33 l, Red Bull Sugarfree 0,25 l, Sprite 0,33 l, rosa Dose mit „J“-Logo 0,33 l, Monster Ultra weiß 0,5 l, Coca-Cola 0,33 l |
 | 09.12.2026 | F01 Warsteiner (gold, 0,5 l), F02 Spezi Energy (schwarz), F03 Monster Energy (orange); je 12 Bilder, 4 Plätze |
 
-### Plätze `nichts` (03.12.2026)
+### Plätze `nichts` (03.12. und 09.12.2026)
 
-Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Training, für die Testsitzung T andere Räume nehmen. Angaben von Erika Rohrmeyer am 03.12.2026.
+Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Training, für die Testsitzung T andere Räume nehmen. Angaben von Erika Rohrmeyer am 03.12. und 09.12.2026. Eindeutig ist ein Platz über Datum + Person + Nummer.
 
-| Person | Kürzel | Plätze (Nummer am 03.12.) |
+| Person | Kürzel | Plätze (Datum: Nummer) |
 | --- | --- | --- |
-| Katharina Lutzky | KL | U01 Pinnwand im Klassenzimmer, U02 Beamerwand im Klassenzimmer, U03 vor dem Schrank / Feuerlöscher im Klassenzimmer, U04 Tür vom Klassenzimmer, U05 Fenster vom Klassenzimmer, U06 blaue Spinde im Flur, U07 orangener Glaskasten im Flur, U08 Pinnwand im Flur, U09 rote Schränke gegenüber von den Toiletten |
-| Sita Stojan | SS | U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik |
-| Erika Rohrmeyer | ER | noch offen |
+| Katharina Lutzky | KL | 03.12.: U01 Pinnwand im Klassenzimmer, U02 Beamerwand im Klassenzimmer, U03 vor dem Schrank / Feuerlöscher im Klassenzimmer, U04 Tür vom Klassenzimmer, U05 Fenster vom Klassenzimmer, U06 blaue Spinde im Flur, U07 orangener Glaskasten im Flur, U08 Pinnwand im Flur, U09 rote Schränke gegenüber von den Toiletten |
+| Sita Stojan | SS | 03.12.: U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik · 09.12.: U05 Exit-Schild bei Raum 124, U06 Pinnwand bei Tür zum Treppenhaus, U07 Bild vor Cafeteria, U08 Glastür Cafeteria, U09 Bild Vitrine Treppenhaus, U10 Klo bei Treppenhaus (Raucherschild) |
+| Erika Rohrmeyer | ER | 09.12.: U01 Bau-Drauf-Plakat bei Raum 122, U02 Bauplan bei Raum 121, U03 vor Raum 122a (Stühle), U04 Briefkasten-Ecke vor Lehrerzimmer, U05 Büchertisch vor Sekretariat, U06 Treppenhaus Lehrerzimmer-Seite, U07 „Ausdruck der Woche“-Tafel im Klassenzimmer, U08 Wand Sekretariat, U09 Aufzug Treppenhaus Lehrerzimmer-Seite, U10 Fenster Treppenhaus Lehrerzimmer-Seite |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -90,6 +90,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
 | 09.12.2026 | `dose` fertig: 36 Bilder mit 3 neuen Dosen (Warsteiner, Spezi Energy, Monster orange) an 4 Plätzen, zusammen 143 von 136 | Katharina, Manuel |
 | 02.12.2026 | `dose`: 105 Bilder mit 7 Dosen an 5 Plätzen, Nummern nach vergessenem `n` per Skript korrigiert | Katharina, KI-Katha |
 | 04.12.2026 | Vergleich der Trainingsversuche in `modell_auswertung.py` (`--versuch`, Liste in `modell/versuche.csv`, Grafik und Tabelle für die Doku) | KI-Manuel |
