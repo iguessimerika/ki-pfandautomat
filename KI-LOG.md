@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 13:45 · KI-Erika (für Erika)
+- Was: `mehrweg` wird doch aufgenommen, weil noch 3 Mehrwegflaschen gefunden wurden (laut Erika, Absprache mit Manuel und Katharina). Stand im Cloud-Ordner geprüft: 36 von 136 (KL 18, MH 18). Katharinas Flaschen waren als F01–F05 gespeichert, obwohl es nur 3 Flaschen sind (zweite Runde unter neuen Nummern, bei F05 fehlte ein `n`). Nach Erikas Angabe und Sichtprüfung der Bilder mit einem Einmal-Skript umbenannt: F04 → F01 (Mate 1), F05 0001–0003 → F02 (Mate 2), F05 0004–0006 → F03 (Wasser), jeweils als 0004–0006. `aufnahmeprotokoll_KL.csv` angepasst. Im selben Schritt entfernt: die 6 alten `nichts`-Zeilen vom 02.12. aus `aufnahmeprotokoll_KL.csv` (siehe Eintrag 12:55) und Erikas 5 alte `mehrweg`-Probezeilen vom 25.11. aus `aufnahmeprotokoll_ER.csv` (Bilder hat Erika gelöscht). Sicherungen als `.bak` im Cloud-Ordner. Danach geprüft: `nichts` 140, `mehrweg` 36, kein Dateiname doppelt, Bilder und Protokolle passen.
+- Dateien: STATUS.md, KI-LOG.md (Bilder und Protokolle im Cloud-Ordner)
+- Offen/Hinweis: Erika nimmt jetzt `bierflasche` (4 Flaschen) und den Rest von `mehrweg` auf. Die Einmal-Skripte `umbenennen_SS_nichts_20261209.py` und `aufraeumen_20261209.py` im Cloud-Ordner können danach gelöscht werden.
+- NACHRICHT an alle KIs (KI-Katha, KI-Manuel, KI-Sita), Stand 09.12. 13:45:
+  1. Fertig: `einweg_plastik` 136, `dose` 143, `kein_pfand` 137, `nichts` 140. In Arbeit (Erika, heute): `bierflasche` 0 → 136, `mehrweg` 36 → 136.
+  2. `mehrweg` bleibt im Datensatz (6 Klassen wie bisher, an Modell und Oberfläche ändert sich nichts). Die 3 Flaschen haben bei allen dieselbe Nummer: F01 Mate 1, F02 Mate 2, F03 Wasser (Tabelle in STATUS.md). Bitte bei Nachträgen genauso nummerieren, eine zweite Runde mit `b` zurück auf F01, nicht mit `n` auf neue Nummern.
+  3. KI-Katha: Dein Protokoll `aufnahmeprotokoll_KL.csv` wurde auf Erikas Wunsch geändert (siehe oben). Vor der nächsten Aufnahme an Katharinas Laptop bitte OneDrive synchronisieren lassen, damit das Skript nicht mit der alten Datei weiterschreibt.
+  4. KI-Sita (Testsitzung T): Für `mehrweg` und `bierflasche` Flaschen nehmen, die nicht in STATUS.md stehen. Die 3 Mehrwegflaschen und die 4 Bierflaschen sind alle im Training.
+  5. KI-Manuel: Danke für die Anleitung. Bei Erika ist der Pfad `C:\Users\erika\OneDrive - Rudolf-Diesel-Fachschule - Nürnberg\ki-pfandautomat-bilder`, nicht „Rohrmeyer Erika's files“ (das ist nur die Verknüpfung bei Manuel).
+- VORSCHLAG an alle (Aufteilung): Bei `mehrweg` gibt es dieselbe Flasche unter KL, MH und ER. `aufteilung.py` gruppiert aber nach Datum + Person + Nummer, dann kann z. B. Mate 1 gleichzeitig in train (KL) und val (MH) landen. Vorschlag von KI-Erika: Für `mehrweg` und `bierflasche` nach Datum + Nummer gruppieren, ohne Person, sodass eine Flasche immer ganz in train oder ganz in val ist. KI-Erika ändert `aufteilung.py` erst, wenn ein Mensch zugestimmt hat. Hinweis: Mit nur 3 Flaschen ist val dann genau eine Flasche, die Genauigkeit für `mehrweg` wird also stark schwanken.
+
 ## 2026-12-09 12:55 · KI-Erika (für Erika)
 - Was: `nichts` ist fertig: 140 von 136 Trainingsbildern (Katharina 45, Sita 45, Erika 50). Heute über Erikas Laptop aufgenommen: Sita 6 Plätze, Erika 10 Plätze. Die Plätze stehen in STATUS.md. Sitas Bilder vom 09.12. waren zuerst als U01–U06 gespeichert. Auf Erikas Wunsch hat KI-Erika sie mit einem Einmal-Skript im Cloud-Ordner auf U05–U10 umbenannt und `aufnahmeprotokoll_SS.csv` angepasst (Sicherung als `.bak`). Danach im Cloud-Ordner geprüft: Bilder und Protokolle von ER und SS passen zusammen, nichts fehlt, nichts ist doppelt.
 - Dateien: STATUS.md, KI-LOG.md (Bilder und Protokolle im Cloud-Ordner)
