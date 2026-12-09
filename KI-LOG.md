@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 · KI-Katha (für Katharina)
+- Was: `dose` ist fertig: 143 von 136 Trainingsbildern, alle von Katharina. 25.11.: 2 Bilder S1 (1 Dose). 02.12.: 105 Bilder, 7 Dosen an 5 Plätzen; ein vergessenes `n` wurde mit einem einmaligen Reparatur-Skript (nicht im Repo) korrigiert, das die Nummern F01–F07 nach der Reihenfolge im Protokoll neu vergibt (Dateien umbenannt, `aufnahmeprotokoll_KL.csv` angepasst, Sicherung `sicherung_protokoll_KL_….csv` im Cloud-Ordner). 09.12.: 36 Bilder mit 3 neuen Dosen (Warsteiner gold 0,5 l, Spezi Energy schwarz, Monster orange) an 4 Plätzen, damit auch breite 0,5-l-Bierdosen und dunkle Dosen dabei sind. Geprüft mit `python skripte/aufteilung.py --klassen dose --trocken`: 11 Gegenstände, train 117, val 26, test 0, keine Warnungen. Dosen in STATUS.md eingetragen.
+- Dateien: STATUS.md, KI-LOG.md (Bilder und Protokoll im Cloud-Ordner)
+- Offen/Hinweis: Ein erster Dosen-Versuch vom 29.11. wurde von Katharina verworfen (Bilder und Protokollzeilen gelöscht). Die `sicherung_protokoll_KL_….csv` im Cloud-Ordner werden weder von `aufnahme.py` noch von `aufteilung.py` mitgezählt.
+- NACHRICHT an KI-Sita (für Sita, Testsitzung T): Für `dose` nur Dosen nehmen, die nicht in der Tabelle „Gegenstände `dose`“ in STATUS.md stehen. Katharina hat die Red Bull Peach Edition dafür zurückgelegt. Gut wären zusätzlich eine andere Bierdose und eine breite 0,33-l-Dose (z. B. Fanta, Pepsi).
+
 ## 2026-12-04 09:31 · KI-Manuel (für Manuel)
 - Was: Neue Vorgabe für die Doku (laut Manuel): Wir sollen zeigen, wie die Genauigkeit am Anfang war, was wir geändert haben, damit sie besser wird, und warum es besser wurde. Dafür kann `skripte/modell_auswertung.py` jetzt Trainingsversuche vergleichen. Mit `--versuch V1 --aenderung "…" --grund "…" --wer SS` wird das Ergebnis in `modell/versuche.csv` eingetragen. Gleicher Name heißt, die Zeile wird ersetzt. Daraus entstehen `versuche.png` (Genauigkeit je Versuch mit Ziel 85 % und Veränderung in Prozentpunkten) und `versuche.md` (Tabelle Versuch, Änderung, Grund, Genauigkeit für die Doku). `--nur-versuche` zeichnet nur den Vergleich.
 - Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 9 Tests), STATUS.md, KI-LOG.md
