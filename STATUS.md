@@ -40,7 +40,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen (4 braune Bierflaschen mit Kronkorken, Aufnahme 09.12. über Erikas Laptop) |
 | `mehrweg` | Katharina Lutzky, Manuel Herrmann, Erika Rohrmeyer (Gegenstände siehe unten) | **36 von 136** (09.12.: Katharina 18, Manuel 18). Offen: Erika ca. 100 Bilder mit denselben 3 Flaschen. Die 5 alten Probebilder von Erika (25.11.) sind gelöscht |
-| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
+| `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop, Manuel Herrmann am 09.12. (Gegenstände siehe unten) | **fertig: 143 Bilder im Ordner** (107 vom 03.12., 36 von Manuel am 09.12.). Achtung: Die Protokolle ER und KL enthalten noch 30 Zeilen ohne Bild (zählen 167), Bereinigung siehe KI-LOG 09.12. |
 | `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **fertig: 140 von 136** (09.12.: Katharina 45, Sita 45, Erika 50) |
 
 ### Gegenstände `kein_pfand` (03.12.2026)
@@ -52,6 +52,7 @@ Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilu
 | Erika Rohrmeyer | ER | F01 Marios Trinkflasche, F02 Spüli, F03 Seife, F04 Tasse, F05 Handy |
 | Katharina Lutzky | KL | F01 Board Cleaner, F02 Sprühflasche, F03 Shaker, F04 Trinkflasche, F05 Tablet, F06 Eriks Flasche, F07 Marcus Flasche |
 | Sita Stojan | SS | F01 true fruits, F02 Trinkflasche, F03 Medikamentverpackung, F04 Deodose, F05 Etui |
+| Manuel Herrmann (09.12.) | MH | F01 Olivenöl-Glasflasche, F02 ja! H-Milch (Tetrapak), F03 Tomaten-Konservendose |
 
 ### Gegenstände `dose` (Katharina, KL)
 
@@ -101,6 +102,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `kein_pfand`: 36 Bilder mit 3 neuen Gegenständen (Olivenöl, Tetrapak, Konservendose) an 2 Plätzen, jetzt 143 Bilder im Ordner | Manuel |
 | 09.12.2026 | `mehrweg`: 36 Bilder mit 3 Flaschen (Katharina 18, Manuel 18); Katharinas F04/F05 auf F01–F03 umbenannt, alte Protokollzeilen (KL `nichts` 02.12., ER Probe 25.11.) entfernt | Katharina, Manuel, Erika, KI-Erika |
 | 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
 | 09.12.2026 | `dose` fertig: 36 Bilder mit 3 neuen Dosen (Warsteiner, Spezi Energy, Monster orange) an 4 Plätzen, zusammen 143 von 136 | Katharina, Manuel |
