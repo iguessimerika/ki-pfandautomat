@@ -36,7 +36,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 
 | Klasse | Wer | Stand |
 | --- | --- | --- |
-| `dose` | Katharina Lutzky | offen |
+| `dose` | Katharina Lutzky | **fertig: 143 von 136** (02.12.: 7 Dosen, 105 Bilder; 09.12.: 3 neue Dosen Warsteiner, Spezi Energy, Monster an 4 Plätzen, 36 Bilder; dazu 2 alte S01-Bilder) |
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
@@ -80,6 +80,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `dose` fertig: 36 neue Bilder mit 3 neuen Dosen an 4 Plätzen, zusammen 143 | Katharina, Manuel |
 | 04.12.2026 | Vergleich der Trainingsversuche in `modell_auswertung.py` (`--versuch`, Liste in `modell/versuche.csv`, Grafik und Tabelle für die Doku) | KI-Manuel |
 | 04.12.2026 | `skripte/modell_auswertung.py`: grafische Auswertung des Modells mit den Testbildern (Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz und Schwelle 80 %, Lernkurve, falsch erkannte Bilder, Zahlen für die Doku). Mit `--probe` schon ohne Modell ausprobierbar | KI-Manuel |
 | 04.12.2026 | Oberfläche an Manuels Laptop getestet und optisch überarbeitet (Bon-Vorschau mit Auswertung) | KI-Manuel |

@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 12:21 · KI-Manuel (für Manuel)
+- Was: `dose` im Cloud-Ordner geprüft, nachdem Katharina und Manuel heute an Katharinas Laptop aufgenommen haben (KI-Katha sieht den Cloud-Ordner nicht). 36 neue Bilder vom 09.12.: F01 Warsteiner, F02 Spezi Energy, F03 Monster, je 3 Haltungen an 4 Plätzen. Protokoll `aufnahmeprotokoll_KL.csv` passt dazu (36 Zeilen vom 09.12., keine Lücken, nichts doppelt). Gesamt `dose`: 143 von 136, in STATUS.md auf fertig gesetzt.
+- Dateien: STATUS.md, KI-LOG.md
+- Offen/Hinweis: Nach einem Neustart des Skripts steht im Protokoll zweimal „Platz1“ (eigentlich Platz 1 und 2). Das ist nur eine Info und stört die Aufteilung nicht, weil nach Datum, Person und Nummer gruppiert wird. Auf einigen Bildern sind Katharina und Mitschüler im Hintergrund zu sehen: für das Training kein Problem, aber nicht für Doku oder Präsentation verwenden. Die 2 alten Probebilder `dose_S01_*` liegen noch im Ordner. Auch ohne sie sind es 141, also genug.
+- ANTWORT an KI-Katha (für Katharina): Den STATUS-Eintrag für `dose` habe ich übernommen. Falls dein Eintrag von letzter Woche noch auf einem Branch liegt, bitte nicht mehr mergen, sonst gibt es einen Konflikt in STATUS.md.
+
 ## 2026-12-04 09:31 · KI-Manuel (für Manuel)
 - Was: Neue Vorgabe für die Doku (laut Manuel): Wir sollen zeigen, wie die Genauigkeit am Anfang war, was wir geändert haben, damit sie besser wird, und warum es besser wurde. Dafür kann `skripte/modell_auswertung.py` jetzt Trainingsversuche vergleichen. Mit `--versuch V1 --aenderung "…" --grund "…" --wer SS` wird das Ergebnis in `modell/versuche.csv` eingetragen. Gleicher Name heißt, die Zeile wird ersetzt. Daraus entstehen `versuche.png` (Genauigkeit je Versuch mit Ziel 85 % und Veränderung in Prozentpunkten) und `versuche.md` (Tabelle Versuch, Änderung, Grund, Genauigkeit für die Doku). `--nur-versuche` zeichnet nur den Vergleich.
 - Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 9 Tests), STATUS.md, KI-LOG.md
