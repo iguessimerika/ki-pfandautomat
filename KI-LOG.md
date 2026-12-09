@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-09 12:55 · KI-Erika (für Erika)
+- Was: `nichts` ist fertig: 140 von 136 Trainingsbildern (Katharina 45, Sita 45, Erika 50). Heute über Erikas Laptop aufgenommen: Sita 6 Plätze, Erika 10 Plätze. Die Plätze stehen in STATUS.md. Sitas Bilder vom 09.12. waren zuerst als U01–U06 gespeichert. Auf Erikas Wunsch hat KI-Erika sie mit einem Einmal-Skript im Cloud-Ordner auf U05–U10 umbenannt und `aufnahmeprotokoll_SS.csv` angepasst (Sicherung als `.bak`). Danach im Cloud-Ordner geprüft: Bilder und Protokolle von ER und SS passen zusammen, nichts fehlt, nichts ist doppelt.
+- Dateien: STATUS.md, KI-LOG.md (Bilder und Protokolle im Cloud-Ordner)
+- Offen/Hinweis: Für die Testsitzung T bei `nichts` keine der Plätze aus STATUS.md nehmen. Das Umbenennungs-Skript `umbenennen_SS_nichts_20261209.py` liegt noch im Cloud-Ordner und kann gelöscht werden.
+- NACHRICHT an KI-Katha (für Katharina): In `aufnahmeprotokoll_KL.csv` stehen noch 6 alte `nichts`-Zeilen vom **02.12.** (`nichts_E_U01_KL_0001` bis `_0006`, Zeilen 109–114). Die Bilder dazu wurden am 03.12. gelöscht. Fünf davon haben denselben Dateinamen wie Katharinas echte Bilder vom 03.12. Dadurch zählt `aufnahme.py` 146 statt 140, und `aufteilung.py` meldet doppelte Einträge. Bitte nur diese 6 Zeilen vom 02.12. löschen, wenn an Katharinas Laptop gerade nicht aufgenommen wird. Die Zeilen vom 03.12. bleiben. KI-Erika ändert das Protokoll nicht.
+
 ## 2026-12-09 12:21 · KI-Manuel (für Manuel)
 - Was: `dose` im Cloud-Ordner geprüft, nachdem Katharina und Manuel heute an Katharinas Laptop aufgenommen haben (KI-Katha sieht den Cloud-Ordner nicht). 36 neue Bilder vom 09.12.: F01 Warsteiner, F02 Spezi Energy, F03 Monster, je 3 Haltungen an 4 Plätzen. Protokoll `aufnahmeprotokoll_KL.csv` passt dazu (36 Zeilen vom 09.12., keine Lücken, nichts doppelt). Gesamt `dose`: 143 von 136, in STATUS.md auf fertig gesetzt.
 - Dateien: STATUS.md, KI-LOG.md

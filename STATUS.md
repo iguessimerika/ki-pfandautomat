@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-12-03
+Zuletzt aktualisiert: 2026-12-09
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
@@ -41,7 +41,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | `bierflasche` | Erika Rohrmeyer | offen |
 | `mehrweg` | Erika Rohrmeyer | offen (die 20 Bilder S1 waren der Probelauf, gelöscht) |
 | `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop (Gegenstände siehe unten) | **fertig: 137 von 136** (03.12., laut Erika) |
-| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **60 von 136** (03.12.: Katharina 45, Sita 15; alte Bilder vorher gelöscht). Offen: Sita 6 Plätze, Erika 10 Plätze |
+| `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **fertig: 140 von 136** (09.12.: Katharina 45, Sita 45, Erika 50) |
 
 ### Gegenstände `kein_pfand` (03.12.2026)
 
@@ -53,15 +53,15 @@ Jeder Gegenstand wird nur unter einem Kürzel fotografiert (Gruppen in `aufteilu
 | Katharina Lutzky | KL | F01 Board Cleaner, F02 Sprühflasche, F03 Shaker, F04 Trinkflasche, F05 Tablet, F06 Eriks Flasche, F07 Marcus Flasche |
 | Sita Stojan | SS | F01 true fruits, F02 Trinkflasche, F03 Medikamentverpackung, F04 Deodose, F05 Etui |
 
-### Plätze `nichts` (03.12.2026)
+### Plätze `nichts` (03.12. und 09.12.2026)
 
-Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Training, für die Testsitzung T andere Räume nehmen. Angaben von Erika Rohrmeyer am 03.12.2026.
+Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Training, für die Testsitzung T andere Räume nehmen. Angaben von Erika Rohrmeyer am 03.12. und 09.12.2026. Eindeutig ist ein Platz über Datum + Person + Nummer.
 
-| Person | Kürzel | Plätze (Nummer am 03.12.) |
+| Person | Kürzel | Plätze (Datum: Nummer) |
 | --- | --- | --- |
-| Katharina Lutzky | KL | U01 Pinnwand im Klassenzimmer, U02 Beamerwand im Klassenzimmer, U03 vor dem Schrank / Feuerlöscher im Klassenzimmer, U04 Tür vom Klassenzimmer, U05 Fenster vom Klassenzimmer, U06 blaue Spinde im Flur, U07 orangener Glaskasten im Flur, U08 Pinnwand im Flur, U09 rote Schränke gegenüber von den Toiletten |
-| Sita Stojan | SS | U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik |
-| Erika Rohrmeyer | ER | noch offen |
+| Katharina Lutzky | KL | 03.12.: U01 Pinnwand im Klassenzimmer, U02 Beamerwand im Klassenzimmer, U03 vor dem Schrank / Feuerlöscher im Klassenzimmer, U04 Tür vom Klassenzimmer, U05 Fenster vom Klassenzimmer, U06 blaue Spinde im Flur, U07 orangener Glaskasten im Flur, U08 Pinnwand im Flur, U09 rote Schränke gegenüber von den Toiletten |
+| Sita Stojan | SS | 03.12.: U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik · 09.12.: U05 Exit-Schild bei Raum 124, U06 Pinnwand bei Tür zum Treppenhaus, U07 Bild vor Cafeteria, U08 Glastür Cafeteria, U09 Bild Vitrine Treppenhaus, U10 Klo bei Treppenhaus (Raucherschild) |
+| Erika Rohrmeyer | ER | 09.12.: U01 Bau-Drauf-Plakat bei Raum 122, U02 Bauplan bei Raum 121, U03 vor Raum 122a (Stühle), U04 Briefkasten-Ecke vor Lehrerzimmer, U05 Büchertisch vor Sekretariat, U06 Treppenhaus Lehrerzimmer-Seite, U07 „Ausdruck der Woche“-Tafel im Klassenzimmer, U08 Wand Sekretariat, U09 Aufzug Treppenhaus Lehrerzimmer-Seite, U10 Fenster Treppenhaus Lehrerzimmer-Seite |
 
 ## Offen (laut Zeitplan im Drehbuch)
 
@@ -80,6 +80,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
 | 09.12.2026 | `dose` fertig: 36 neue Bilder mit 3 neuen Dosen an 4 Plätzen, zusammen 143 | Katharina, Manuel |
 | 04.12.2026 | Vergleich der Trainingsversuche in `modell_auswertung.py` (`--versuch`, Liste in `modell/versuche.csv`, Grafik und Tabelle für die Doku) | KI-Manuel |
 | 04.12.2026 | `skripte/modell_auswertung.py`: grafische Auswertung des Modells mit den Testbildern (Konfusionsmatrix, Genauigkeit je Klasse mit Ziel 85 %, Konfidenz und Schwelle 80 %, Lernkurve, falsch erkannte Bilder, Zahlen für die Doku). Mit `--probe` schon ohne Modell ausprobierbar | KI-Manuel |
