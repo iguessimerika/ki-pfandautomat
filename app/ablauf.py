@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from app.erkennung import ANZEIGENAMEN
 
 SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
-STABILE_BILDER = 8       # so viele Bilder hintereinander dieselbe Klasse, bevor gebucht wird
+STABILE_BILDER = 5       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 

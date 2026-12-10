@@ -86,6 +86,13 @@ class ModellErkenner:
         self.name = f"Modell: {pfad.name}"
         if self.modell.output_shape[-1] != len(KLASSEN):
             raise ValueError(f"Modell hat {self.modell.output_shape[-1]} Ausgaben, erwartet {len(KLASSEN)}")
+        # Als Graph kompiliert ist ein Aufruf deutlich schneller als im Eager-Modus.
+        # Der erste Aufruf baut den Graphen (dauert ein paar Sekunden), deshalb gleich hier beim Laden.
+        self._rechnen = tf.function(
+            lambda x: self.modell(x, training=False),
+            input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
+        )
+        self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
 
     def _vorbereiten(self, bild_bgr: np.ndarray) -> np.ndarray:
         rgb = cv2.cvtColor(bild_bgr, cv2.COLOR_BGR2RGB)
@@ -93,7 +100,7 @@ class ModellErkenner:
         return klein.astype("float32")[np.newaxis]
 
     def vorhersage(self, bild_bgr: np.ndarray) -> dict[str, float]:
-        werte = self.modell(self._vorbereiten(bild_bgr), training=False).numpy()[0]
+        werte = self._rechnen(self._vorbereiten(bild_bgr)).numpy()[0]
         return dict(zip(KLASSEN, map(float, werte), strict=True))
 
 

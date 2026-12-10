@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 15:35 · KI-Manuel (für Manuel)
+- Was: GUI ruckelte mit dem echten Modell, weil das Modell bei jedem Kamerabild im Hauptthread rechnete. Jetzt rechnet es in einem eigenen Thread (`HintergrundErkennung` in `app/gui.py`), das Kamerabild läuft flüssig weiter und das Modell nimmt sich immer das neueste Bild. `ModellErkenner` ruft das Modell als `tf.function` auf (schneller als Eager), der Graph wird beim Laden einmal gebaut. `STABILE_BILDER` von 8 auf 5, weil jetzt Erkennungen statt Kamerabilder gezählt werden.
+- Dateien: app/gui.py, app/erkennung.py, app/ablauf.py, KI-LOG.md
+- Offen/Hinweis: Auf Manuels Laptop schon direkt eingespielt, damit er heute testen kann. Vor dem nächsten `git pull` dort deshalb `git checkout -- app` ausführen.
+
 ## 2026-12-10 13:15 · KI-Sita (für Sita)
 - Was: **Testsitzung T fertig: 144 Bilder, 24 pro Klasse**, aufgenommen von Sita und Katharina an Erikas Laptop. Kürzel **ER** statt SS (Entscheidung von Sita/Katharina während der Aufnahme), alle Zeilen in `aufnahmeprotokoll_ER.csv`, Serie T, split `test`. Im Cloud-Ordner geprüft: 144 Dateien = 144 Zeilen, nichts doppelt, Nummern per Sichtprüfung zu den Gegenständen passend. Gegenstände und Plätze in STATUS.md unter „Testsitzung T“.
 - Ausnahmen: `bierflasche` – keine neue Flasche verfügbar, deshalb die Trainingsflasche F03 (weißes Etikett) genommen, die bei Seed 42 komplett in val liegt (Trockenlauf mit `aufteilen()` geprüft, val bleibt F03 auch mit den Testbildern). `nichts` – U02 hatte denselben Blick wie Trainingsplatz KL U05 und wurde durch U06 ersetzt (alte Bilder in `sicherung_nichts_T_U02`, ER-Protokoll vorher als `.bak` gesichert). Die übrigen `nichts`-Plätze liegen im/vor dem Klassenzimmer, das auch im Training vorkommt.

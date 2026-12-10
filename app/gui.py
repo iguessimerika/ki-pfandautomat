@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
@@ -31,6 +32,52 @@ BON_ORDNER = Path(__file__).resolve().parent.parent / "pfandbons"
 BILD_BREITE, BILD_HOEHE = 640, 480
 TAKT_MS = 40  # ca. 25 Bilder pro Sekunde
 MELDUNG_HOEHE = 64
+
+
+
+class HintergrundErkennung:
+    """Lässt das Modell in einem eigenen Thread rechnen, damit das Kamerabild flüssig bleibt.
+
+    Die Oberfläche gibt jedes Kamerabild ab und holt sich fertige Ergebnisse ab. Das Modell nimmt
+    sich immer nur das neueste Bild; was es in der Zwischenzeit verpasst, wird übersprungen.
+    """
+
+    def __init__(self, erkenner: Erkenner) -> None:
+        self.erkenner = erkenner
+        self._sperre = threading.Lock()
+        self._neues_bild = threading.Event()
+        self._bild = None
+        self._ergebnis: dict[str, float] | None = None
+        self._laeuft = True
+        threading.Thread(target=self._schleife, daemon=True).start()
+
+    def bild_abgeben(self, bild) -> None:
+        with self._sperre:
+            self._bild = bild
+        self._neues_bild.set()
+
+    def ergebnis_abholen(self) -> dict[str, float] | None:
+        """Neues Ergebnis seit dem letzten Abholen, sonst None."""
+        with self._sperre:
+            ergebnis, self._ergebnis = self._ergebnis, None
+        return ergebnis
+
+    def stoppen(self) -> None:
+        self._laeuft = False
+        self._neues_bild.set()
+
+    def _schleife(self) -> None:
+        while self._laeuft:
+            self._neues_bild.wait()
+            self._neues_bild.clear()
+            with self._sperre:
+                bild, self._bild = self._bild, None
+            if bild is None or not self._laeuft:
+                continue
+            ergebnis = self.erkenner.vorhersage(bild)
+            with self._sperre:
+                self._ergebnis = ergebnis
+
 
 # ---------- Gestaltung ----------
 SCHRIFT = "Segoe UI" if os.name == "nt" else "DejaVu Sans"
@@ -104,6 +151,7 @@ class PfandautomatApp:
         self.fenster = fenster
         self.erkenner = erkenner
         self.ablauf = Ablauf()
+        self.hintergrund = HintergrundErkennung(erkenner)
         self.sitzung = logik.Sitzung()
         self.kamera = self._kamera_oeffnen(kamera_index)
         self._bild_tk: ImageTk.PhotoImage | None = None
@@ -217,8 +265,10 @@ class PfandautomatApp:
         if ok:
             if bild.shape[1] != BILD_BREITE or bild.shape[0] != BILD_HOEHE:
                 bild = cv2.resize(bild, (BILD_BREITE, BILD_HOEHE))
-            anzeige = self.ablauf.schritt(self.erkenner.vorhersage(bild))
-            self._verarbeiten(anzeige)
+            self.hintergrund.bild_abgeben(bild)
+            ergebnis = self.hintergrund.ergebnis_abholen()
+            if ergebnis is not None:  # das Modell ist langsamer als die Kamera, nicht jedes Bild hat ein Ergebnis
+                self._verarbeiten(self.ablauf.schritt(ergebnis))
             self._bild_zeigen(bild)
         else:
             self._meldung("Kein Kamerabild – Webcam prüfen (anderer Index mit --kamera)", "abgelehnt")
@@ -366,6 +416,7 @@ class PfandautomatApp:
             self.erkenner.taste(ereignis.char)
 
     def beenden(self) -> None:
+        self.hintergrund.stoppen()
         self.kamera.release()
         self.fenster.destroy()
 
