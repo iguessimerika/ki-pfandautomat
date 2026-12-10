@@ -23,6 +23,10 @@ Aufruf:
     py -3.12 skripte/logo_training.py --datenordner "<Cloud-Ordner>"
     py -3.12 skripte/logo_training.py --datenordner "<Cloud-Ordner>" --version v2 --feintuning 20
 
+    Endgültiges Modell mit ALLEN Gegenständen (nachdem die Versuche gezeigt haben, wie gut es ungefähr ist):
+    py -3.12 skripte/logo_training.py --datenordner "<Cloud-Ordner>" --version final --val-objekte keine --epochen 12
+    Ohne zurückgehaltene Gegenstände gibt es keine ehrliche Genauigkeit mehr, die kommt dann aus dem GUI-Test.
+
 Ergebnis: modell/logo_modell_<version>.keras und modell/logo_modell.keras (das nimmt die Oberfläche),
 dazu modell/logo_training_<version>.json mit Einstellungen und Ergebnis.
 """
@@ -125,7 +129,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--version", default="v1")
     parser.add_argument("--epochen", type=int, default=20)
     parser.add_argument("--feintuning", type=int, default=0, metavar="N", help="oberste N Schichten nachtrainieren")
-    parser.add_argument("--val-objekte", nargs="+", default=["F03", "F06"])
+    parser.add_argument("--val-objekte", nargs="+", default=["F03", "F06"],
+                        help="Gegenstände für val; 'keine' = alles ins Training (ohne Auswertung)")
     parser.add_argument("--ohne-augmentation", action="store_true")
     args = parser.parse_args(argv)
 
@@ -141,7 +146,8 @@ def main(argv: list[str] | None = None) -> None:
         for teil in ("train", "val"):
             print(f"  {teil}: Pfandlogo {anzahl[(teil, 'dpg_logo')]}, kein Logo {anzahl[(teil, 'kein_logo')]} "
                   f"+ {anzahl[(teil, 'kein_logo_alt')]} aus alten Fotos")
-        if not anzahl[("train", "dpg_logo")] or not anzahl[("val", "dpg_logo")]:
+        ohne_val = args.val_objekte == ["keine"]
+        if not anzahl[("train", "dpg_logo")] or (not ohne_val and not anzahl[("val", "dpg_logo")]):
             sys.exit("Zu wenige Logo-Bilder in train oder val. Gibt es Gegenstände " + ", ".join(args.val_objekte) + "?")
 
         def laden(teil: str, mischen: bool):
@@ -149,31 +155,43 @@ def main(argv: list[str] | None = None) -> None:
                 str(split / teil), labels="inferred", label_mode="categorical", class_names=LOGO_KLASSEN,
                 image_size=(BILDGROESSE, BILDGROESSE), batch_size=16, shuffle=mischen, seed=SEED)
 
-        train, val = laden("train", True), laden("val", False)
-        val_dateien = [Path(p).name for p in val.file_paths]
+        train = laden("train", True)
+        val = None if ohne_val else laden("val", False)
         n_train = [len(list((split / "train" / k).glob("*.jpg"))) for k in LOGO_KLASSEN]
         gewichte = {i: sum(n_train) / (len(n_train) * n) for i, n in enumerate(n_train)}
 
         modell, basis = modell_bauen(not args.ohne_augmentation)
-        stopp = tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=5, restore_best_weights=True)
+        stopp = [] if ohne_val else [tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=5,
+                                                                       restore_best_weights=True)]
         modell.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="categorical_crossentropy", metrics=["accuracy"])
-        modell.fit(train, validation_data=val, epochs=args.epochen, class_weight=gewichte, callbacks=[stopp], verbose=2)
+        modell.fit(train, validation_data=val, epochs=args.epochen, class_weight=gewichte, callbacks=stopp, verbose=2)
         if args.feintuning:
             basis.trainable = True
             for schicht in basis.layers[:-args.feintuning]:
                 schicht.trainable = False
             modell.compile(optimizer=tf.keras.optimizers.Adam(1e-5), loss="categorical_crossentropy",
                            metrics=["accuracy"])
-            modell.fit(train, validation_data=val, epochs=10, class_weight=gewichte, callbacks=[stopp], verbose=2)
+            modell.fit(train, validation_data=val, epochs=10, class_weight=gewichte, callbacks=stopp, verbose=2)
 
-        wahr = np.concatenate([np.argmax(y, axis=1) for _, y in val])
-        werte = modell.predict(val, verbose=0)
-    vorhersage = np.argmax(werte, axis=1)
+        if not ohne_val:
+            val_dateien = [Path(p).name for p in val.file_paths]
+            wahr = np.concatenate([np.argmax(y, axis=1) for _, y in val])
+            werte = modell.predict(val, verbose=0)
 
     MODELL_ORDNER.mkdir(exist_ok=True)
     pfad = MODELL_ORDNER / f"logo_modell_{args.version}.keras"
     modell.save(pfad)
     shutil.copy2(pfad, LOGO_MODELL)
+    if ohne_val:
+        print(f"\nGespeichert: {pfad.name} (auch als {LOGO_MODELL.name}), {(time.time() - start) / 60:.1f} min")
+        print("Alle Gegenstände im Training, deshalb keine val-Auswertung. Bitte in der GUI testen.")
+        einstellungen = {k: v for k, v in vars(args).items() if k != "datenordner"}
+        (MODELL_ORDNER / f"logo_training_{args.version}.json").write_text(json.dumps(
+            {"version": args.version, "einstellungen": einstellungen,
+             "bilder": {f"{t}_{k}": n for (t, k), n in anzahl.items()}}, indent=2, ensure_ascii=False),
+            encoding="utf-8")
+        return
+    vorhersage = np.argmax(werte, axis=1)
 
     richtig = int((wahr == vorhersage).sum())
     print(f"\nGespeichert: {pfad.name} (auch als {LOGO_MODELL.name}), {(time.time() - start) / 60:.1f} min")

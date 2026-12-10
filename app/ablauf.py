@@ -73,8 +73,11 @@ class Ablauf:
         return Anzeige(f"{ANZEIGENAMEN[klasse]} angenommen", "gebucht", klasse, konfidenz, aktion="buchen")
 
 
+LOGO_SCHWELLE = 0.90  # strenger als 80 %: ein falsch gesehenes Logo zahlt 0,25 € zu viel aus
+
+
 def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: float | None,
-             schwellenwert: float = SCHWELLENWERT) -> tuple[dict[str, float], bool]:
+             schwellenwert: float = LOGO_SCHWELLE) -> tuple[dict[str, float], bool]:
     """Pfand ist Pfand: Ist das Pfandlogo sicher erkannt, zählt es als Einweg-Pfand (0,25 €).
 
     Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), entscheidet das Hauptmodell.
