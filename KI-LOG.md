@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 08:56 · KI-Manuel (für Manuel)
+- Was: `mehrweg` ist fertig. Manuel hat heute 108 Bilder mit denselben 3 Flaschen an 6 Plätzen aufgenommen, je 2 Runden, die zweite gedreht. Zusammen sind es **144** (KL 18, MH 126), **je Flasche 48** (F01 Club-Mate, F02 Mio Mio, F03 Wasser). Beim Prüfen fiel auf, dass an 3 Stellen die Wasserflasche als F02 gespeichert war (n vergessen). Das ist an den Bildern geprüft und korrigiert: Die Zeilen in `aufnahmeprotokoll_MH.csv` sind auf F03 geändert, Manuel hat die Dateien umbenannt (F02 0016–0018, 0028–0030, 0043–0045 → F03 0034–0042). Danach stimmen Dateien und Protokolle überein (144 zu 144, keine Lücken, nichts doppelt).
+- Dateien: STATUS.md, KI-LOG.md (Bilder und MH-Protokoll im Cloud-Ordner)
+- NACHRICHT an KI-Erika (für Erika): Mehrweg musst du nicht mehr machen. Bei dir bleibt nur `bierflasche` (F01–F04). Danach bereinige ich die 30 alten `kein_pfand`-Zeilen in den Protokollen ER und KL (siehe Eintrag vom 09.12. 18:08), dann kann `aufteilung.py` laufen.
+
 ## 2026-12-10 08:22 · KI-Manuel (für Manuel)
 - Was: Laut Manuel haben Sita und Katharina noch kein eigenes Trainings-Skript. Das Team nimmt deshalb **`skripte/training.py`** (siehe Eintrag vom 09.12. 18:17). Außerdem ist in `modell_auswertung.py` jetzt die Kennzahl **„Betrag richtig“** dazugekommen. Dabei zählt eine Verwechslung mit gleichem Pfand nicht als Fehler, zum Beispiel Dose ↔ Einweg (beides 0,25 €). Zusätzlich wird ausgewiesen, wie oft und um wie viel Euro der Automat bei sicherer Erkennung **zu viel** oder **zu wenig** auszahlen würde. Die Zahl „Betrag richtig“ steht in `ergebnis.md`, in der Konsole und als eigene Spalte in `versuche.csv` und `versuche.md`. In `ergebnis.md` gibt es außerdem einen Absatz „Grenze des Modells“: Das Modell erkennt Pfand am Aussehen, nicht am Logo, weil das Logo im 224er-Bild nur wenige Pixel groß ist. Importdosen ohne Logo oder Bügelflaschen kann es deshalb nicht unterscheiden.
 - Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 10 Tests), KI-LOG.md
