@@ -38,7 +38,7 @@ Damit nichts doppelt fotografiert wird. Bitte ergänzen, sobald es feststeht.
 | --- | --- | --- |
 | `dose` | Katharina Lutzky | **fertig: 143 von 136** (02.12.: 7 Dosen, 105 Bilder; 09.12.: 3 neue Dosen Warsteiner, Spezi Energy, Monster an 4 Plätzen, 36 Bilder; dazu 2 alte S01-Bilder; 11 Gegenstände, `aufteilung.py --trocken`: train 117, val 26, test 0) |
 | `einweg_plastik` | Manuel Herrmann | **fertig: 136 von 136** (02.12.) |
-| `bierflasche` | Erika Rohrmeyer | offen (4 braune Bierflaschen mit Kronkorken, Aufnahme 09.12. über Erikas Laptop) |
+| `bierflasche` | Katharina Lutzky (F01, F02), Erika Rohrmeyer (F03, F04) | **fertig: 156 von 136** (10.12., je 6–7 Plätze). Katharina 84, Erika 72. |
 | `mehrweg` | Katharina Lutzky, Manuel Herrmann (Gegenstände siehe unten) | **fertig: 144 von 136** (09.12.: Katharina 18, Manuel 18; 10.12.: Manuel 108 an 6 Plätzen). Je Flasche 48 Bilder. |
 | `kein_pfand` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam am 03.12. über Erikas Laptop, Manuel Herrmann am 09.12. (Gegenstände siehe unten) | **fertig: 143 Bilder im Ordner** (107 vom 03.12., 36 von Manuel am 09.12.). Achtung: Die Protokolle ER und KL enthalten noch 30 Zeilen ohne Bild (zählen 167), Bereinigung siehe KI-LOG 09.12. |
 | `nichts` | Erika Rohrmeyer, Katharina Lutzky und Sita Stojan gemeinsam über Erikas Laptop, jeder Platz nur unter einem Kürzel (Plätze siehe unten) | **fertig: 140 von 136** (09.12.: Katharina 45, Sita 45, Erika 50) |
@@ -73,7 +73,10 @@ Es gibt nur 3 Mehrwegflaschen. Damit dieselbe Flasche nicht unter verschiedenen 
 | `mehrweg` | F01 | Mate 1 | KL, MH |
 | `mehrweg` | F02 | Mate 2 (Mio Mio) | KL, MH |
 | `mehrweg` | F03 | Wasser | KL, MH |
-| `bierflasche` | F01–F04 | 4 braune Bierflaschen mit Kronkorken | ER |
+| `bierflasche` | F01 | Guinness (Mehrweg, Kronkorken) | KL |
+| `bierflasche` | F02 | Keiler (Bügelverschluss, siehe Hinweis) | KL |
+| `bierflasche` | F03 | Bierflasche mit weißem Etikett (Kronkorken) | ER |
+| `bierflasche` | F04 | Rotbier (Kronkorken) | ER |
 
 ### Plätze `nichts` (03.12. und 09.12.2026)
 
@@ -102,6 +105,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 10.12.2026 | `bierflasche` fertig: 156 Bilder (Katharina F01/F02, Erika F03/F04) | Katharina, Erika |
 | 10.12.2026 | `mehrweg` fertig: 108 weitere Bilder an 6 Plätzen, zusammen 144, je Flasche 48 | Manuel |
 | 09.12.2026 | `skripte/training.py` als Vorlage fürs Training vorbereitet (auf Wunsch von Manuel, damit der Zeitplan hält) | KI-Manuel |
 | 09.12.2026 | `kein_pfand`: 36 Bilder mit 3 neuen Gegenständen (Olivenöl, Tetrapak, Konservendose) an 2 Plätzen, jetzt 143 Bilder im Ordner | Manuel |
