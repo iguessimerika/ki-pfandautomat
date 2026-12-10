@@ -1,0 +1,24 @@
+{
+  "version": "v2",
+  "augmentation": true,
+  "epochen": 15,
+  "lernrate": 0.001,
+  "feintuning": 0,
+  "feintuning_epochen": 10,
+  "feintuning_lernrate": 1e-05,
+  "ohne_gewichte": false,
+  "batch": 16,
+  "wer": "MH",
+  "aenderung": "Augmentation (spiegeln, drehen, zoomen, Helligkeit, Kontrast)",
+  "grund": "V1: Training 100 %, Validierung 91 %, Modell lernt Bilder auswendig",
+  "dauer_min": 4.1,
+  "bilder_train": {
+    "bierflasche": 120,
+    "dose": 117,
+    "einweg_plastik": 112,
+    "kein_pfand": 119,
+    "mehrweg": 96,
+    "nichts": 115
+  },
+  "epochen_gelaufen": 15
+}

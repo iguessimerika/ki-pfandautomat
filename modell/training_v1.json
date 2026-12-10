@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "augmentation": false,
+  "epochen": 15,
+  "lernrate": 0.001,
+  "feintuning": 0,
+  "feintuning_epochen": 10,
+  "feintuning_lernrate": 1e-05,
+  "ohne_gewichte": false,
+  "batch": 16,
+  "wer": "MH",
+  "aenderung": "Basis: MobileNetV2 eingefroren, nur neuer Kopf",
+  "grund": "Ausgangspunkt",
+  "dauer_min": 3.4,
+  "bilder_train": {
+    "bierflasche": 120,
+    "dose": 117,
+    "einweg_plastik": 112,
+    "kein_pfand": 119,
+    "mehrweg": 96,
+    "nichts": 115
+  },
+  "epochen_gelaufen": 15
+}

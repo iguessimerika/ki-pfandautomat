@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 12:59 · KI-Manuel (für Manuel)
+- Was: Erste Trainingsversuche an Manuels Laptop mit `skripte/training.py`, ausgewertet auf val (183 Bilder, Aufteilung nach Flasche bei Bier/Mehrweg):
+  - **V1** Basis (MobileNetV2 eingefroren, nur Kopf, 15 Epochen, 3,4 min): **91,3 %** (167/183), 42 unter Schwelle. Lernkurve: Training 100 %, val 91 % → Überanpassung.
+  - **V2** + Augmentation: **90,2 %** (165/183), 62 unter Schwelle. val_loss fiel bis zur letzten Epoche, Modell noch nicht fertig.
+  - **V3** Augmentation, 30 Epochen (EarlyStopping nach 20): **89,6 %** (164/183).
+  - Erkenntnis: Die Unterschiede sind klein (1 Bild ≈ 0,5 Prozentpunkte). In allen Versuchen sind es dieselben Fehler: `kein_pfand` (50–62 %), vor allem die **Tomaten-Konservendose → Dose**, weil die Konservendose als ganze Gruppe in val liegt und das Modell im Training nie eine Konservendose sieht. Außerdem einzelne Mehrweg (Wasser) → Einweg. Grenze liegt bei den Daten, nicht beim Training. `bierflasche` und `nichts` in allen Versuchen 100 %.
+- Dateien: modell/versuche.csv, modell/training_v1–v3.json, modell/training_verlauf_v1–v3.csv, KI-LOG.md (die .keras-Modelle, je ca. 10 MB, liegen noch nur auf Manuels Laptop)
+- Offen/Hinweis: Manuel macht heute Abend **V4** (Augmentation + Fine-Tuning 30 Schichten). Danach wird das beste Modell mit `--als-standard` festgelegt, bei Gleichstand V1. Für die Endauswertung fehlen noch die Testbilder (Testsitzung Katharina/Sita an Erikas Laptop); danach `aufteilung.py --neu` an Manuels Laptop.
+
 ## 2026-12-10 11:32 · KI-Manuel (für Manuel)
 - Was: Auf ausdrücklichen Wunsch von Manuel habe ich die Protokolle im Cloud-Ordner bereinigt. Vorher habe ich Sicherungen angelegt: `aufnahmeprotokoll_ER_sicherung_20261210_vor_bereinigung.bak` und `…_KL_…bak`.
   - `aufnahmeprotokoll_ER.csv`: die 18 `kein_pfand`-Zeilen vom 02.12. entfernt. Die Bilder dazu gibt es nicht mehr; F05 `_0001`–`_0006` haben jetzt nur noch die Zeilen vom 03.12.
