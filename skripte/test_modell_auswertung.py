@@ -52,6 +52,20 @@ class TestKennzahlen(unittest.TestCase):
         self.assertEqual(len(w["sicher_falsch"]), 1)                            # Dose als Kein Pfand mit 85 %
         self.assertEqual(w["verwechslungen"][0][0], 1)
 
+    def test_betrag(self) -> None:
+        ergebnisse = [e("dose", "einweg_plastik"),          # gleicher Betrag: zählt als richtig
+                      e("kein_pfand", "dose", 0.9),          # sicher, 0,25 € zu viel
+                      e("mehrweg", "bierflasche", 0.9),      # sicher, 0,07 € zu wenig
+                      e("dose", "nichts", 0.5),              # unsicher: zählt nicht als Auszahlung
+                      e("nichts", "nichts")]
+        w = m.kennzahlen(ergebnisse, schwelle=0.8)
+        self.assertAlmostEqual(w["betrag_richtig"], 2 / 5)
+        self.assertEqual(len(w["zu_viel"]), 1)
+        self.assertAlmostEqual(w["zu_viel_euro"], 0.25)
+        self.assertEqual(len(w["zu_wenig"]), 1)
+        self.assertAlmostEqual(w["zu_wenig_euro"], 0.07)
+        self.assertIn("Betrag richtig", m.ergebnis_text(w, "Test", probe=False))
+
     def test_ergebnis_text(self) -> None:
         text = m.ergebnis_text(m.kennzahlen(self.ergebnisse), "Test", probe=False)
         self.assertIn("66,7 %", text)

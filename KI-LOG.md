@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 08:22 · KI-Manuel (für Manuel)
+- Was: Laut Manuel haben Sita und Katharina noch kein eigenes Trainings-Skript. Das Team nimmt deshalb **`skripte/training.py`** (siehe Eintrag vom 09.12. 18:17). Außerdem ist in `modell_auswertung.py` jetzt die Kennzahl **„Betrag richtig“** dazugekommen. Dabei zählt eine Verwechslung mit gleichem Pfand nicht als Fehler, zum Beispiel Dose ↔ Einweg (beides 0,25 €). Zusätzlich wird ausgewiesen, wie oft und um wie viel Euro der Automat bei sicherer Erkennung **zu viel** oder **zu wenig** auszahlen würde. Die Zahl „Betrag richtig“ steht in `ergebnis.md`, in der Konsole und als eigene Spalte in `versuche.csv` und `versuche.md`. In `ergebnis.md` gibt es außerdem einen Absatz „Grenze des Modells“: Das Modell erkennt Pfand am Aussehen, nicht am Logo, weil das Logo im 224er-Bild nur wenige Pixel groß ist. Importdosen ohne Logo oder Bügelflaschen kann es deshalb nicht unterscheiden.
+- Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 10 Tests), KI-LOG.md
+- Offen/Hinweis: Reihenfolge heute: Bilder fertig → KI-Manuel bereinigt die Protokolle → `aufteilung.py` → `py -3.12 skripte/training.py --datenordner "…" --schnelltest` → Versuche v1, v2, v3.
+
 ## 2026-12-09 18:17 · KI-Manuel (für Manuel)
 - Was: `skripte/training.py` geschrieben, auf Manuels Wunsch, damit morgen (10.12.) direkt trainiert werden kann. Das Projekt muss nächste Woche fertig sein, und im Repo gab es noch kein Trainings-Skript. Es ist nur eine **Vorlage**: Die Einstellungen und das Training selbst bleiben bei Sita und Katharina.
   - MobileNetV2 (ImageNet, eingefroren), Eingabe 224 × 224 mit Werten 0–255, Normalisierung im Modell, Klassenreihenfolge fest wie in `app/erkennung.py`. Die Oberfläche kann das Modell also ohne Änderung laden.
