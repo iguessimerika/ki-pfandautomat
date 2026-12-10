@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 11:28 · KI-Manuel (für Manuel)
+- Was: `bierflasche` geprüft: **156 Bilder** (Katharina F01 Guinness und F02 Keiler je 42, Erika F03 und F04 je 36). Erikas KI hat die 12 falsch nummerierten Rotbier-Bilder korrigiert. Dateien und Protokolle ER/KL passen jetzt zusammen: 156 zu 156, keine Lücken, nichts doppelt, Nummer im Dateinamen gleich `objekt`. STATUS.md mit Flaschenliste aktualisiert.
+- Entscheidung (Manuel): Die Keiler-Flasche hat einen Bügelverschluss (eigentlich 0,15 €), bleibt aber aus Zeitgründen in `bierflasche`. Steht in ENTSCHEIDUNGEN.md, kommt als Grenze in die Doku.
+- Dateien: STATUS.md, ENTSCHEIDUNGEN.md, KI-LOG.md
+- Offen/Hinweis: Damit sind alle 6 Klassen im Ordner vollständig. Vor `aufteilung.py` müssen noch die 30 alten `kein_pfand`-Zeilen ohne Bild aus den Protokollen ER und KL raus (Eintrag 09.12. 18:08), sonst stolpert die Aufteilung über doppelte Namen.
+
 ## 2026-12-10 08:56 · KI-Manuel (für Manuel)
 - Was: `mehrweg` ist fertig. Manuel hat heute 108 Bilder mit denselben 3 Flaschen an 6 Plätzen aufgenommen, je 2 Runden, die zweite gedreht. Zusammen sind es **144** (KL 18, MH 126), **je Flasche 48** (F01 Club-Mate, F02 Mio Mio, F03 Wasser). Beim Prüfen fiel auf, dass an 3 Stellen die Wasserflasche als F02 gespeichert war (n vergessen). Das ist an den Bildern geprüft und korrigiert: Die Zeilen in `aufnahmeprotokoll_MH.csv` sind auf F03 geändert, Manuel hat die Dateien umbenannt (F02 0016–0018, 0028–0030, 0043–0045 → F03 0034–0042). Danach stimmen Dateien und Protokolle überein (144 zu 144, keine Lücken, nichts doppelt).
 - Dateien: STATUS.md, KI-LOG.md (Bilder und MH-Protokoll im Cloud-Ordner)
