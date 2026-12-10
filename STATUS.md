@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-12-09
+Zuletzt aktualisiert: 2026-12-10
 
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
@@ -88,6 +88,21 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 | Sita Stojan | SS | 03.12.: U01 rote Pinnwand im Flur, U02 Glastür zum Treppenhaus, U03 großer Glaskasten Bautechnik · 09.12.: U05 Exit-Schild bei Raum 124, U06 Pinnwand bei Tür zum Treppenhaus, U07 Bild vor Cafeteria, U08 Glastür Cafeteria, U09 Bild Vitrine Treppenhaus, U10 Klo bei Treppenhaus (Raucherschild) |
 | Erika Rohrmeyer | ER | 09.12.: U01 Bau-Drauf-Plakat bei Raum 122, U02 Bauplan bei Raum 121, U03 vor Raum 122a (Stühle), U04 Briefkasten-Ecke vor Lehrerzimmer, U05 Büchertisch vor Sekretariat, U06 Treppenhaus Lehrerzimmer-Seite, U07 „Ausdruck der Woche“-Tafel im Klassenzimmer, U08 Wand Sekretariat, U09 Aufzug Treppenhaus Lehrerzimmer-Seite, U10 Fenster Treppenhaus Lehrerzimmer-Seite |
 
+## Testsitzung T (10.12.2026)
+
+**Fertig: 144 Testbilder, 24 pro Klasse.** Aufgenommen von Sita Stojan und Katharina Lutzky an Erikas Laptop, alle mit `--serie T`. **Kürzel: ER** (nicht SS, so vom Team entschieden), die Zeilen stehen also in `aufnahmeprotokoll_ER.csv`, Dateinamen `<klasse>_T_<Nr>_ER_<nnnn>.jpg`. Dateien und Protokoll geprüft: 144 zu 144, nichts doppelt.
+
+| Klasse | Testgegenstände / Plätze (Nummer in Serie T) | Bilder | Hinweis |
+| --- | --- | --- | --- |
+| `dose` | F01 Red Bull (grüne Dose), F02 Fanta | 12 + 12, 2 Plätze | neu |
+| `einweg_plastik` | F01 Freeway Eistee, F02 Frankenbrunnen | 12 + 12, 2 Plätze | neu |
+| `bierflasche` | F01 = Trainingsflasche F03 (braun, weißes Etikett) | 24, 4 Plätze | **keine neue Bierflasche verfügbar.** F03 liegt bei `aufteilung.py` mit Standard-Seed 42 komplett in **val**, nicht in train (Trockenlauf geprüft, auch mit den Testbildern). Testwert für Bier daher etwas zu optimistisch. `aufteilung.py` muss mit Seed 42 laufen. |
+| `mehrweg` | F01 Glas-Wasserflasche mit dunkelblauem Etikett | 24, 4 Plätze | neu, nur 1 Flasche |
+| `kein_pfand` | F01 Teeschachtel (Minze), F02 schwarzer Thermobecher, F03 rote Trinkflasche „Upgrade your …“ (gehört Erik, nicht dieselbe wie KL F06), F04 Velo-Dose | je 6, 2 Plätze | neu |
+| `nichts` | U01 Klassenzimmer neben Waschbecken, U03 Klassenzimmer Pinnwand neben Drucker, U04 Gang im Flur vor dem Klassenzimmer (blaue Spinde), U05 Kasten im Flur neben dem Klassenzimmer, U06 Whiteboard beim Lehrertisch | 5+5+5+4+5 | U02 (Fenster im Klassenzimmer) entfernt, weil gleicher Blick wie Trainingsplatz KL U05; Bilder in `sicherung_nichts_T_U02`. Die Plätze sind neu, liegen aber großteils im selben Klassenzimmer wie Trainingsplätze, Testwert für `nichts` daher eher zu optimistisch. |
+
+Für die Doku: Bei `bierflasche` und `nichts` ist der Test nicht ganz unabhängig vom Training (siehe Hinweise), das als Grenze nennen.
+
 ## Offen (laut Zeitplan im Drehbuch)
 
 | Aufgabe | Verantwortlich | Bis |
@@ -105,6 +120,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 10.12.2026 | Testsitzung T fertig: 144 Bilder (24 pro Klasse), Kürzel ER, Gegenstände siehe „Testsitzung T“ | Sita, Katharina, KI-Sita |
 | 10.12.2026 | Protokolle ER/KL bereinigt (30 `kein_pfand`-Zeilen ohne Bild), `aufteilung.py` gruppiert `mehrweg`/`bierflasche` nach Flasche. Alle Klassen: Protokoll = Bilder | KI-Manuel |
 | 10.12.2026 | `bierflasche` fertig: 156 Bilder (Katharina F01/F02, Erika F03/F04) | Katharina, Erika |
 | 10.12.2026 | `mehrweg` fertig: 108 weitere Bilder an 6 Plätzen, zusammen 144, je Flasche 48 | Manuel |
