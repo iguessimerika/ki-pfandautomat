@@ -10,6 +10,8 @@ Regeln:
     - Logo-Vortest (Serie V) -> wird nicht verwendet
     - alle anderen Bilder (einfacher Modus E und alte Serien S1–S8) -> train oder val
     - Ein Gegenstand ist eine Gruppe aus Datum + Person + Nummer (z. B. 2026-11-27 + ER + F03).
+      Ausnahme mehrweg und bierflasche (ENTSCHEIDUNGEN.md, 09.12.): Dort haben mehrere Personen dieselben
+      Flaschen mit fester Nummer fotografiert, deshalb ist die Gruppe nur Klasse + Nummer (eine Flasche).
       In die Validierung kommen immer ganze Gruppen, nie einzelne Bilder. Sonst lägen fast gleiche
       Bilder derselben Flasche in train und val, und die Validierung wäre zu gut.
     - Pro Klasse werden Gruppen gezogen, bis ca. 24 von 136 Bildern in val liegen
@@ -54,6 +56,9 @@ SERIEN_WEGLASSEN = {"V"}
 
 # Bilder, die nie in die Validierung dürfen (Datum, Person, Klasse, Serie).
 # Manuels einweg_plastik S8 vom 25.11.: Die Nummern passen nicht sicher zu den Flaschen.
+# Klassen, bei denen nach Flasche gruppiert wird (Klasse + Nummer, ohne Datum und Person)
+NACH_FLASCHE = {"mehrweg", "bierflasche"}
+
 NUR_TRAINING = [
     {"datum": "2026-11-25", "person": "MH", "klasse": "einweg_plastik", "serie": "S8"},
 ]
@@ -111,12 +116,23 @@ def ist_nur_training(zeile: dict) -> bool:
     return any(all(zeile.get(k) == v for k, v in regel.items()) for regel in NUR_TRAINING)
 
 
+def gruppen_schluessel(z: dict) -> str:
+    if z["klasse"] in NACH_FLASCHE:
+        # Testsitzung: eigene Nummern für neue Flaschen, deshalb mit Serie, damit F01 im Test nicht F01 im Training ist
+        if z["serie"] in SERIEN_TEST:
+            return f"{z['klasse']}_{z['serie']}_{z['objekt']}"
+        return f"{z['klasse']}_{z['objekt']}"
+    return f"{z['datum']}_{z['person']}_{z['objekt']}"
+
+
 def gruppen_bilden(zeilen: list[dict]) -> list[Gruppe]:
-    """Fasst die Bilder einer Klasse (ohne Test und Vortest) nach Datum + Person + Gegenstand zusammen."""
+    """Fasst die Bilder einer Klasse (ohne Test und Vortest) nach Datum + Person + Gegenstand zusammen,
+    bei NACH_FLASCHE nach Flasche."""
     gruppen: dict[str, Gruppe] = {}
     for z in zeilen:
-        schluessel = f"{z['datum']}_{z['person']}_{z['objekt']}"
-        gruppe = gruppen.setdefault(schluessel, Gruppe(schluessel, z["person"]))
+        schluessel = gruppen_schluessel(z)
+        person = "alle" if z["klasse"] in NACH_FLASCHE else z["person"]
+        gruppe = gruppen.setdefault(schluessel, Gruppe(schluessel, person))
         gruppe.zeilen.append(z)
         gruppe.nur_training |= ist_nur_training(z)
     return sorted(gruppen.values(), key=lambda g: g.schluessel)
@@ -182,8 +198,8 @@ def aufteilen(zeilen: list[dict], klassen: list[str], seed: int) -> tuple[list[d
         for g in gruppen:
             split = "val" if g.schluessel in val_schluessel else "train"
             ergebnis += [z | {"split": split, "gruppe": g.schluessel} for z in g.zeilen]
-        ergebnis += [z | {"split": "test", "gruppe": f"{z['datum']}_{z['person']}_{z['objekt']}"} for z in test]
-        test_gruppen = {f"{z['datum']}_{z['person']}_{z['objekt']}" for z in test}
+        ergebnis += [z | {"split": "test", "gruppe": gruppen_schluessel(z)} for z in test]
+        test_gruppen = {gruppen_schluessel(z) for z in test}
         doppelt = test_gruppen & {g.schluessel for g in gruppen}
         if doppelt:
             warnungen.append(f"{klasse}: Gegenstand {min(doppelt)} kommt in Test und Training vor. "

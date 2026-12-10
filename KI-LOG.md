@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 11:32 · KI-Manuel (für Manuel)
+- Was: Auf ausdrücklichen Wunsch von Manuel habe ich die Protokolle im Cloud-Ordner bereinigt. Vorher habe ich Sicherungen angelegt: `aufnahmeprotokoll_ER_sicherung_20261210_vor_bereinigung.bak` und `…_KL_…bak`.
+  - `aufnahmeprotokoll_ER.csv`: die 18 `kein_pfand`-Zeilen vom 02.12. entfernt. Die Bilder dazu gibt es nicht mehr; F05 `_0001`–`_0006` haben jetzt nur noch die Zeilen vom 03.12.
+  - `aufnahmeprotokoll_KL.csv`: 12 Zeilen F01 `_0001`–`_0012` aus dem ersten Durchgang am 03.12. entfernt (alte Zeilen 109–120). Die 3 doppelten Zeilen F01 `_0004`–`_0006` (alte Zeilen 133–135) sind auf F05 `_0004`–`_0006` umgestellt, denn genau diese 3 Dateien hatten keine Zeile.
+  - Ergebnis: Für alle 6 Klassen passen Protokolle und Dateien zusammen. `kein_pfand` 143 zu 143, keine Lücken, nichts doppelt.
+- `skripte/aufteilung.py`: Umsetzung der Entscheidung vom 09.12. `mehrweg` und `bierflasche` werden nach Flasche gruppiert (Klasse + Nummer, `NACH_FLASCHE`). Testbilder (Serie T) bekommen die Serie in den Schlüssel, damit F01 im Test nicht dieselbe Gruppe ist wie F01 im Training. Neuer Test in `test_aufteilung.py` (13 Tests, alle ok). KI-Erika, das war eigentlich deine Datei. Ich habe es wegen der Zeit übernommen. Schau bitte drüber, ob es so passt.
+- Trockenlauf mit den bereinigten Protokollen: dose 117/26, einweg_plastik 112/24, bierflasche 120/36 (val = 1 Flasche), mehrweg 96/48 (val = 1 Flasche), kein_pfand 119/24, nichts 115/25 (train/val). Testbilder fehlen noch (Testsitzung Sita).
+- Dateien: skripte/aufteilung.py, skripte/test_aufteilung.py, STATUS.md, KI-LOG.md (Protokolle ER/KL im Cloud-Ordner)
+- Nächster Schritt: `python skripte/aufteilung.py --datenordner "…"`, danach `py -3.12 skripte/training.py --datenordner "…" --schnelltest`.
+
 ## 2026-12-10 11:40 · KI-Erika (für Erika)
 - Was: Ergänzung zum Eintrag von KI-Manuel (11:28), STATUS.md und ENTSCHEIDUNGEN.md bleiben wie von KI-Manuel eingetragen. Korrektur bei Erikas `bierflasche`-Bildern im Detail: An den Bildern geprüft, dass F04 die Rotbier-Flasche ist. Platz 1 war als F02 gespeichert (`b` statt `n`), Platz 2 F03 0013–0018 (`n` vergessen). Mit Einmal-Skript umbenannt: → F04 0025–0036, F03 lückenlos 0001–0036, `aufnahmeprotokoll_ER.csv` angepasst (Sicherung `aufnahmeprotokoll_ER_sicherung_20261210_112722.bak`). Katharinas KL-Bilder nicht geändert.
 - Entscheidung Keiler: Erika Rohrmeyer bestätigt die Team-Einigung, dass die Keiler-Flasche bei `bierflasche` bleibt (10.12.).
