@@ -94,6 +94,17 @@ class TestAufteilung(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def test_mehrweg_nach_flasche_gruppiert(self) -> None:
+        zeilen = [{"klasse": "mehrweg", "serie": "E", "objekt": "F01", "person": p, "datum": d}
+                  for p, d in (("KL", "2026-12-09"), ("MH", "2026-12-09"), ("MH", "2026-12-10"))]
+        zeilen.append({"klasse": "dose", "serie": "E", "objekt": "F01", "person": "KL", "datum": "2026-12-09"})
+        zeilen.append({"klasse": "dose", "serie": "E", "objekt": "F01", "person": "KL", "datum": "2026-12-02"})
+        gruppen = {g.schluessel: len(g) for g in a.gruppen_bilden(zeilen)}
+        self.assertEqual(gruppen["mehrweg_F01"], 3)
+        self.assertEqual(len([k for k in gruppen if k.endswith("KL_F01")]), 2)
+        test = {"klasse": "mehrweg", "serie": "T", "objekt": "F01", "person": "SS", "datum": "2026-12-11"}
+        self.assertNotEqual(a.gruppen_schluessel(test), "mehrweg_F01")
+
     def test_gruppen_nie_geteilt(self) -> None:
         splits_je_gruppe: dict[tuple, set] = {}
         for z in self.ergebnis:
