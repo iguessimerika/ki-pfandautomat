@@ -2,3 +2,5 @@ versuch,datum,wer,aenderung,grund,teil,bilder,genauigkeit,unter_schwelle,sicher_
 v1,10.12.2026,MH,"Basis: MobileNetV2 eingefroren, nur neuer Kopf",Ausgangspunkt,val,183,0.9126,42,2,0.9126,pfand_modell_v1.keras,0.9126
 v2,10.12.2026,MH,"Augmentation (spiegeln, drehen, zoomen, Helligkeit, Kontrast)","V1: Training 100 %, Validierung 91 %, Modell lernt Bilder auswendig",val,183,0.9016,62,2,0.9016,pfand_modell_v2.keras,0.9071
 v3,10.12.2026,MH,Augmentation mit 30 statt 15 Epochen,"V2: Fehler auf val fiel bis zur letzten Epoche, Modell war noch nicht fertig",val,183,0.8962,58,3,0.8743,pfand_modell_v3.keras,0.9016
+v4,10.12.2026,MH,Fine-Tuning der obersten 30 Schichten von MobileNetV2,"V2/V3: gleiche Fehler (Konservendose als Dose), Modell soll feinere Merkmale lernen",val,183,0.9235,32,4,0.8743,pfand_modell_v4.keras,0.9290
+v5,10.12.2026,MH,"Einstellungen wie V4, dazu 3 weitere Konservendosen als kein_pfand (36 Bilder)","V1-V4: Konservendose wird als Dose erkannt, das Modell kannte keine Konservendose. Hinweis: val bei kein_pfand jetzt 33 statt 24 Bilder",val,192,0.9375,21,2,0.9219,pfand_modell_v5.keras,0.9427

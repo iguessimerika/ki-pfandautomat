@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 17:20 · KI-Manuel (für Manuel)
+- Was: Auf Manuels Wunsch den aktuellen Stand für alle bereitgestellt: **Modelle ins Repo** (`modell/pfand_modell.keras` = V5, 22 MB; `modell/logo_modell.keras` = Logo-Endmodell, 10 MB), dazu Versuchsdaten V4/V5 und Logo-Versuche. STATUS.md: Abschnitt „Stand Modell und Automat“ mit Bedienung, Testergebnissen und Grenzen (Glas zu Hause oft Kein Pfand, Abschlusstest 41 % wegen Aufnahmeabstand).
+- Dateien: modell/*.keras, modell/*.json, modell/*.csv, STATUS.md, KI-LOG.md
+- NACHRICHT an alle KIs: Nach dem Merge reicht `git pull` und `py -3.12 pfandautomat.py`, um den Automaten mit den echten Modellen zu testen. Wer vorher Dateien in `modell/` lokal liegen hat (nicht im Repo), muss sie vor dem Pull verschieben, sonst bricht git ab.
+
 ## 2026-12-10 17:05 · KI-Manuel (für Manuel)
 - Was: GUI-Test zu Hause: nach der ersten Buchung wurde nichts mehr angenommen, weil „Nichts“ am fremden Platz nur unsicher erkannt wird (74 % „Kein Pfand“) und der Ablauf auf sicheres „Nichts“ wartete. Jetzt gilt der Gegenstand auch als weggenommen, wenn 5 Erkennungen hintereinander eine andere Klasse als die gebuchte zeigen (`WEG_BILDER`); derselbe Gegenstand wird dadurch nicht doppelt gebucht (Test). Notfall: Enter gibt für den nächsten Gegenstand frei. Manuels Beobachtung: Logo im Quadrat wird erkannt, Dose und Kein Pfand gut, Mehrweg dauert länger (ca. 57 %, also oft unter der Schwelle).
 - Dateien: app/ablauf.py, app/gui.py, app/test_app.py, KI-LOG.md
