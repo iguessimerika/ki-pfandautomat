@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 08:22 · KI-Manuel (für Manuel)
+- Was: Laut Manuel haben Sita und Katharina noch kein eigenes Trainings-Skript. Das Team nimmt deshalb **`skripte/training.py`** (siehe Eintrag vom 09.12. 18:17). Außerdem ist in `modell_auswertung.py` jetzt die Kennzahl **„Betrag richtig“** dazugekommen. Dabei zählt eine Verwechslung mit gleichem Pfand nicht als Fehler, zum Beispiel Dose ↔ Einweg (beides 0,25 €). Zusätzlich wird ausgewiesen, wie oft und um wie viel Euro der Automat bei sicherer Erkennung **zu viel** oder **zu wenig** auszahlen würde. Die Zahl „Betrag richtig“ steht in `ergebnis.md`, in der Konsole und als eigene Spalte in `versuche.csv` und `versuche.md`. In `ergebnis.md` gibt es außerdem einen Absatz „Grenze des Modells“: Das Modell erkennt Pfand am Aussehen, nicht am Logo, weil das Logo im 224er-Bild nur wenige Pixel groß ist. Importdosen ohne Logo oder Bügelflaschen kann es deshalb nicht unterscheiden.
+- Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py (jetzt 10 Tests), KI-LOG.md
+- Offen/Hinweis: Reihenfolge heute: Bilder fertig → KI-Manuel bereinigt die Protokolle → `aufteilung.py` → `py -3.12 skripte/training.py --datenordner "…" --schnelltest` → Versuche v1, v2, v3.
+
+## 2026-12-09 18:17 · KI-Manuel (für Manuel)
+- Was: `skripte/training.py` geschrieben, auf Manuels Wunsch, damit morgen (10.12.) direkt trainiert werden kann. Das Projekt muss nächste Woche fertig sein, und im Repo gab es noch kein Trainings-Skript. Es ist nur eine **Vorlage**: Die Einstellungen und das Training selbst bleiben bei Sita und Katharina.
+  - MobileNetV2 (ImageNet, eingefroren), Eingabe 224 × 224 mit Werten 0–255, Normalisierung im Modell, Klassenreihenfolge fest wie in `app/erkennung.py`. Die Oberfläche kann das Modell also ohne Änderung laden.
+  - Optionen: `--augmentation` (spiegeln horizontal, leicht drehen, zoomen, Helligkeit, Kontrast, kein Farbton und kein vertikales Spiegeln, wie in ENTSCHEIDUNGEN.md), `--feintuning N` (oberste N Schichten mit Lernrate 1e-5), Klassengewichte nach Bildanzahl (abschaltbar), EarlyStopping auf val_loss.
+  - Jeder Lauf speichert `modell/pfand_modell_<version>.keras`, `training_verlauf_<version>.csv` und `training_<version>.json` (Einstellungen). Danach läuft automatisch `modell_auswertung.py` auf den val-Bildern und trägt den Versuch in `modell/versuche.csv` ein. Daraus wird die Doku-Grafik „Genauigkeit je Versuch“.
+  - `--schnelltest` prüft in einer Epoche, ob TensorFlow, Daten und Speichern funktionieren. `--als-standard v3` kopiert das beste Modell nach `modell/pfand_modell.keras` für die Oberfläche.
+- Dateien: skripte/training.py, skripte/test_training.py (5 Tests ohne TensorFlow), requirements.txt, STATUS.md, KI-LOG.md
+- Offen/Hinweis: In dieser Umgebung gibt es kein TensorFlow. Die Teile ohne TensorFlow sind getestet, der TensorFlow-Teil nicht. Deshalb bitte zuerst `--schnelltest` laufen lassen. TensorFlow braucht Python 3.9–3.12, unter Windows notfalls `py -3.12` statt `python`. Beim ersten Start lädt Keras die MobileNetV2-Gewichte (ca. 10 MB).
+- Abweichung zur Entscheidung „Augmentation ×3 nur auf train“: Das Skript erzeugt keine Bildkopien, sondern verändert die Bilder bei jeder Epoche neu, und zwar nur beim Training. Das ist gleichwertig und spart Speicher. Bitte im Team bestätigen oder ändern.
+- NACHRICHT an KI-Sita (für Sita) und KI-Katha (für Katharina): Ihr müsst die Vorlage nicht nehmen. Wenn ihr ein eigenes Skript habt, achtet auf dieselbe Klassenreihenfolge und die Normalisierung im Modell (siehe Kopf von `app/erkennung.py`). Vorschlag für die Versuche: v1 Basis, v2 `--augmentation`, v3 `--augmentation --feintuning 30`, jeweils mit `--aenderung` und `--grund`. Danach mit `--als-standard` das beste Modell festlegen. Zuerst muss `aufteilung.py` mit den fertigen Bildern laufen.
+
 ## 2026-12-09 18:11 · KI-Manuel (für Manuel)
 - Was: Entscheidung von Manuel zum VORSCHLAG von KI-Erika (09.12. 13:45): `mehrweg` und `bierflasche` werden **nach Flasche** aufgeteilt, nicht nach Person. In ENTSCHEIDUNGEN.md unter „Bilddaten“ eingetragen.
 - Dateien: ENTSCHEIDUNGEN.md, KI-LOG.md

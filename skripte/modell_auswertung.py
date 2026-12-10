@@ -56,6 +56,12 @@ sys.path.insert(0, str(REPO))
 from app.ablauf import SCHWELLENWERT  # noqa: E402  (gleiche Schwelle wie in der Oberfläche)
 from app.erkennung import ANZEIGENAMEN, KLASSEN, STANDARD_MODELL  # noqa: E402
 
+try:  # gleiche Pfandbeträge wie die Oberfläche
+    from app.logik import PFANDTABELLE  # type: ignore[attr-defined]  # noqa: E402
+except ImportError:
+    from app.logik_platzhalter import PFANDTABELLE  # noqa: E402
+PFAND = {k: PFANDTABELLE.get(k, 0.0) for k in KLASSEN}   # nichts = 0 €
+
 # Reihenfolge in Tabellen und Grafiken: Pfandgruppen zuerst, dann Kein Pfand und Nichts
 REIHENFOLGE = ["dose", "einweg_plastik", "bierflasche", "mehrweg", "kein_pfand", "nichts"]
 assert sorted(REIHENFOLGE) == sorted(KLASSEN)
@@ -65,7 +71,7 @@ STANDARD_VERLAUF = REPO / "modell" / "training_verlauf.csv"
 STANDARD_AUSGABE = REPO / "modell_auswertung"
 STANDARD_VERSUCHE = REPO / "modell" / "versuche.csv"
 VERSUCH_SPALTEN = ["versuch", "datum", "wer", "aenderung", "grund", "teil", "bilder", "genauigkeit",
-                   "unter_schwelle", "sicher_falsch", "val_accuracy_training", "modell"]
+                   "unter_schwelle", "sicher_falsch", "val_accuracy_training", "modell", "betrag_richtig"]
 BILDENDUNGEN = {".jpg", ".jpeg", ".png"}
 MAX_FEHLBILDER = 12
 
@@ -171,6 +177,10 @@ def kennzahlen(ergebnisse: list[Ergebnis], schwelle: float = SCHWELLENWERT) -> d
             "praezision": matrix[i, i] / erkannt_als if erkannt_als else None,
         }
     sicher = [e for e in ergebnisse if e.konfidenz >= schwelle]
+    # Für den Automaten zählt der Betrag: Dose mit Einweg verwechselt ist trotzdem richtig ausgezahlt (0,25 €)
+    betrag_richtig = [e for e in ergebnisse if round(PFAND[e.wahr], 2) == round(PFAND[e.erkannt], 2)]
+    zu_viel = [e for e in sicher if PFAND[e.erkannt] > PFAND[e.wahr] + 1e-9]
+    zu_wenig = [e for e in sicher if PFAND[e.erkannt] < PFAND[e.wahr] - 1e-9]
     verwechslungen = sorted(
         ((int(matrix[i, j]), REIHENFOLGE[i], REIHENFOLGE[j])
          for i in range(len(REIHENFOLGE)) for j in range(len(REIHENFOLGE)) if i != j and matrix[i, j]),
@@ -185,6 +195,11 @@ def kennzahlen(ergebnisse: list[Ergebnis], schwelle: float = SCHWELLENWERT) -> d
         "sicher_richtig": sum(e.richtig for e in sicher),
         "sicher_falsch": [e for e in sicher if not e.richtig],   # hier würde der Automat falsch buchen
         "verwechslungen": verwechslungen,
+        "betrag_richtig": len(betrag_richtig) / len(ergebnisse),
+        "zu_viel": zu_viel,                   # sicher erkannt, aber mehr ausgezahlt als richtig wäre
+        "zu_wenig": zu_wenig,                 # sicher erkannt, aber weniger ausgezahlt oder abgelehnt
+        "zu_viel_euro": sum(PFAND[e.erkannt] - PFAND[e.wahr] for e in zu_viel),
+        "zu_wenig_euro": sum(PFAND[e.wahr] - PFAND[e.erkannt] for e in zu_wenig),
     }
 
 
@@ -338,6 +353,10 @@ def grafik_fehlbilder(fehler: list[Ergebnis]) -> Figure | None:
 # Text für die Doku
 # --------------------------------------------------------------------------
 
+def euro(betrag: float) -> str:
+    return f"{betrag:.2f} €".replace(".", ",")
+
+
 def prozent(wert: float | None) -> str:
     return "–" if wert is None else f"{wert * 100:.1f} %".replace(".", ",")
 
@@ -360,6 +379,12 @@ def ergebnis_text(werte: dict, quelle: str, probe: bool) -> str:
         f"{werte['sicher_richtig']} ({prozent(werte['sicher_richtig'] / sicher if sicher else None)}).",
         f"- Sicher, aber falsch (hier würde der Automat falsch buchen oder ablehnen): "
         f"{len(werte['sicher_falsch'])}",
+        f"- **Betrag richtig: {prozent(werte['betrag_richtig'])}**. Hier zählt eine Verwechslung mit gleichem "
+        f"Pfand (z. B. Dose als Einweg-Plastikflasche, beides 0,25 €) nicht als Fehler, denn für den Automaten "
+        f"zählt der Betrag.",
+        f"- Falsch ausgezahlt bei sicherer Erkennung: {len(werte['zu_viel'])}× zu viel "
+        f"(zusammen {euro(werte['zu_viel_euro'])}), {len(werte['zu_wenig'])}× zu wenig oder abgelehnt "
+        f"(zusammen {euro(werte['zu_wenig_euro'])}).",
         "",
         "## Je Klasse",
         "",
@@ -378,6 +403,11 @@ def ergebnis_text(werte: dict, quelle: str, probe: bool) -> str:
                    for n, a, b in werte["verwechslungen"][:5]]
     else:
         zeilen.append("- keine")
+    zeilen += ["", "## Grenze des Modells", "",
+               "Das Modell erkennt Pfand am Aussehen (Form, Material, Etikett), nicht am Pfandlogo: Das Logo ist im "
+               "224 × 224-Bild nur wenige Pixel groß und oft nicht zur Kamera gedreht. Gleich aussehende Behälter mit "
+               "und ohne Pfand (Importdose ohne Logo, Bierflasche mit Bügelverschluss = 0,15 €) kann es deshalb nicht "
+               "unterscheiden. Ein echter Automat liest dafür Strichcode und Logo mit einem Scanner."]
     if werte["sicher_falsch"]:
         zeilen += ["", "## Sicher, aber falsch erkannt", ""]
         zeilen += [f"- {e.datei.name if e.datei else '(Probe)'}: {ANZEIGENAMEN[e.wahr]} → {ANZEIGENAMEN[e.erkannt]} "
@@ -418,7 +448,8 @@ def versuch_zeile(name: str, wer: str, aenderung: str, grund: str, teil: str, we
     return {"versuch": name, "datum": f"{dt.date.today():%d.%m.%Y}", "wer": wer, "aenderung": aenderung,
             "grund": grund, "teil": teil, "bilder": werte["bilder"], "genauigkeit": f"{werte['genauigkeit']:.4f}",
             "unter_schwelle": werte["unsicher"], "sicher_falsch": len(werte["sicher_falsch"]),
-            "val_accuracy_training": f"{val[-1]:.4f}" if val else "", "modell": modell}
+            "val_accuracy_training": f"{val[-1]:.4f}" if val else "", "modell": modell,
+            "betrag_richtig": f"{werte['betrag_richtig']:.4f}"}
 
 
 def _umbrechen(text: str, breite: int) -> str:
@@ -466,14 +497,16 @@ def grafik_versuche(zeilen: list[dict], probe: bool) -> Figure | None:
 
 def versuche_text(zeilen: list[dict], probe: bool) -> str:
     kopf = ["# Trainingsversuche" + (" (PROBE – erfundene Werte)" if probe else ""), "",
-            "| Versuch | Datum | Was wurde geändert | Warum | Genauigkeit | Veränderung | unter 80 % |",
-            "| --- | --- | --- | --- | ---: | ---: | ---: |"]
+            "| Versuch | Datum | Was wurde geändert | Warum | Genauigkeit | Veränderung | Betrag richtig "
+            "| unter 80 % |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: | ---: |"]
     vorher = None
     for z in zeilen:
         g = float(z["genauigkeit"]) if z.get("genauigkeit") else None
         diff = "–" if g is None or vorher is None else f"{(g - vorher) * 100:+.1f}".replace(".", ",") + " Pkt."
+        b = float(z["betrag_richtig"]) if z.get("betrag_richtig") else None
         kopf.append(f"| {z['versuch']} | {z['datum']} | {z['aenderung']} | {z['grund']} | {prozent(g)} | {diff} "
-                    f"| {z['unter_schwelle']} von {z['bilder']} |")
+                    f"| {prozent(b)} | {z['unter_schwelle']} von {z['bilder']} |")
         vorher = g if g is not None else vorher
     return "\n".join(kopf) + "\n"
 
@@ -602,8 +635,9 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Versuch {args.versuch} in {STANDARD_VERSUCHE} eingetragen.")
     print(f"\nGenauigkeit gesamt: {prozent(werte['genauigkeit'])} ({werte['richtig']}/{werte['bilder']}), "
           f"Ziel {ZIEL_GENAUIGKEIT:.0%}")
+    print(f"Betrag richtig: {prozent(werte['betrag_richtig'])} (Dose/Einweg verwechselt zählt nicht als Fehler)")
     print(f"Unter der Schwelle {werte['schwelle']:.0%}: {werte['unsicher']} Bilder, "
-          f"sicher aber falsch: {len(werte['sicher_falsch'])}")
+          f"sicher aber falsch: {len(werte['sicher_falsch'])}, davon {len(werte['zu_viel'])}× zu viel ausgezahlt")
     print(f"Ergebnisse in: {ausgabe}")
 
 

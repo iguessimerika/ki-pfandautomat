@@ -102,6 +102,7 @@ Jeder Platz nur unter einem Kürzel, je ca. 5 Bilder. Diese Plätze sind im Trai
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 09.12.2026 | `skripte/training.py` als Vorlage fürs Training vorbereitet (auf Wunsch von Manuel, damit der Zeitplan hält) | KI-Manuel |
 | 09.12.2026 | `kein_pfand`: 36 Bilder mit 3 neuen Gegenständen (Olivenöl, Tetrapak, Konservendose) an 2 Plätzen, jetzt 143 Bilder im Ordner | Manuel |
 | 09.12.2026 | `mehrweg`: 36 Bilder mit 3 Flaschen (Katharina 18, Manuel 18); Katharinas F04/F05 auf F01–F03 umbenannt, alte Protokollzeilen (KL `nichts` 02.12., ER Probe 25.11.) entfernt | Katharina, Manuel, Erika, KI-Erika |
 | 09.12.2026 | `nichts` fertig: 140 von 136 (Sita 6 und Erika 10 neue Plätze) | Erika, Sita, KI-Erika |
