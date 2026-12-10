@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 16:50 · KI-Manuel (für Manuel)
+- Was: Manuel hat weitere Logo-Bilder aufgenommen: jetzt **15 Logo-Gegenstände** (180 Bilder) und **18 „kein Logo“-Gegenstände** (164 Bilder, u. a. Recycling-Symbol, Vorderseiten von Logo-Sachen). **Logo-Modell V3** (val = ungesehene F03, F08, F13): **96,0 %** gesamt, Pfandlogo erkannt **97,1 %** (vorher 66,7 % mit 6 Gegenständen), kein Logo 95,5 %. Restfehler: Vorderseite der dunklen „High Protein“-Flasche als Logo (90–91 %). Danach **Endmodell `logo_modell_final`** mit allen Gegenständen trainiert (`--val-objekte keine`), liegt als `modell/logo_modell.keras` auf Manuels Laptop. Nächster Schritt: GUI-Test.
+- Dateien: KI-LOG.md (Modelle und Bilder nur lokal bzw. im Cloud-Ordner)
+
 ## 2026-12-10 16:20 · KI-Manuel (für Manuel)
 - Was: Logo-Modell an Manuels Laptop trainiert, val = ungesehene Gegenstände F03/F06: **V1** (eingefroren) 83,7 %, Pfandlogo erkannt 66,7 %, kein Logo 92,9 %. **V2** (+ Fine-Tuning 30) 81,4 %, keine Verbesserung. Grund: nur 4 Logo-Gegenstände im Training; ein Teil der „kein Logo“-Fehler ist die Vorderseite einer Logo-Flasche (Milbona High Protein). Deshalb: `logo_training.py --val-objekte keine` trainiert das endgültige Modell mit allen Gegenständen (ohne val), Bewertung dann im GUI-Test. Schwelle für das Logo in `ablauf.mit_logo` auf 90 % erhöht (falsch gesehenes Logo zahlt zu viel aus).
 - Dateien: skripte/logo_training.py, app/ablauf.py, KI-LOG.md
