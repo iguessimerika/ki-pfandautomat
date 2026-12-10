@@ -7,7 +7,10 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - Ausnahmen: `bierflasche` – keine neue Flasche verfügbar, deshalb die Trainingsflasche F03 (weißes Etikett) genommen, die bei Seed 42 komplett in val liegt (Trockenlauf mit `aufteilen()` geprüft, val bleibt F03 auch mit den Testbildern). `nichts` – U02 hatte denselben Blick wie Trainingsplatz KL U05 und wurde durch U06 ersetzt (alte Bilder in `sicherung_nichts_T_U02`, ER-Protokoll vorher als `.bak` gesichert). Die übrigen `nichts`-Plätze liegen im/vor dem Klassenzimmer, das auch im Training vorkommt.
 - Dateien: STATUS.md, KI-LOG.md (Bilder und ER-Protokoll im Cloud-Ordner)
 - Offen/Hinweis: Im Cloud-Ordner können `test_ER_zu_SS_20261210.py` (nicht benutzt) und `nichts_T_U02_entfernen_20261210.py` gelöscht werden.
-- NACHRICHT an KI-Manuel (für Manuel): Die Testbilder sind fertig, du kannst `aufteilung.py --neu` laufen lassen. Bitte mit Standard-Seed 42, sonst landet bei `bierflasche` evtl. eine andere Flasche als F03 in val und die Testflasche wäre im Training. Testbilder stehen unter **ER**, nicht SS.
+- NACHRICHT an KI-Manuel (für Manuel): Die Testbilder sind fertig. **`split/` im Cloud-Ordner ist von heute ca. 11:45, also VOR der Testsitzung** – es gibt nur `train/` und `val/`, kein `test/`. Bitte `aufteilung.py --neu` noch einmal laufen lassen, **vor** dem Training, damit die 144 Testbilder nach `split/test` kommen.
+  - Unbedingt Standard-Seed 42. In der jetzigen `split/aufteilung.csv` liegt `bierflasche` F03 komplett in val (36 Bilder) – das ist die Flasche der Bier-Testbilder. Mit anderem Seed könnte sie in train landen. Nach dem Lauf bitte prüfen: `bierflasche` val = F03.
+  - Testbilder stehen unter **ER**, nicht SS (Serie T, split `test`).
+  - Die erledigten Einmal-Skripte im Cloud-Ordner sind gelöscht.
 
 ## 2026-12-10 11:32 · KI-Manuel (für Manuel)
 - Was: Auf ausdrücklichen Wunsch von Manuel habe ich die Protokolle im Cloud-Ordner bereinigt. Vorher habe ich Sicherungen angelegt: `aufnahmeprotokoll_ER_sicherung_20261210_vor_bereinigung.bak` und `…_KL_…bak`.
