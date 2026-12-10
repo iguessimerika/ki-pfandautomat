@@ -427,6 +427,9 @@ class PfandautomatApp:
     def _taste(self, ereignis: tk.Event) -> None:
         if isinstance(self.erkenner, SimulationsErkenner) and ereignis.char:
             self.erkenner.taste(ereignis.char)
+        elif ereignis.keysym == "Return":  # Notfall: für den nächsten Gegenstand freigeben
+            self.ablauf.zuruecksetzen()
+            self._meldung("Bitte Gegenstand vor die Kamera halten", "info")
 
     def beenden(self) -> None:
         self.hintergrund.stoppen()

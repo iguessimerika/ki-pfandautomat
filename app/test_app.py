@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 from app import auswertung, logik_platzhalter as logik  # noqa: E402
-from app.ablauf import STABILE_BILDER, Ablauf, mit_logo  # noqa: E402
+from app.ablauf import STABILE_BILDER, WEG_BILDER, Ablauf, mit_logo  # noqa: E402
 from app.erkennung import KLASSEN, SimulationsErkenner, lade_erkenner  # noqa: E402
 
 
@@ -53,6 +53,23 @@ class AblaufTest(unittest.TestCase):
         for _ in range(STABILE_BILDER - 1):
             a.schritt(w("dose"))
         self.assertIsNone(a.schritt(w("mehrweg")).aktion)
+
+
+class WegnehmenTest(unittest.TestCase):
+    def test_unsicheres_nichts_gibt_nach_einer_weile_frei(self):
+        a = Ablauf()
+        [a.schritt(w("dose")) for _ in range(STABILE_BILDER)]          # Dose gebucht
+        for _ in range(WEG_BILDER):                                    # zu Hause: "nichts" nur unsicher
+            a.schritt(w("kein_pfand", 0.74))
+        aktionen = [a.schritt(w("mehrweg")).aktion for _ in range(STABILE_BILDER)]
+        self.assertEqual(aktionen[-1], "buchen")
+
+    def test_gleicher_gegenstand_wird_nicht_doppelt_gebucht(self):
+        a = Ablauf()
+        [a.schritt(w("dose")) for _ in range(STABILE_BILDER)]
+        # Dose bleibt im Bild, kurz wackelt die Erkennung, dann wieder Dose
+        folge = [w("dose")] * 3 + [w("einweg_plastik", 0.6)] * (WEG_BILDER - 1) + [w("dose")] * 10
+        self.assertNotIn("buchen", [a.schritt(x).aktion for x in folge])
 
 
 class LogoTest(unittest.TestCase):

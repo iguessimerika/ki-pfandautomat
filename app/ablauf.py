@@ -5,7 +5,9 @@ Bekommt pro Kamerabild die Wahrscheinlichkeiten und entscheidet:
     - unsicher (unter 80 %)        -> keine Buchung, Hinweis „anders halten“
     - Pfandgruppe, mehrere Bilder lang stabil  -> buchen
     - Kein Pfand, mehrere Bilder lang stabil   -> ablehnen
-    - danach erst wieder buchen, wenn zwischendurch „Nichts“ erkannt wurde (Schutz vor Doppelzählung)
+    - danach erst wieder buchen, wenn der Gegenstand weg ist (Schutz vor Doppelzählung): entweder sicher
+      „Nichts“ erkannt oder mehrere Erkennungen hintereinander etwas anderes als der gebuchte Gegenstand.
+      Das Zweite ist nötig, weil „Nichts“ an fremden Plätzen (z. B. zu Hause) oft nicht sicher erkannt wird.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from app.erkennung import ANZEIGENAMEN
 
 SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
 STABILE_BILDER = 5       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
+WEG_BILDER = 5           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 
@@ -30,15 +33,18 @@ class Anzeige:
 
 
 class Ablauf:
-    def __init__(self, schwellenwert: float = SCHWELLENWERT, stabile_bilder: int = STABILE_BILDER) -> None:
+    def __init__(self, schwellenwert: float = SCHWELLENWERT, stabile_bilder: int = STABILE_BILDER,
+                 weg_bilder: int = WEG_BILDER) -> None:
         self.schwellenwert = schwellenwert
         self.stabile_bilder = stabile_bilder
+        self.weg_bilder = weg_bilder
         self.zuruecksetzen()
 
     def zuruecksetzen(self) -> None:
         self.zustand = WARTEN
         self.kandidat: str | None = None
         self.zaehler = 0
+        self.weg_zaehler = 0
 
     def schritt(self, wahrscheinlichkeiten: dict[str, float]) -> Anzeige:
         klasse = max(wahrscheinlichkeiten, key=wahrscheinlichkeiten.get)
@@ -50,6 +56,11 @@ class Ablauf:
             return Anzeige("Bitte Gegenstand vor die Kamera halten", "info", klasse, konfidenz)
 
         if self.zustand == ENTFERNEN:
+            # weg ist der Gegenstand erst, wenn mehrmals hintereinander etwas anderes erkannt wird
+            self.weg_zaehler = self.weg_zaehler + 1 if klasse != self.kandidat else 0
+            if self.weg_zaehler >= self.weg_bilder:
+                self.zuruecksetzen()
+                return Anzeige("Bitte Gegenstand vor die Kamera halten", "info", klasse, konfidenz)
             return Anzeige("Bitte Gegenstand wegnehmen", "entfernen", klasse, konfidenz)
 
         if not sicher:

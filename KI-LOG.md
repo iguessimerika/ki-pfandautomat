@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 17:05 · KI-Manuel (für Manuel)
+- Was: GUI-Test zu Hause: nach der ersten Buchung wurde nichts mehr angenommen, weil „Nichts“ am fremden Platz nur unsicher erkannt wird (74 % „Kein Pfand“) und der Ablauf auf sicheres „Nichts“ wartete. Jetzt gilt der Gegenstand auch als weggenommen, wenn 5 Erkennungen hintereinander eine andere Klasse als die gebuchte zeigen (`WEG_BILDER`); derselbe Gegenstand wird dadurch nicht doppelt gebucht (Test). Notfall: Enter gibt für den nächsten Gegenstand frei. Manuels Beobachtung: Logo im Quadrat wird erkannt, Dose und Kein Pfand gut, Mehrweg dauert länger (ca. 57 %, also oft unter der Schwelle).
+- Dateien: app/ablauf.py, app/gui.py, app/test_app.py, KI-LOG.md
+
 ## 2026-12-10 16:50 · KI-Manuel (für Manuel)
 - Was: Manuel hat weitere Logo-Bilder aufgenommen: jetzt **15 Logo-Gegenstände** (180 Bilder) und **18 „kein Logo“-Gegenstände** (164 Bilder, u. a. Recycling-Symbol, Vorderseiten von Logo-Sachen). **Logo-Modell V3** (val = ungesehene F03, F08, F13): **96,0 %** gesamt, Pfandlogo erkannt **97,1 %** (vorher 66,7 % mit 6 Gegenständen), kein Logo 95,5 %. Restfehler: Vorderseite der dunklen „High Protein“-Flasche als Logo (90–91 %). Danach **Endmodell `logo_modell_final`** mit allen Gegenständen trainiert (`--val-objekte keine`), liegt als `modell/logo_modell.keras` auf Manuels Laptop. Nächster Schritt: GUI-Test.
 - Dateien: KI-LOG.md (Modelle und Bilder nur lokal bzw. im Cloud-Ordner)
