@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 16:05 · KI-Manuel (für Manuel)
+- Was: **Logo-Modell** eingebaut („Pfand ist Pfand“, Entscheidung in ENTSCHEIDUNGEN.md). Neues `skripte/logo_training.py`: baut die Aufteilung im lokalen Temp-Ordner (nach Gegenstand, F03/F06 → val), nimmt zusätzlich Ausschnitte aus alten Fotos (bier, mehrweg, kein_pfand, nichts) als „kein Logo“, trainiert MobileNetV2 (2 Klassen, ohne Spiegeln) und speichert `modell/logo_modell.keras`. GUI: zeigt ein Quadrat „Pfandlogo hier“, das Logo-Modell rechnet im Hintergrund-Thread mit; `ablauf.mit_logo()` macht bei sicherem Logo Dose/Einweg (0,25 €) daraus. Ohne Logo-Modell läuft alles wie vorher. Tests in app/test_app.py (13 OK).
+- Daten: Manuel hat 90 Logo-Bilder aufgenommen (3 Dosen, 3 Flaschen, je 15, `logo/originale/dpg_logo`), „kein Logo“-Nahaufnahmen folgen.
+- Dateien: skripte/logo_training.py, app/erkennung.py, app/ablauf.py, app/gui.py, app/test_app.py, pfandautomat.py, ENTSCHEIDUNGEN.md, KI-LOG.md
+
 ## 2026-12-10 15:35 · KI-Manuel (für Manuel)
 - Was: GUI ruckelte mit dem echten Modell, weil das Modell bei jedem Kamerabild im Hauptthread rechnete. Jetzt rechnet es in einem eigenen Thread (`HintergrundErkennung` in `app/gui.py`), das Kamerabild läuft flüssig weiter und das Modell nimmt sich immer das neueste Bild. `ModellErkenner` ruft das Modell als `tf.function` auf (schneller als Eager), der Graph wird beim Laden einmal gebaut. `STABILE_BILDER` von 8 auf 5, weil jetzt Erkennungen statt Kamerabilder gezählt werden.
 - Dateien: app/gui.py, app/erkennung.py, app/ablauf.py, KI-LOG.md

@@ -71,3 +71,20 @@ class Ablauf:
             return Anzeige("Kein Pfand – bitte Gegenstand zurücknehmen",
                            "abgelehnt", klasse, konfidenz, aktion="ablehnen")
         return Anzeige(f"{ANZEIGENAMEN[klasse]} angenommen", "gebucht", klasse, konfidenz, aktion="buchen")
+
+
+def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: float | None,
+             schwellenwert: float = SCHWELLENWERT) -> tuple[dict[str, float], bool]:
+    """Pfand ist Pfand: Ist das Pfandlogo sicher erkannt, zählt es als Einweg-Pfand (0,25 €).
+
+    Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), entscheidet das Hauptmodell.
+    Gibt die (eventuell geänderten) Wahrscheinlichkeiten zurück und ob das Logo den Ausschlag gab.
+    """
+    if pfandlogo is None or pfandlogo < schwellenwert:
+        return wahrscheinlichkeiten, False
+    klasse = "dose" if wahrscheinlichkeiten.get("dose", 0) >= wahrscheinlichkeiten.get("einweg_plastik", 0) \
+        else "einweg_plastik"
+    rest = sum(v for k, v in wahrscheinlichkeiten.items() if k != klasse) or 1.0
+    neu = {k: (1 - pfandlogo) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
+    neu[klasse] = pfandlogo
+    return neu, True

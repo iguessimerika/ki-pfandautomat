@@ -18,8 +18,8 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from PIL import Image, ImageTk
 
 from app import auswertung
-from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige
-from app.erkennung import ANZEIGENAMEN, Erkenner, SimulationsErkenner
+from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige, mit_logo
+from app.erkennung import ANZEIGENAMEN, Erkenner, LogoErkenner, SimulationsErkenner, logo_ausschnitt
 
 try:  # Erikas Anwendungslogik, sobald es sie gibt
     from app import logik  # type: ignore[attr-defined]
@@ -42,12 +42,13 @@ class HintergrundErkennung:
     sich immer nur das neueste Bild; was es in der Zwischenzeit verpasst, wird übersprungen.
     """
 
-    def __init__(self, erkenner: Erkenner) -> None:
+    def __init__(self, erkenner: Erkenner, logo: LogoErkenner | None = None) -> None:
         self.erkenner = erkenner
+        self.logo = logo
         self._sperre = threading.Lock()
         self._neues_bild = threading.Event()
         self._bild = None
-        self._ergebnis: dict[str, float] | None = None
+        self._ergebnis: tuple[dict[str, float], bool] | None = None
         self._laeuft = True
         threading.Thread(target=self._schleife, daemon=True).start()
 
@@ -56,8 +57,8 @@ class HintergrundErkennung:
             self._bild = bild
         self._neues_bild.set()
 
-    def ergebnis_abholen(self) -> dict[str, float] | None:
-        """Neues Ergebnis seit dem letzten Abholen, sonst None."""
+    def ergebnis_abholen(self) -> tuple[dict[str, float], bool] | None:
+        """Neues Ergebnis (Wahrscheinlichkeiten, Pfandlogo erkannt?) seit dem letzten Abholen, sonst None."""
         with self._sperre:
             ergebnis, self._ergebnis = self._ergebnis, None
         return ergebnis
@@ -74,7 +75,8 @@ class HintergrundErkennung:
                 bild, self._bild = self._bild, None
             if bild is None or not self._laeuft:
                 continue
-            ergebnis = self.erkenner.vorhersage(bild)
+            pfandlogo = self.logo.pfandlogo(bild) if self.logo else None
+            ergebnis = mit_logo(self.erkenner.vorhersage(bild), pfandlogo)
             with self._sperre:
                 self._ergebnis = ergebnis
 
@@ -147,11 +149,14 @@ def stile_einrichten(fenster: tk.Tk) -> None:
 
 
 class PfandautomatApp:
-    def __init__(self, fenster: tk.Tk, erkenner: Erkenner, hinweis: str, kamera_index: int = 0) -> None:
+    def __init__(self, fenster: tk.Tk, erkenner: Erkenner, hinweis: str, kamera_index: int = 0,
+                 logo: LogoErkenner | None = None) -> None:
         self.fenster = fenster
         self.erkenner = erkenner
         self.ablauf = Ablauf()
-        self.hintergrund = HintergrundErkennung(erkenner)
+        self.logo = logo
+        self._logo_erkannt = False
+        self.hintergrund = HintergrundErkennung(erkenner, logo)
         self.sitzung = logik.Sitzung()
         self.kamera = self._kamera_oeffnen(kamera_index)
         self._bild_tk: ImageTk.PhotoImage | None = None
@@ -268,7 +273,8 @@ class PfandautomatApp:
             self.hintergrund.bild_abgeben(bild)
             ergebnis = self.hintergrund.ergebnis_abholen()
             if ergebnis is not None:  # das Modell ist langsamer als die Kamera, nicht jedes Bild hat ein Ergebnis
-                self._verarbeiten(self.ablauf.schritt(ergebnis))
+                werte, self._logo_erkannt = ergebnis
+                self._verarbeiten(self.ablauf.schritt(werte))
             self._bild_zeigen(bild)
         else:
             self._meldung("Kein Kamerabild – Webcam prüfen (anderer Index mit --kamera)", "abgelehnt")
@@ -289,12 +295,19 @@ class PfandautomatApp:
 
         sicher = anzeige.konfidenz >= SCHWELLENWERT
         name = ANZEIGENAMEN[anzeige.klasse]
-        self.erkannt.configure(text=f"Erkannt: {name}  ·  {anzeige.konfidenz:.0%}" if sicher
+        logo = "  ·  Pfandlogo erkannt" if self._logo_erkannt else ""
+        self.erkannt.configure(text=f"Erkannt: {name}  ·  {anzeige.konfidenz:.0%}{logo}" if sicher
                                else f"Unsicher  ·  am ehesten {name}  ·  {anzeige.konfidenz:.0%}")
         self.konfidenz.configure(value=anzeige.konfidenz,
                                  style=("Sicher" if sicher else "Unsicher") + ".Horizontal.TProgressbar")
 
     def _bild_zeigen(self, bild) -> None:
+        if self.logo:  # Quadrat, in das man das Pfandlogo hält (grün, sobald es erkannt ist)
+            bild = bild.copy()
+            x, y, k = logo_ausschnitt(bild)
+            farbe = (90, 160, 30) if self._logo_erkannt else (0, 200, 255)
+            cv2.rectangle(bild, (x, y), (x + k, y + k), farbe, 2)
+            cv2.putText(bild, "Pfandlogo hier", (x + 6, y + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, farbe, 2)
         rgb = cv2.cvtColor(bild, cv2.COLOR_BGR2RGB)
         self._bild_tk = ImageTk.PhotoImage(Image.fromarray(rgb))
         self.video.configure(image=self._bild_tk)
@@ -421,7 +434,7 @@ class PfandautomatApp:
         self.fenster.destroy()
 
 
-def starten(erkenner: Erkenner, hinweis: str, kamera_index: int = 0) -> None:
+def starten(erkenner: Erkenner, hinweis: str, kamera_index: int = 0, logo: LogoErkenner | None = None) -> None:
     fenster = tk.Tk()
-    PfandautomatApp(fenster, erkenner, hinweis, kamera_index)
+    PfandautomatApp(fenster, erkenner, hinweis, kamera_index, logo)
     fenster.mainloop()

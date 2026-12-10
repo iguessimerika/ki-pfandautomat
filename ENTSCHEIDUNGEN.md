@@ -15,6 +15,8 @@ Was hier steht, gilt für alle. Grundlage: Lastenheft v1.0 (12.11.2026) und Dreh
 
 Optional Logo-Modell: `dpg_logo`, `mehrweg_logo`, `kein_logo`.
 
+**Logo-Modell (10.12.2026, Manuel Herrmann):** „Pfand ist Pfand“ – ist das Einweg-Pfandlogo im Quadrat in der Bildmitte sicher erkannt (≥ 80 %), bucht der Automat 0,25 €, egal was das Hauptmodell sagt (Dose oder Einweg entscheidet das Hauptmodell, beides 0,25 €). Nur zwei Klassen: `dpg_logo`, `kein_logo` (`mehrweg_logo` entfällt, kaum Flaschen haben es). Anlass: Milbona-Milchgetränk mit Pfandlogo wurde vom Hauptmodell sicher als Kein Pfand erkannt. Training mit `skripte/logo_training.py`, Bilder unter `logo/originale/` im Cloud-Ordner.
+
 Abgrenzungen: Saft und Milch in PET → `einweg_plastik`. Mehrweg-PET wird nicht aufgenommen. Grüne Bierflaschen sind nicht im Datensatz. Bügelflaschen → `mehrweg`.
 
 ## Vereinfachte Aufnahme (ab 27.11.2026)

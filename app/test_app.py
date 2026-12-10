@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 from app import auswertung, logik_platzhalter as logik  # noqa: E402
-from app.ablauf import STABILE_BILDER, Ablauf  # noqa: E402
+from app.ablauf import STABILE_BILDER, Ablauf, mit_logo  # noqa: E402
 from app.erkennung import KLASSEN, SimulationsErkenner, lade_erkenner  # noqa: E402
 
 
@@ -53,6 +53,24 @@ class AblaufTest(unittest.TestCase):
         for _ in range(STABILE_BILDER - 1):
             a.schritt(w("dose"))
         self.assertIsNone(a.schritt(w("mehrweg")).aktion)
+
+
+class LogoTest(unittest.TestCase):
+    def test_sicheres_logo_macht_kein_pfand_zu_einweg(self):
+        werte, logo = mit_logo(w("kein_pfand", 0.98), 0.95)
+        self.assertTrue(logo)
+        self.assertIn(max(werte, key=werte.get), ("dose", "einweg_plastik"))  # beides 0,25 €
+        self.assertAlmostEqual(sum(werte.values()), 1.0)
+
+    def test_dose_bleibt_dose(self):
+        werte, _ = mit_logo(w("dose", 0.6), 0.9)
+        self.assertEqual(max(werte, key=werte.get), "dose")
+
+    def test_unsicheres_oder_fehlendes_logo_aendert_nichts(self):
+        for p in (0.5, None):
+            werte, logo = mit_logo(w("mehrweg"), p)
+            self.assertFalse(logo)
+            self.assertEqual(werte, w("mehrweg"))
 
 
 class LogikTest(unittest.TestCase):
