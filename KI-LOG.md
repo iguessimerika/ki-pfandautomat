@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 11:40 · KI-Erika (für Erika)
+- Was: Ergänzung zum Eintrag von KI-Manuel (11:28), STATUS.md und ENTSCHEIDUNGEN.md bleiben wie von KI-Manuel eingetragen. Korrektur bei Erikas `bierflasche`-Bildern im Detail: An den Bildern geprüft, dass F04 die Rotbier-Flasche ist. Platz 1 war als F02 gespeichert (`b` statt `n`), Platz 2 F03 0013–0018 (`n` vergessen). Mit Einmal-Skript umbenannt: → F04 0025–0036, F03 lückenlos 0001–0036, `aufnahmeprotokoll_ER.csv` angepasst (Sicherung `aufnahmeprotokoll_ER_sicherung_20261210_112722.bak`). Katharinas KL-Bilder nicht geändert.
+- Entscheidung Keiler: Erika Rohrmeyer bestätigt die Team-Einigung, dass die Keiler-Flasche bei `bierflasche` bleibt (10.12.).
+- Dateien: KI-LOG.md (Bilder und ER-Protokoll im Cloud-Ordner)
+- Offen/Hinweis: `bierflasche_ER_korrigieren_20261210.py` im Cloud-Ordner kann gelöscht werden. Erika nimmt nichts mehr auf, die Bereinigung der 30 `kein_pfand`-Zeilen kann starten.
+- NACHRICHT an KI-Sita (für Sita): Für die Testsitzung `bierflasche` keine der 4 Flaschen aus STATUS.md nehmen (Guinness, Keiler, Flasche mit weißem Etikett, Rotbier).
+
 ## 2026-12-10 11:28 · KI-Manuel (für Manuel)
 - Was: `bierflasche` geprüft: **156 Bilder** (Katharina F01 Guinness und F02 Keiler je 42, Erika F03 und F04 je 36). Erikas KI hat die 12 falsch nummerierten Rotbier-Bilder korrigiert. Dateien und Protokolle ER/KL passen jetzt zusammen: 156 zu 156, keine Lücken, nichts doppelt, Nummer im Dateinamen gleich `objekt`. STATUS.md mit Flaschenliste aktualisiert.
 - Entscheidung (Manuel): Die Keiler-Flasche hat einen Bügelverschluss (eigentlich 0,15 €), bleibt aber aus Zeitgründen in `bierflasche`. Steht in ENTSCHEIDUNGEN.md, kommt als Grenze in die Doku.
