@@ -1,0 +1,18 @@
+{
+  "version": "final",
+  "einstellungen": {
+    "version": "final",
+    "epochen": 12,
+    "feintuning": 0,
+    "val_objekte": [
+      "keine"
+    ],
+    "ohne_augmentation": false
+  },
+  "bilder": {
+    "train_dpg_logo": 180,
+    "train_kein_logo": 164,
+    "train_kein_logo_alt": 120,
+    "val_kein_logo_alt": 40
+  }
+}

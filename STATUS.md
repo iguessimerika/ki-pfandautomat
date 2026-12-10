@@ -2,6 +2,18 @@
 
 Zuletzt aktualisiert: 2026-12-10
 
+## Stand Modell und Automat (10.12.2026 abends)
+
+**Automat zum Ausprobieren:** `git pull`, dann `py -3.12 pfandautomat.py` (TensorFlow nötig, siehe `skripte/training.py`). Beide Modelle liegen jetzt im Repo unter `modell/`:
+- `pfand_modell.keras` = Hauptmodell **V5** (val 93,8 %, Kein Pfand 90,9 %). Versuche V1–V5 mit Änderung und Grund in `modell/versuche.csv`.
+- `logo_modell.keras` = **Logo-Modell** (Endmodell mit allen Gegenständen; Messung V3 auf ungesehenen Gegenständen: 96,0 %, Pfandlogo erkannt 97,1 %). Pfandlogo ins gelbe Quadrat halten → 0,25 €, egal was das Hauptmodell sagt (siehe ENTSCHEIDUNGEN.md).
+
+**Bedienung:** Gegenstand hinhalten, nach „angenommen“ wieder wegnehmen, dann den nächsten. Bleibt er hängen: Enter.
+
+**GUI-Test Manuel (zu Hause):** Dose und Einweg (mit Logo) sehr gut, Kein Pfand gut. **Glas (Mehrweg, Bier) wird zu Hause oft als Kein Pfand erkannt**, Mehrweg teils nur ca. 57 %. Ursache: nur 3 Mehrweg- und 4 Bierflaschen, fremde Umgebung. Manuel nimmt am Wochenende mehr Glas-/Mehrweg-Bilder auf, danach V6.
+
+**Abschlusstest (Testsitzung T, 144 Bilder):** 41 % – die Testbilder sind meist aus großer Entfernung mit viel Raum im Bild aufgenommen, anders als die Trainingsbilder (Gegenstand nah im Rahmen). Kommt ehrlich in die Doku, als Lehre „Trainingsdaten müssen zum Einsatz passen“.
+
 ## In Arbeit (hier anmelden, bevor du Dateien änderst)
 
 | Wer | Was | Dateien | Seit |

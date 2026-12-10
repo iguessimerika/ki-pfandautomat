@@ -1,0 +1,26 @@
+{
+  "version": "v2",
+  "genauigkeit_val": 0.814,
+  "val_bilder": 86,
+  "recall_dpg_logo": 0.6667,
+  "recall_kein_logo": 0.8929,
+  "sicher_falsch": 5,
+  "einstellungen": {
+    "version": "v2",
+    "epochen": 20,
+    "feintuning": 30,
+    "val_objekte": [
+      "F03",
+      "F06"
+    ],
+    "ohne_augmentation": false
+  },
+  "bilder": {
+    "train_dpg_logo": 60,
+    "val_dpg_logo": 30,
+    "train_kein_logo": 48,
+    "val_kein_logo": 16,
+    "train_kein_logo_alt": 120,
+    "val_kein_logo_alt": 40
+  }
+}

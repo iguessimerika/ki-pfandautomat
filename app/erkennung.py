@@ -34,6 +34,18 @@ ANZEIGENAMEN = {
 
 STANDARD_MODELL = Path(__file__).resolve().parent.parent / "modell" / "pfand_modell.keras"
 
+# Logo-Modell: schaut nur auf das Quadrat in der Bildmitte (gleich groß wie in aufnahme.py)
+LOGO_KLASSEN = ["dpg_logo", "kein_logo"]
+LOGO_AUSSCHNITT = 320
+LOGO_MODELL = STANDARD_MODELL.with_name("logo_modell.keras")
+
+
+def logo_ausschnitt(bild_bgr: np.ndarray) -> tuple[int, int, int]:
+    """(x, y, Kantenlänge) des Quadrats in der Bildmitte."""
+    h, w = bild_bgr.shape[:2]
+    k = min(LOGO_AUSSCHNITT, h, w)
+    return (w - k) // 2, (h - k) // 2, k
+
 
 class Erkenner(Protocol):
     name: str
@@ -86,6 +98,13 @@ class ModellErkenner:
         self.name = f"Modell: {pfad.name}"
         if self.modell.output_shape[-1] != len(KLASSEN):
             raise ValueError(f"Modell hat {self.modell.output_shape[-1]} Ausgaben, erwartet {len(KLASSEN)}")
+        # Als Graph kompiliert ist ein Aufruf deutlich schneller als im Eager-Modus.
+        # Der erste Aufruf baut den Graphen (dauert ein paar Sekunden), deshalb gleich hier beim Laden.
+        self._rechnen = tf.function(
+            lambda x: self.modell(x, training=False),
+            input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
+        )
+        self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
 
     def _vorbereiten(self, bild_bgr: np.ndarray) -> np.ndarray:
         rgb = cv2.cvtColor(bild_bgr, cv2.COLOR_BGR2RGB)
@@ -93,8 +112,42 @@ class ModellErkenner:
         return klein.astype("float32")[np.newaxis]
 
     def vorhersage(self, bild_bgr: np.ndarray) -> dict[str, float]:
-        werte = self.modell(self._vorbereiten(bild_bgr), training=False).numpy()[0]
+        werte = self._rechnen(self._vorbereiten(bild_bgr)).numpy()[0]
         return dict(zip(KLASSEN, map(float, werte), strict=True))
+
+
+class LogoErkenner(ModellErkenner):
+    """Logo-Modell: Wahrscheinlichkeit, dass im Quadrat in der Bildmitte ein Pfandlogo ist."""
+
+    def __init__(self, pfad: Path) -> None:
+        import tensorflow as tf
+
+        self.modell = tf.keras.models.load_model(pfad)
+        _, self.hoehe, self.breite, _ = self.modell.input_shape
+        self.name = f"Logo-Modell: {pfad.name}"
+        if self.modell.output_shape[-1] != len(LOGO_KLASSEN):
+            raise ValueError(f"Logo-Modell hat {self.modell.output_shape[-1]} Ausgaben, erwartet {len(LOGO_KLASSEN)}")
+        self._rechnen = tf.function(
+            lambda x: self.modell(x, training=False),
+            input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
+        )
+        self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
+
+    def pfandlogo(self, bild_bgr: np.ndarray) -> float:
+        x, y, k = logo_ausschnitt(bild_bgr)
+        werte = self._rechnen(self._vorbereiten(bild_bgr[y:y + k, x:x + k])).numpy()[0]
+        return float(werte[LOGO_KLASSEN.index("dpg_logo")])
+
+
+def lade_logo_erkenner(pfad: Path | None = None) -> tuple[LogoErkenner | None, str]:
+    """Lädt das Logo-Modell, falls vorhanden. Ohne Logo-Modell läuft der Automat wie bisher."""
+    pfad = pfad or LOGO_MODELL
+    if not pfad.exists():
+        return None, "Kein Logo-Modell, Pfand nur nach Aussehen."
+    try:
+        return LogoErkenner(pfad), f"Logo-Modell geladen: {pfad.name}"
+    except Exception as fehler:  # ohne Logo-Modell weiterlaufen statt abstürzen
+        return None, f"Logo-Modell konnte nicht geladen werden ({fehler})."
 
 
 def lade_erkenner(modellpfad: Path | None = None, simulation: bool = False) -> tuple[Erkenner, str]:

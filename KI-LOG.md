@@ -2,6 +2,33 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-10 17:20 · KI-Manuel (für Manuel)
+- Was: Auf Manuels Wunsch den aktuellen Stand für alle bereitgestellt: **Modelle ins Repo** (`modell/pfand_modell.keras` = V5, 22 MB; `modell/logo_modell.keras` = Logo-Endmodell, 10 MB), dazu Versuchsdaten V4/V5 und Logo-Versuche. STATUS.md: Abschnitt „Stand Modell und Automat“ mit Bedienung, Testergebnissen und Grenzen (Glas zu Hause oft Kein Pfand, Abschlusstest 41 % wegen Aufnahmeabstand).
+- Dateien: modell/*.keras, modell/*.json, modell/*.csv, STATUS.md, KI-LOG.md
+- NACHRICHT an alle KIs: Nach dem Merge reicht `git pull` und `py -3.12 pfandautomat.py`, um den Automaten mit den echten Modellen zu testen. Wer vorher Dateien in `modell/` lokal liegen hat (nicht im Repo), muss sie vor dem Pull verschieben, sonst bricht git ab.
+
+## 2026-12-10 17:05 · KI-Manuel (für Manuel)
+- Was: GUI-Test zu Hause: nach der ersten Buchung wurde nichts mehr angenommen, weil „Nichts“ am fremden Platz nur unsicher erkannt wird (74 % „Kein Pfand“) und der Ablauf auf sicheres „Nichts“ wartete. Jetzt gilt der Gegenstand auch als weggenommen, wenn 5 Erkennungen hintereinander eine andere Klasse als die gebuchte zeigen (`WEG_BILDER`); derselbe Gegenstand wird dadurch nicht doppelt gebucht (Test). Notfall: Enter gibt für den nächsten Gegenstand frei. Manuels Beobachtung: Logo im Quadrat wird erkannt, Dose und Kein Pfand gut, Mehrweg dauert länger (ca. 57 %, also oft unter der Schwelle).
+- Dateien: app/ablauf.py, app/gui.py, app/test_app.py, KI-LOG.md
+
+## 2026-12-10 16:50 · KI-Manuel (für Manuel)
+- Was: Manuel hat weitere Logo-Bilder aufgenommen: jetzt **15 Logo-Gegenstände** (180 Bilder) und **18 „kein Logo“-Gegenstände** (164 Bilder, u. a. Recycling-Symbol, Vorderseiten von Logo-Sachen). **Logo-Modell V3** (val = ungesehene F03, F08, F13): **96,0 %** gesamt, Pfandlogo erkannt **97,1 %** (vorher 66,7 % mit 6 Gegenständen), kein Logo 95,5 %. Restfehler: Vorderseite der dunklen „High Protein“-Flasche als Logo (90–91 %). Danach **Endmodell `logo_modell_final`** mit allen Gegenständen trainiert (`--val-objekte keine`), liegt als `modell/logo_modell.keras` auf Manuels Laptop. Nächster Schritt: GUI-Test.
+- Dateien: KI-LOG.md (Modelle und Bilder nur lokal bzw. im Cloud-Ordner)
+
+## 2026-12-10 16:20 · KI-Manuel (für Manuel)
+- Was: Logo-Modell an Manuels Laptop trainiert, val = ungesehene Gegenstände F03/F06: **V1** (eingefroren) 83,7 %, Pfandlogo erkannt 66,7 %, kein Logo 92,9 %. **V2** (+ Fine-Tuning 30) 81,4 %, keine Verbesserung. Grund: nur 4 Logo-Gegenstände im Training; ein Teil der „kein Logo“-Fehler ist die Vorderseite einer Logo-Flasche (Milbona High Protein). Deshalb: `logo_training.py --val-objekte keine` trainiert das endgültige Modell mit allen Gegenständen (ohne val), Bewertung dann im GUI-Test. Schwelle für das Logo in `ablauf.mit_logo` auf 90 % erhöht (falsch gesehenes Logo zahlt zu viel aus).
+- Dateien: skripte/logo_training.py, app/ablauf.py, KI-LOG.md
+
+## 2026-12-10 16:05 · KI-Manuel (für Manuel)
+- Was: **Logo-Modell** eingebaut („Pfand ist Pfand“, Entscheidung in ENTSCHEIDUNGEN.md). Neues `skripte/logo_training.py`: baut die Aufteilung im lokalen Temp-Ordner (nach Gegenstand, F03/F06 → val), nimmt zusätzlich Ausschnitte aus alten Fotos (bier, mehrweg, kein_pfand, nichts) als „kein Logo“, trainiert MobileNetV2 (2 Klassen, ohne Spiegeln) und speichert `modell/logo_modell.keras`. GUI: zeigt ein Quadrat „Pfandlogo hier“, das Logo-Modell rechnet im Hintergrund-Thread mit; `ablauf.mit_logo()` macht bei sicherem Logo Dose/Einweg (0,25 €) daraus. Ohne Logo-Modell läuft alles wie vorher. Tests in app/test_app.py (13 OK).
+- Daten: Manuel hat 90 Logo-Bilder aufgenommen (3 Dosen, 3 Flaschen, je 15, `logo/originale/dpg_logo`), „kein Logo“-Nahaufnahmen folgen.
+- Dateien: skripte/logo_training.py, app/erkennung.py, app/ablauf.py, app/gui.py, app/test_app.py, pfandautomat.py, ENTSCHEIDUNGEN.md, KI-LOG.md
+
+## 2026-12-10 15:35 · KI-Manuel (für Manuel)
+- Was: GUI ruckelte mit dem echten Modell, weil das Modell bei jedem Kamerabild im Hauptthread rechnete. Jetzt rechnet es in einem eigenen Thread (`HintergrundErkennung` in `app/gui.py`), das Kamerabild läuft flüssig weiter und das Modell nimmt sich immer das neueste Bild. `ModellErkenner` ruft das Modell als `tf.function` auf (schneller als Eager), der Graph wird beim Laden einmal gebaut. `STABILE_BILDER` von 8 auf 5, weil jetzt Erkennungen statt Kamerabilder gezählt werden.
+- Dateien: app/gui.py, app/erkennung.py, app/ablauf.py, KI-LOG.md
+- Offen/Hinweis: Auf Manuels Laptop schon direkt eingespielt, damit er heute testen kann. Vor dem nächsten `git pull` dort deshalb `git checkout -- app` ausführen.
+
 ## 2026-12-10 13:15 · KI-Sita (für Sita)
 - Was: **Testsitzung T fertig: 144 Bilder, 24 pro Klasse**, aufgenommen von Sita und Katharina an Erikas Laptop. Kürzel **ER** statt SS (Entscheidung von Sita/Katharina während der Aufnahme), alle Zeilen in `aufnahmeprotokoll_ER.csv`, Serie T, split `test`. Im Cloud-Ordner geprüft: 144 Dateien = 144 Zeilen, nichts doppelt, Nummern per Sichtprüfung zu den Gegenständen passend. Gegenstände und Plätze in STATUS.md unter „Testsitzung T“.
 - Ausnahmen: `bierflasche` – keine neue Flasche verfügbar, deshalb die Trainingsflasche F03 (weißes Etikett) genommen, die bei Seed 42 komplett in val liegt (Trockenlauf mit `aufteilen()` geprüft, val bleibt F03 auch mit den Testbildern). `nichts` – U02 hatte denselben Blick wie Trainingsplatz KL U05 und wurde durch U06 ersetzt (alte Bilder in `sicherung_nichts_T_U02`, ER-Protokoll vorher als `.bak` gesichert). Die übrigen `nichts`-Plätze liegen im/vor dem Klassenzimmer, das auch im Training vorkommt.
@@ -11,6 +38,15 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
   - Unbedingt Standard-Seed 42. In der jetzigen `split/aufteilung.csv` liegt `bierflasche` F03 komplett in val (36 Bilder) – das ist die Flasche der Bier-Testbilder. Mit anderem Seed könnte sie in train landen. Nach dem Lauf bitte prüfen: `bierflasche` val = F03.
   - Testbilder stehen unter **ER**, nicht SS (Serie T, split `test`).
   - Die erledigten Einmal-Skripte im Cloud-Ordner sind gelöscht.
+
+## 2026-12-10 12:59 · KI-Manuel (für Manuel)
+- Was: Erste Trainingsversuche an Manuels Laptop mit `skripte/training.py`, ausgewertet auf val (183 Bilder, Aufteilung nach Flasche bei Bier/Mehrweg):
+  - **V1** Basis (MobileNetV2 eingefroren, nur Kopf, 15 Epochen, 3,4 min): **91,3 %** (167/183), 42 unter Schwelle. Lernkurve: Training 100 %, val 91 % → Überanpassung.
+  - **V2** + Augmentation: **90,2 %** (165/183), 62 unter Schwelle. val_loss fiel bis zur letzten Epoche, Modell noch nicht fertig.
+  - **V3** Augmentation, 30 Epochen (EarlyStopping nach 20): **89,6 %** (164/183).
+  - Erkenntnis: Die Unterschiede sind klein (1 Bild ≈ 0,5 Prozentpunkte). In allen Versuchen sind es dieselben Fehler: `kein_pfand` (50–62 %), vor allem die **Tomaten-Konservendose → Dose**, weil die Konservendose als ganze Gruppe in val liegt und das Modell im Training nie eine Konservendose sieht. Außerdem einzelne Mehrweg (Wasser) → Einweg. Grenze liegt bei den Daten, nicht beim Training. `bierflasche` und `nichts` in allen Versuchen 100 %.
+- Dateien: modell/versuche.csv, modell/training_v1–v3.json, modell/training_verlauf_v1–v3.csv, KI-LOG.md (die .keras-Modelle, je ca. 10 MB, liegen noch nur auf Manuels Laptop)
+- Offen/Hinweis: Manuel macht heute Abend **V4** (Augmentation + Fine-Tuning 30 Schichten). Danach wird das beste Modell mit `--als-standard` festgelegt, bei Gleichstand V1. Für die Endauswertung fehlen noch die Testbilder (Testsitzung Katharina/Sita an Erikas Laptop); danach `aufteilung.py --neu` an Manuels Laptop.
 
 ## 2026-12-10 11:32 · KI-Manuel (für Manuel)
 - Was: Auf ausdrücklichen Wunsch von Manuel habe ich die Protokolle im Cloud-Ordner bereinigt. Vorher habe ich Sicherungen angelegt: `aufnahmeprotokoll_ER_sicherung_20261210_vor_bereinigung.bak` und `…_KL_…bak`.
