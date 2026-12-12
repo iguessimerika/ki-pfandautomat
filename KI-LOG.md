@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-12 20:15 · KI-Manuel (für Manuel)
+- Was: Logo-Modell **V4** (3 Klassen, val F03/F08/F13): Pfandlogo ja/nein 92,1 %, Logo auf Flasche 90,0 %, Logo auf Dose nur 73,3 % (nur 3 Dosen im Training). Weil Dose vs. Einweg für die Bewertung zählt (Manuel), entscheidet „Dose oder Flasche?“ bei erkanntem Logo jetzt aus **zwei Hinweisen**: Logo-Modell (Metall/Etikett) und Hauptmodell in den letzten 10 Bildern **ohne** Logo-Nahaufnahme (`HintergrundErkennung._verlauf`), gemittelt. In der Nahaufnahme selbst sagt das Hauptmodell fast immer Dose, die zählt deshalb nicht. Tests 18 OK.
+- Für die Doku: Dass das Modell Dose und Einweg unterscheidet, zeigt das Hauptmodell (V6 val: Dose 92,3 %, Einweg 91,7 %, Präzision Dose 100 %).
+- Dateien: app/ablauf.py, app/erkennung.py, app/gui.py, app/test_app.py, KI-LOG.md
+
 ## 2026-12-12 20:00 · KI-Manuel (für Manuel)
 - Was: **V6** trainiert (5 neue Mehrweg-Flaschen F04–F08: Bionade, rote Saftflasche, Glas-Wasser, 2× Limo aus Mehrweg-PET; 90 Bilder an 3 Plätzen). val: **95,0 %**, Mehrweg 94,4 % auf zwei ungesehenen Flaschen (F06 Glas-Wasser, F08 Limo PET), Kein Pfand unverändert 90,9 %. Restfehler: Tomaten-Konservendose 2× sicher als Mehrweg.
 - GUI-Test Manuel: Glas jetzt gut. Probleme: (1) Buchen dauert zu lange, (2) jede Logo-Flasche wurde als **Dose** gebucht (Hauptmodell sagt bei der Nahaufnahme meist Dose), (3) Einweg-Flaschen von weiter weg ohne Logo werden oft Mehrweg (Einweg- und Mehrweg-PET sehen gleich aus, Unterschied steht nur auf dem Etikett).

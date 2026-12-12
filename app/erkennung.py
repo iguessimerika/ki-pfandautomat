@@ -137,14 +137,14 @@ class LogoErkenner(ModellErkenner):
         )
         self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
 
-    def pfandlogo(self, bild_bgr: np.ndarray) -> tuple[float, str | None]:
-        """(Wahrscheinlichkeit Pfandlogo, „dose“ / „einweg_plastik“ oder None, wenn das Modell das nicht weiß)."""
+    def pfandlogo(self, bild_bgr: np.ndarray) -> tuple[float, float | None]:
+        """(Wahrscheinlichkeit Pfandlogo, Anteil „Logo auf Dose“ oder None, wenn das Modell das nicht weiß)."""
         x, y, k = logo_ausschnitt(bild_bgr)
         werte = dict(zip(self.klassen, self._rechnen(self._vorbereiten(bild_bgr[y:y + k, x:x + k])).numpy()[0]))
         if "dpg_logo" in werte:  # altes Modell ohne Dose/Flasche
             return float(werte["dpg_logo"]), None
         dose, flasche = float(werte["logo_dose"]), float(werte["logo_flasche"])
-        return dose + flasche, ("dose" if dose >= flasche else "einweg_plastik")
+        return dose + flasche, dose / (dose + flasche or 1.0)
 
 
 def lade_logo_erkenner(pfad: Path | None = None) -> tuple[LogoErkenner | None, str]:

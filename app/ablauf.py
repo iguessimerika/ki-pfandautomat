@@ -87,20 +87,34 @@ class Ablauf:
 LOGO_SCHWELLE = 0.90  # strenger als 80 %: ein falsch gesehenes Logo zahlt 0,25 € zu viel aus
 
 
-def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: tuple[float, str | None] | None,
+FLASCHEN = ("einweg_plastik", "mehrweg", "bierflasche")
+
+
+def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: tuple[float, float | None] | None,
+             verlauf: list[dict[str, float]] | None = None,
              schwellenwert: float = LOGO_SCHWELLE) -> tuple[dict[str, float], bool]:
     """Pfand ist Pfand: Ist das Pfandlogo sicher erkannt, zählt es als Einweg-Pfand (0,25 €).
 
-    Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), sagt das Logo-Modell selbst
-    (Logo auf Dose / auf Flasche). Nur beim alten Logo-Modell ohne diese Angabe entscheidet das Hauptmodell.
+    pfandlogo = (Wahrscheinlichkeit Pfandlogo, Anteil „Logo auf Dose“ oder None beim alten Logo-Modell).
+    Ob Dose oder Einweg-Plastikflasche gebucht wird, entscheiden zwei Hinweise gemeinsam:
+      1. das Logo-Modell (Logo auf Metall oder auf Etikett),
+      2. das Hauptmodell in den Bildern kurz davor, als der Gegenstand noch nicht ganz nah dran war
+         (verlauf). In der Nahaufnahme selbst sagt das Hauptmodell fast immer „Dose“, die zählt nicht.
     Gibt die (eventuell geänderten) Wahrscheinlichkeiten zurück und ob das Logo den Ausschlag gab.
     """
     if pfandlogo is None or pfandlogo[0] < schwellenwert:
         return wahrscheinlichkeiten, False
-    p, klasse = pfandlogo
-    if klasse is None:  # Dose oder Flasche? Flaschen-Klassen zusammen gegen Dose
-        flasche = sum(wahrscheinlichkeiten.get(k, 0) for k in ("einweg_plastik", "mehrweg", "bierflasche"))
-        klasse = "dose" if wahrscheinlichkeiten.get("dose", 0) >= flasche else "einweg_plastik"
+    p, logo_dose = pfandlogo
+    anteile = [logo_dose] if logo_dose is not None else []
+    if verlauf:
+        dose = sum(v.get("dose", 0) for v in verlauf)
+        flasche = sum(v.get(k, 0) for v in verlauf for k in FLASCHEN)
+        if dose + flasche >= 1.0:  # mindestens ungefähr ein Bild, auf dem wirklich etwas zu sehen war
+            anteile.append(dose / (dose + flasche))
+    if not anteile:  # nichts anderes da: aktuelles Bild des Hauptmodells
+        flasche = sum(wahrscheinlichkeiten.get(k, 0) for k in FLASCHEN)
+        anteile.append(1.0 if wahrscheinlichkeiten.get("dose", 0) >= flasche else 0.0)
+    klasse = "dose" if sum(anteile) / len(anteile) >= 0.5 else "einweg_plastik"
     rest = sum(v for k, v in wahrscheinlichkeiten.items() if k != klasse) or 1.0
     neu = {k: (1 - p) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
     neu[klasse] = p
