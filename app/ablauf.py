@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from app.erkennung import ANZEIGENAMEN
 
 SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
-STABILE_BILDER = 5       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
-WEG_BILDER = 5           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
+STABILE_BILDER = 3       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
+WEG_BILDER = 4           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 
@@ -87,18 +87,35 @@ class Ablauf:
 LOGO_SCHWELLE = 0.90  # strenger als 80 %: ein falsch gesehenes Logo zahlt 0,25 € zu viel aus
 
 
-def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: float | None,
+FLASCHEN = ("einweg_plastik", "mehrweg", "bierflasche")
+
+
+def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: tuple[float, float | None] | None,
+             verlauf: list[dict[str, float]] | None = None,
              schwellenwert: float = LOGO_SCHWELLE) -> tuple[dict[str, float], bool]:
     """Pfand ist Pfand: Ist das Pfandlogo sicher erkannt, zählt es als Einweg-Pfand (0,25 €).
 
-    Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), entscheidet das Hauptmodell.
+    pfandlogo = (Wahrscheinlichkeit Pfandlogo, Anteil „Logo auf Dose“ oder None beim alten Logo-Modell).
+    Ob Dose oder Einweg-Plastikflasche gebucht wird, entscheiden zwei Hinweise gemeinsam:
+      1. das Logo-Modell (Logo auf Metall oder auf Etikett),
+      2. das Hauptmodell in den Bildern kurz davor, als der Gegenstand noch nicht ganz nah dran war
+         (verlauf). In der Nahaufnahme selbst sagt das Hauptmodell fast immer „Dose“, die zählt nicht.
     Gibt die (eventuell geänderten) Wahrscheinlichkeiten zurück und ob das Logo den Ausschlag gab.
     """
-    if pfandlogo is None or pfandlogo < schwellenwert:
+    if pfandlogo is None or pfandlogo[0] < schwellenwert:
         return wahrscheinlichkeiten, False
-    klasse = "dose" if wahrscheinlichkeiten.get("dose", 0) >= wahrscheinlichkeiten.get("einweg_plastik", 0) \
-        else "einweg_plastik"
+    p, logo_dose = pfandlogo
+    anteile = [logo_dose] if logo_dose is not None else []
+    if verlauf:
+        dose = sum(v.get("dose", 0) for v in verlauf)
+        flasche = sum(v.get(k, 0) for v in verlauf for k in FLASCHEN)
+        if dose + flasche >= 1.0:  # mindestens ungefähr ein Bild, auf dem wirklich etwas zu sehen war
+            anteile.append(dose / (dose + flasche))
+    if not anteile:  # nichts anderes da: aktuelles Bild des Hauptmodells
+        flasche = sum(wahrscheinlichkeiten.get(k, 0) for k in FLASCHEN)
+        anteile.append(1.0 if wahrscheinlichkeiten.get("dose", 0) >= flasche else 0.0)
+    klasse = "dose" if sum(anteile) / len(anteile) >= 0.5 else "einweg_plastik"
     rest = sum(v for k, v in wahrscheinlichkeiten.items() if k != klasse) or 1.0
-    neu = {k: (1 - pfandlogo) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
-    neu[klasse] = pfandlogo
+    neu = {k: (1 - p) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
+    neu[klasse] = p
     return neu, True

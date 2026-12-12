@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-12 20:30 · KI-Manuel (für Manuel)
+- Was: **Bisher bester GUI-Test** (Manuel): 2 Dosen, 2 Einweg-Flaschen (mit Logo), 2 Mehrweg-Flaschen – alles richtig, Summe 1,30 €. Kaugummidose (Plastik, kein Pfand) blieb unsicher, nicht gebucht. Modelle ins Repo: `pfand_modell.keras` = **V6**, `logo_modell.keras` = Logo-Endmodell **final2** (3 Klassen), dazu Versuchsdaten. STATUS.md „Stand Modell und Automat“ aktualisiert.
+- Dateien: modell/*, STATUS.md, KI-LOG.md
+- NACHRICHT an alle KIs: Nach dem Merge `git pull` und `py -3.12 pfandautomat.py`. Bedienung steht in STATUS.md (Pfandlogo ins gelbe Quadrat halten).
+
+## 2026-12-12 20:15 · KI-Manuel (für Manuel)
+- Was: Logo-Modell **V4** (3 Klassen, val F03/F08/F13): Pfandlogo ja/nein 92,1 %, Logo auf Flasche 90,0 %, Logo auf Dose nur 73,3 % (nur 3 Dosen im Training). Weil Dose vs. Einweg für die Bewertung zählt (Manuel), entscheidet „Dose oder Flasche?“ bei erkanntem Logo jetzt aus **zwei Hinweisen**: Logo-Modell (Metall/Etikett) und Hauptmodell in den letzten 10 Bildern **ohne** Logo-Nahaufnahme (`HintergrundErkennung._verlauf`), gemittelt. In der Nahaufnahme selbst sagt das Hauptmodell fast immer Dose, die zählt deshalb nicht. Tests 18 OK.
+- Für die Doku: Dass das Modell Dose und Einweg unterscheidet, zeigt das Hauptmodell (V6 val: Dose 92,3 %, Einweg 91,7 %, Präzision Dose 100 %).
+- Dateien: app/ablauf.py, app/erkennung.py, app/gui.py, app/test_app.py, KI-LOG.md
+
+## 2026-12-12 20:00 · KI-Manuel (für Manuel)
+- Was: **V6** trainiert (5 neue Mehrweg-Flaschen F04–F08: Bionade, rote Saftflasche, Glas-Wasser, 2× Limo aus Mehrweg-PET; 90 Bilder an 3 Plätzen). val: **95,0 %**, Mehrweg 94,4 % auf zwei ungesehenen Flaschen (F06 Glas-Wasser, F08 Limo PET), Kein Pfand unverändert 90,9 %. Restfehler: Tomaten-Konservendose 2× sicher als Mehrweg.
+- GUI-Test Manuel: Glas jetzt gut. Probleme: (1) Buchen dauert zu lange, (2) jede Logo-Flasche wurde als **Dose** gebucht (Hauptmodell sagt bei der Nahaufnahme meist Dose), (3) Einweg-Flaschen von weiter weg ohne Logo werden oft Mehrweg (Einweg- und Mehrweg-PET sehen gleich aus, Unterschied steht nur auf dem Etikett).
+- Änderungen: Logo-Modell bekommt **3 Klassen** (`kein_logo`, `logo_dose`, `logo_flasche`); welche Logo-Aufnahmen Dosen sind, steht in `LOGO_DOSEN` in `skripte/logo_training.py` (F01, F02, F03, F07). Das Logo-Modell entscheidet jetzt selbst Dose oder Flasche, altes 2-Klassen-Modell wird weiter unterstützt. `STABILE_BILDER` 5 → 3, `WEG_BILDER` 5 → 4 (beide Modelle laufen nacheinander, eine Erkennung dauert länger). Tests angepasst (16 OK).
+- Dateien: app/erkennung.py, app/ablauf.py, app/test_app.py, skripte/logo_training.py, KI-LOG.md
+
+## 2026-12-12 18:05 · KI-Manuel (für Manuel)
+- Was: `aufnahme.py`: Beim Platzwechsel (`w`) geht es jetzt wieder bei der Startnummer weiter (`--objekt`), nicht immer bei F01. Nötig, weil Manuel 5 neue Mehrweg-Flaschen als F04–F08 aufnimmt: Mehrweg wird nach Flasche aufgeteilt (Gruppe = Klasse + Nummer), F01–F03 sind schon Club-Mate, Mio Mio, Wasser.
+- Dateien: skripte/aufnahme.py, KI-LOG.md
+
 ## 2026-12-10 17:20 · KI-Manuel (für Manuel)
 - Was: Auf Manuels Wunsch den aktuellen Stand für alle bereitgestellt: **Modelle ins Repo** (`modell/pfand_modell.keras` = V5, 22 MB; `modell/logo_modell.keras` = Logo-Endmodell, 10 MB), dazu Versuchsdaten V4/V5 und Logo-Versuche. STATUS.md: Abschnitt „Stand Modell und Automat“ mit Bedienung, Testergebnissen und Grenzen (Glas zu Hause oft Kein Pfand, Abschlusstest 41 % wegen Aufnahmeabstand).
 - Dateien: modell/*.keras, modell/*.json, modell/*.csv, STATUS.md, KI-LOG.md

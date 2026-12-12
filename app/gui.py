@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import threading
+from collections import deque
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
@@ -50,6 +51,8 @@ class HintergrundErkennung:
         self._bild = None
         self._ergebnis: tuple[dict[str, float], bool] | None = None
         self._laeuft = True
+        # Hauptmodell in den letzten Bildern ohne Logo-Nahaufnahme: hilft bei „Dose oder Flasche?“
+        self._verlauf: deque[dict[str, float]] = deque(maxlen=10)
         threading.Thread(target=self._schleife, daemon=True).start()
 
     def bild_abgeben(self, bild) -> None:
@@ -76,7 +79,10 @@ class HintergrundErkennung:
             if bild is None or not self._laeuft:
                 continue
             pfandlogo = self.logo.pfandlogo(bild) if self.logo else None
-            ergebnis = mit_logo(self.erkenner.vorhersage(bild), pfandlogo)
+            werte = self.erkenner.vorhersage(bild)
+            if pfandlogo is None or pfandlogo[0] < 0.5:  # keine Logo-Nahaufnahme: Bild zählt für Dose/Flasche
+                self._verlauf.append(werte)
+            ergebnis = mit_logo(werte, pfandlogo, list(self._verlauf))
             with self._sperre:
                 self._ergebnis = ergebnis
 

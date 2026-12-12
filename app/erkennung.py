@@ -35,7 +35,9 @@ ANZEIGENAMEN = {
 STANDARD_MODELL = Path(__file__).resolve().parent.parent / "modell" / "pfand_modell.keras"
 
 # Logo-Modell: schaut nur auf das Quadrat in der Bildmitte (gleich groß wie in aufnahme.py)
-LOGO_KLASSEN = ["dpg_logo", "kein_logo"]
+# Seit 12.12.: drei Klassen, damit das Logo-Modell auch sagt, ob das Logo auf einer Dose oder Flasche ist
+LOGO_KLASSEN = ["kein_logo", "logo_dose", "logo_flasche"]
+LOGO_KLASSEN_ALT = ["dpg_logo", "kein_logo"]  # erstes Logo-Modell (10.12.), wird weiter unterstützt
 LOGO_AUSSCHNITT = 320
 LOGO_MODELL = STANDARD_MODELL.with_name("logo_modell.keras")
 
@@ -125,18 +127,24 @@ class LogoErkenner(ModellErkenner):
         self.modell = tf.keras.models.load_model(pfad)
         _, self.hoehe, self.breite, _ = self.modell.input_shape
         self.name = f"Logo-Modell: {pfad.name}"
-        if self.modell.output_shape[-1] != len(LOGO_KLASSEN):
-            raise ValueError(f"Logo-Modell hat {self.modell.output_shape[-1]} Ausgaben, erwartet {len(LOGO_KLASSEN)}")
+        ausgaben = self.modell.output_shape[-1]
+        self.klassen = {3: LOGO_KLASSEN, 2: LOGO_KLASSEN_ALT}.get(ausgaben)
+        if self.klassen is None:
+            raise ValueError(f"Logo-Modell hat {ausgaben} Ausgaben, erwartet 2 oder 3")
         self._rechnen = tf.function(
             lambda x: self.modell(x, training=False),
             input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
         )
         self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
 
-    def pfandlogo(self, bild_bgr: np.ndarray) -> float:
+    def pfandlogo(self, bild_bgr: np.ndarray) -> tuple[float, float | None]:
+        """(Wahrscheinlichkeit Pfandlogo, Anteil „Logo auf Dose“ oder None, wenn das Modell das nicht weiß)."""
         x, y, k = logo_ausschnitt(bild_bgr)
-        werte = self._rechnen(self._vorbereiten(bild_bgr[y:y + k, x:x + k])).numpy()[0]
-        return float(werte[LOGO_KLASSEN.index("dpg_logo")])
+        werte = dict(zip(self.klassen, self._rechnen(self._vorbereiten(bild_bgr[y:y + k, x:x + k])).numpy()[0]))
+        if "dpg_logo" in werte:  # altes Modell ohne Dose/Flasche
+            return float(werte["dpg_logo"]), None
+        dose, flasche = float(werte["logo_dose"]), float(werte["logo_flasche"])
+        return dose + flasche, dose / (dose + flasche or 1.0)
 
 
 def lade_logo_erkenner(pfad: Path | None = None) -> tuple[LogoErkenner | None, str]:

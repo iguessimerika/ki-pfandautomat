@@ -320,6 +320,7 @@ def aufnehmen(args: argparse.Namespace) -> None:
         # Jeder Platz ist eine eigene Umgebung: mit der ersten heute noch freien U-Nummer beginnen
         _, heute_belegt = zaehlen(basis, args.klasse, args.serie, args.person, heute)
         objekt_nr = naechste_freie(objekte, set(heute_belegt))
+    start_nr = objekt_nr  # beim Platzwechsel wieder hier anfangen (z. B. --objekt F04 fuer neue Flaschen)
     wechsel_nach = PLATZ_WECHSEL_NACH.get(args.klasse, 20)
     haltungen = HALTUNGEN_NICHTS if args.klasse == "nichts" else HALTUNGEN
 
@@ -395,9 +396,9 @@ def aufnehmen(args: argparse.Namespace) -> None:
                 _, heute_belegt = zaehlen(basis, args.klasse, args.serie, args.person, heute)
                 objekt_nr = naechste_freie(objekte, set(heute_belegt), objekt_nr + 1)
                 meldung = f"Platz {platz_nr}: neue Umgebung {objekte[objekt_nr]}"
-            else:  # meist dieselben Gegenstaende -> wieder ab F01
-                objekt_nr = 0
-                meldung = f"Platz {platz_nr}: wieder ab {objekte[0]}. Neue Gegenstaende? Mit n weiter"
+            else:  # meist dieselben Gegenstaende -> wieder ab dem ersten (F01 oder --objekt)
+                objekt_nr = start_nr
+                meldung = f"Platz {platz_nr}: wieder ab {objekte[start_nr]}. Neue Gegenstaende? Mit n weiter"
             meldung_farbe = (0, 255, 0)
         elif taste == ord("v") and einfach:
             haltung_nr = (haltung_nr + 1) % len(haltungen)
