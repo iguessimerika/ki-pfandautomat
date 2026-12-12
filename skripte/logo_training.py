@@ -6,8 +6,11 @@ Warum: Das Hauptmodell entscheidet nach dem Aussehen des Behälters. Pfand erken
 Bildmitte. Erkennt es das Logo sicher, bucht der Automat 0,25 €, egal was das Hauptmodell meint.
 
 Klassen (alphabetisch, so wie Keras sie sortiert):
-    dpg_logo    Einweg-Pfandlogo (DPG) im Ausschnitt
-    kein_logo   kein Pfandlogo im Ausschnitt
+    kein_logo      kein Pfandlogo im Ausschnitt
+    logo_dose      Einweg-Pfandlogo (DPG) auf einer Dose
+    logo_flasche   Einweg-Pfandlogo (DPG) auf einer Flasche
+    (Seit 12.12.: Mit nur „Logo ja/nein“ wurde jede Logo-Flasche als Dose gebucht, weil das Hauptmodell
+    bei der Nahaufnahme meist „Dose“ sagt. Ob Dose oder Flasche, sieht man am Ausschnitt gut: Metall.)
 
 Woher die Bilder kommen:
     <Cloud-Ordner>/logo/originale/dpg_logo/    aufgenommen mit aufnahme.py --klasse dpg_logo --serie LG1
@@ -55,6 +58,15 @@ SEED = 42
 ALTE_KLASSEN = ["bierflasche", "mehrweg", "kein_pfand", "nichts"]  # dort ist garantiert kein Pfandlogo
 ALT_JE_KLASSE = {"train": 30, "val": 10}  # so viele alte Fotos je Klasse, damit die neuen nicht untergehen
 
+# Welche Logo-Aufnahmen (Ordner dpg_logo) Dosen sind; alles andere dort sind Flaschen.
+# Schlüssel: Serie_Gegenstand_Person aus dem Dateinamen. Bei neuen Logo-Dosen hier ergänzen.
+LOGO_DOSEN = {"LG01_F01_MH", "LG01_F02_MH", "LG01_F03_MH", "LG01_F07_MH"}
+
+
+def logo_art(dateiname: str) -> str:
+    teile = Path(dateiname).stem.split("_")  # dpg_logo_LG01_F01_MH_0001
+    return "logo_dose" if "_".join(teile[2:5]) in LOGO_DOSEN else "logo_flasche"
+
 
 def objekt_von(dateiname: str) -> str:
     treffer = re.search(r"_(F\d\d)_", dateiname)
@@ -74,17 +86,18 @@ def mitte_ausschneiden(quelle: Path, ziel: Path) -> None:
 
 
 def aufteilung_bauen(datenordner: Path, ziel: Path, val_objekte: set[str]) -> Counter:
-    """Baut ziel/train|val/dpg_logo|kein_logo und gibt die Anzahl je (Teil, Klasse) zurück."""
+    """Baut ziel/train|val/<Klasse> und gibt die Anzahl je (Teil, Klasse) zurück."""
     anzahl: Counter = Counter()
     for teil in ("train", "val"):
         for klasse in LOGO_KLASSEN:
             (ziel / teil / klasse).mkdir(parents=True, exist_ok=True)
 
     # 1. Eigene Logo-Aufnahmen (schon als Ausschnitt gespeichert)
-    for klasse in LOGO_KLASSEN:
-        ordner = datenordner / "logo" / "originale" / klasse
+    for quelle in ("dpg_logo", "kein_logo"):
+        ordner = datenordner / "logo" / "originale" / quelle
         for bild in sorted(ordner.glob("*.jpg")) if ordner.is_dir() else []:
             teil = "val" if objekt_von(bild.name) in val_objekte else "train"
+            klasse = logo_art(bild.name) if quelle == "dpg_logo" else "kein_logo"
             shutil.copy2(bild, ziel / teil / klasse / bild.name)
             anzahl[(teil, klasse)] += 1
 
@@ -144,10 +157,12 @@ def main(argv: list[str] | None = None) -> None:
         anzahl = aufteilung_bauen(args.datenordner, split, set(args.val_objekte))
         print("Bilder:")
         for teil in ("train", "val"):
-            print(f"  {teil}: Pfandlogo {anzahl[(teil, 'dpg_logo')]}, kein Logo {anzahl[(teil, 'kein_logo')]} "
+            print(f"  {teil}: Logo auf Dose {anzahl[(teil, 'logo_dose')]}, Logo auf Flasche "
+                  f"{anzahl[(teil, 'logo_flasche')]}, kein Logo {anzahl[(teil, 'kein_logo')]} "
                   f"+ {anzahl[(teil, 'kein_logo_alt')]} aus alten Fotos")
         ohne_val = args.val_objekte == ["keine"]
-        if not anzahl[("train", "dpg_logo")] or (not ohne_val and not anzahl[("val", "dpg_logo")]):
+        logo = [anzahl[(t, k)] for t in ("train", "val") for k in ("logo_dose", "logo_flasche")]
+        if not all(logo[:2]) or (not ohne_val and not any(logo[2:])):
             sys.exit("Zu wenige Logo-Bilder in train oder val. Gibt es Gegenstände " + ", ".join(args.val_objekte) + "?")
 
         def laden(teil: str, mischen: bool):
@@ -203,6 +218,10 @@ def main(argv: list[str] | None = None) -> None:
             anteil = float((vorhersage[maske] == i).mean())
             ergebnis[f"recall_{k}"] = round(anteil, 4)
             print(f"  {k}: {anteil:.1%} von {int(maske.sum())} richtig")
+    ist_logo = lambda a: a != LOGO_KLASSEN.index("kein_logo")  # noqa: E731
+    logo_richtig = float(np.mean([ist_logo(a) == ist_logo(b) for a, b in zip(wahr, vorhersage)]))
+    ergebnis["logo_ja_nein"] = round(logo_richtig, 4)
+    print(f"  Pfandlogo ja/nein (egal ob Dose oder Flasche): {logo_richtig:.1%}")
     sicher_falsch = [(val_dateien[j], LOGO_KLASSEN[vorhersage[j]], float(werte[j].max()))
                      for j in range(len(wahr)) if vorhersage[j] != wahr[j] and werte[j].max() >= 0.8]
     if sicher_falsch:

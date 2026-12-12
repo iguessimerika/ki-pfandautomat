@@ -74,17 +74,23 @@ class WegnehmenTest(unittest.TestCase):
 
 class LogoTest(unittest.TestCase):
     def test_sicheres_logo_macht_kein_pfand_zu_einweg(self):
-        werte, logo = mit_logo(w("kein_pfand", 0.98), 0.95)
+        werte, logo = mit_logo(w("kein_pfand", 0.98), (0.95, "einweg_plastik"))
         self.assertTrue(logo)
-        self.assertIn(max(werte, key=werte.get), ("dose", "einweg_plastik"))  # beides 0,25 €
+        self.assertEqual(max(werte, key=werte.get), "einweg_plastik")
         self.assertAlmostEqual(sum(werte.values()), 1.0)
 
-    def test_dose_bleibt_dose(self):
-        werte, _ = mit_logo(w("dose", 0.6), 0.9)
+    def test_logo_modell_sagt_flasche_auch_wenn_hauptmodell_dose_meint(self):
+        werte, _ = mit_logo(w("dose", 0.9), (0.95, "einweg_plastik"))
+        self.assertEqual(max(werte, key=werte.get), "einweg_plastik")
+
+    def test_altes_logo_modell_flasche_aus_hauptmodell(self):
+        werte, _ = mit_logo(w("mehrweg", 0.7), (0.95, None))
+        self.assertEqual(max(werte, key=werte.get), "einweg_plastik")
+        werte, _ = mit_logo(w("dose", 0.7), (0.95, None))
         self.assertEqual(max(werte, key=werte.get), "dose")
 
     def test_unsicheres_oder_fehlendes_logo_aendert_nichts(self):
-        for p in (0.5, None):
+        for p in ((0.5, "dose"), None):
             werte, logo = mit_logo(w("mehrweg"), p)
             self.assertFalse(logo)
             self.assertEqual(werte, w("mehrweg"))

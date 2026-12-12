@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from app.erkennung import ANZEIGENAMEN
 
 SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
-STABILE_BILDER = 5       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
-WEG_BILDER = 5           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
+STABILE_BILDER = 3       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
+WEG_BILDER = 4           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 
@@ -87,18 +87,21 @@ class Ablauf:
 LOGO_SCHWELLE = 0.90  # strenger als 80 %: ein falsch gesehenes Logo zahlt 0,25 € zu viel aus
 
 
-def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: float | None,
+def mit_logo(wahrscheinlichkeiten: dict[str, float], pfandlogo: tuple[float, str | None] | None,
              schwellenwert: float = LOGO_SCHWELLE) -> tuple[dict[str, float], bool]:
     """Pfand ist Pfand: Ist das Pfandlogo sicher erkannt, zählt es als Einweg-Pfand (0,25 €).
 
-    Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), entscheidet das Hauptmodell.
+    Ob es als Dose oder Einweg-Plastikflasche gebucht wird (beides 0,25 €), sagt das Logo-Modell selbst
+    (Logo auf Dose / auf Flasche). Nur beim alten Logo-Modell ohne diese Angabe entscheidet das Hauptmodell.
     Gibt die (eventuell geänderten) Wahrscheinlichkeiten zurück und ob das Logo den Ausschlag gab.
     """
-    if pfandlogo is None or pfandlogo < schwellenwert:
+    if pfandlogo is None or pfandlogo[0] < schwellenwert:
         return wahrscheinlichkeiten, False
-    klasse = "dose" if wahrscheinlichkeiten.get("dose", 0) >= wahrscheinlichkeiten.get("einweg_plastik", 0) \
-        else "einweg_plastik"
+    p, klasse = pfandlogo
+    if klasse is None:  # Dose oder Flasche? Flaschen-Klassen zusammen gegen Dose
+        flasche = sum(wahrscheinlichkeiten.get(k, 0) for k in ("einweg_plastik", "mehrweg", "bierflasche"))
+        klasse = "dose" if wahrscheinlichkeiten.get("dose", 0) >= flasche else "einweg_plastik"
     rest = sum(v for k, v in wahrscheinlichkeiten.items() if k != klasse) or 1.0
-    neu = {k: (1 - pfandlogo) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
-    neu[klasse] = pfandlogo
+    neu = {k: (1 - p) * v / rest for k, v in wahrscheinlichkeiten.items() if k != klasse}
+    neu[klasse] = p
     return neu, True

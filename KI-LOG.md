@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-12 20:00 · KI-Manuel (für Manuel)
+- Was: **V6** trainiert (5 neue Mehrweg-Flaschen F04–F08: Bionade, rote Saftflasche, Glas-Wasser, 2× Limo aus Mehrweg-PET; 90 Bilder an 3 Plätzen). val: **95,0 %**, Mehrweg 94,4 % auf zwei ungesehenen Flaschen (F06 Glas-Wasser, F08 Limo PET), Kein Pfand unverändert 90,9 %. Restfehler: Tomaten-Konservendose 2× sicher als Mehrweg.
+- GUI-Test Manuel: Glas jetzt gut. Probleme: (1) Buchen dauert zu lange, (2) jede Logo-Flasche wurde als **Dose** gebucht (Hauptmodell sagt bei der Nahaufnahme meist Dose), (3) Einweg-Flaschen von weiter weg ohne Logo werden oft Mehrweg (Einweg- und Mehrweg-PET sehen gleich aus, Unterschied steht nur auf dem Etikett).
+- Änderungen: Logo-Modell bekommt **3 Klassen** (`kein_logo`, `logo_dose`, `logo_flasche`); welche Logo-Aufnahmen Dosen sind, steht in `LOGO_DOSEN` in `skripte/logo_training.py` (F01, F02, F03, F07). Das Logo-Modell entscheidet jetzt selbst Dose oder Flasche, altes 2-Klassen-Modell wird weiter unterstützt. `STABILE_BILDER` 5 → 3, `WEG_BILDER` 5 → 4 (beide Modelle laufen nacheinander, eine Erkennung dauert länger). Tests angepasst (16 OK).
+- Dateien: app/erkennung.py, app/ablauf.py, app/test_app.py, skripte/logo_training.py, KI-LOG.md
+
 ## 2026-12-12 18:05 · KI-Manuel (für Manuel)
 - Was: `aufnahme.py`: Beim Platzwechsel (`w`) geht es jetzt wieder bei der Startnummer weiter (`--objekt`), nicht immer bei F01. Nötig, weil Manuel 5 neue Mehrweg-Flaschen als F04–F08 aufnimmt: Mehrweg wird nach Flasche aufgeteilt (Gruppe = Klasse + Nummer), F01–F03 sind schon Club-Mate, Mio Mio, Wasser.
 - Dateien: skripte/aufnahme.py, KI-LOG.md
