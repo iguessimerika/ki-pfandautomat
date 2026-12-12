@@ -1,0 +1,31 @@
+{
+  "version": "v4",
+  "genauigkeit_val": 0.8911,
+  "val_bilder": 101,
+  "recall_kein_logo": 0.9242,
+  "recall_logo_dose": 0.7333,
+  "recall_logo_flasche": 0.9,
+  "logo_ja_nein": 0.9208,
+  "sicher_falsch": 3,
+  "einstellungen": {
+    "version": "v4",
+    "epochen": 20,
+    "feintuning": 0,
+    "val_objekte": [
+      "F03",
+      "F08",
+      "F13"
+    ],
+    "ohne_augmentation": false
+  },
+  "bilder": {
+    "train_logo_dose": 40,
+    "val_logo_dose": 15,
+    "train_logo_flasche": 105,
+    "val_logo_flasche": 20,
+    "train_kein_logo": 138,
+    "val_kein_logo": 26,
+    "train_kein_logo_alt": 120,
+    "val_kein_logo_alt": 40
+  }
+}

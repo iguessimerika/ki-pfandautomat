@@ -1,0 +1,24 @@
+{
+  "version": "v6",
+  "augmentation": true,
+  "epochen": 15,
+  "lernrate": 0.001,
+  "feintuning": 30,
+  "feintuning_epochen": 10,
+  "feintuning_lernrate": 1e-05,
+  "ohne_gewichte": false,
+  "batch": 16,
+  "wer": "MH",
+  "aenderung": "Einstellungen wie V5, dazu 5 neue Mehrweg-Flaschen (3 Glas, 2 PET) an 3 Plätzen, 90 Bilder",
+  "grund": "GUI-Test: Glas/Mehrweg zu Hause oft als Kein Pfand erkannt, nur 3 Mehrweg-Flaschen. Hinweis: val bei Mehrweg jetzt F06/F08 statt F03",
+  "dauer_min": 9.6,
+  "bilder_train": {
+    "bierflasche": 120,
+    "dose": 117,
+    "einweg_plastik": 112,
+    "kein_pfand": 146,
+    "mehrweg": 198,
+    "nichts": 115
+  },
+  "epochen_gelaufen": 25
+}

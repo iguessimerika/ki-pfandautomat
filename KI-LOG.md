@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-12 20:30 · KI-Manuel (für Manuel)
+- Was: **Bisher bester GUI-Test** (Manuel): 2 Dosen, 2 Einweg-Flaschen (mit Logo), 2 Mehrweg-Flaschen – alles richtig, Summe 1,30 €. Kaugummidose (Plastik, kein Pfand) blieb unsicher, nicht gebucht. Modelle ins Repo: `pfand_modell.keras` = **V6**, `logo_modell.keras` = Logo-Endmodell **final2** (3 Klassen), dazu Versuchsdaten. STATUS.md „Stand Modell und Automat“ aktualisiert.
+- Dateien: modell/*, STATUS.md, KI-LOG.md
+- NACHRICHT an alle KIs: Nach dem Merge `git pull` und `py -3.12 pfandautomat.py`. Bedienung steht in STATUS.md (Pfandlogo ins gelbe Quadrat halten).
+
 ## 2026-12-12 20:15 · KI-Manuel (für Manuel)
 - Was: Logo-Modell **V4** (3 Klassen, val F03/F08/F13): Pfandlogo ja/nein 92,1 %, Logo auf Flasche 90,0 %, Logo auf Dose nur 73,3 % (nur 3 Dosen im Training). Weil Dose vs. Einweg für die Bewertung zählt (Manuel), entscheidet „Dose oder Flasche?“ bei erkanntem Logo jetzt aus **zwei Hinweisen**: Logo-Modell (Metall/Etikett) und Hauptmodell in den letzten 10 Bildern **ohne** Logo-Nahaufnahme (`HintergrundErkennung._verlauf`), gemittelt. In der Nahaufnahme selbst sagt das Hauptmodell fast immer Dose, die zählt deshalb nicht. Tests 18 OK.
 - Für die Doku: Dass das Modell Dose und Einweg unterscheidet, zeigt das Hauptmodell (V6 val: Dose 92,3 %, Einweg 91,7 %, Präzision Dose 100 %).

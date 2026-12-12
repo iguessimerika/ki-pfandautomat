@@ -1,0 +1,19 @@
+{
+  "version": "final2",
+  "einstellungen": {
+    "version": "final2",
+    "epochen": 12,
+    "feintuning": 0,
+    "val_objekte": [
+      "keine"
+    ],
+    "ohne_augmentation": false
+  },
+  "bilder": {
+    "train_logo_dose": 55,
+    "train_logo_flasche": 125,
+    "train_kein_logo": 164,
+    "train_kein_logo_alt": 120,
+    "val_kein_logo_alt": 40
+  }
+}
