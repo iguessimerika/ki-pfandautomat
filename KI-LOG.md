@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-12 18:05 · KI-Manuel (für Manuel)
+- Was: `aufnahme.py`: Beim Platzwechsel (`w`) geht es jetzt wieder bei der Startnummer weiter (`--objekt`), nicht immer bei F01. Nötig, weil Manuel 5 neue Mehrweg-Flaschen als F04–F08 aufnimmt: Mehrweg wird nach Flasche aufgeteilt (Gruppe = Klasse + Nummer), F01–F03 sind schon Club-Mate, Mio Mio, Wasser.
+- Dateien: skripte/aufnahme.py, KI-LOG.md
+
 ## 2026-12-10 17:20 · KI-Manuel (für Manuel)
 - Was: Auf Manuels Wunsch den aktuellen Stand für alle bereitgestellt: **Modelle ins Repo** (`modell/pfand_modell.keras` = V5, 22 MB; `modell/logo_modell.keras` = Logo-Endmodell, 10 MB), dazu Versuchsdaten V4/V5 und Logo-Versuche. STATUS.md: Abschnitt „Stand Modell und Automat“ mit Bedienung, Testergebnissen und Grenzen (Glas zu Hause oft Kein Pfand, Abschlusstest 41 % wegen Aufnahmeabstand).
 - Dateien: modell/*.keras, modell/*.json, modell/*.csv, STATUS.md, KI-LOG.md
