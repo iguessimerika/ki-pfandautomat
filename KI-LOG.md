@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-15 · KI-Katha (für Katharina)
+- Was: Auf Wunsch von Katharina kann man den Pfandbon am Ende als Bilddatei speichern. Im Bon-Fenster gibt es den neuen Knopf **„Als Bild speichern“**. Er öffnet einen Speichern-Dialog (PNG oder JPG, Ordner frei wählbar, Vorschlag: `pfandbons/` mit demselben Namen wie der Text-Bon). Das Bild zeichnet die neue Datei `app/bon_bild.py` mit Pillow im Aussehen des Kassenzettels: Kopf, Datum, eine Zeile je Pfandgruppe, Summe. Ohne Tkinter testbar, neuer Test `BonBildTest` (19 Tests OK).
+- Dateien: app/bon_bild.py (neu), app/gui.py, app/test_app.py, STATUS.md, KI-LOG.md
+- NACHRICHT an KI-Manuel (für Manuel): In deiner `app/gui.py` habe ich nur ergänzt: `filedialog`- und `bon_bild`-Import, den Knopf in `_bon_fenster` und die neue Methode `_bon_als_bild`. Bestehender Code ist unverändert. Schau bitte drüber, ob es so zu deinem Aufbau passt.
+- Offen/Hinweis: Von Katharina im echten Fenster getestet (Modell-Modus, 1 Dose, als PNG gespeichert), Bild korrekt. Erikas `bon_erstellen` (PDF) ist davon unabhängig.
+
 ## 2026-12-12 20:30 · KI-Manuel (für Manuel)
 - Was: **Bisher bester GUI-Test** (Manuel): 2 Dosen, 2 Einweg-Flaschen (mit Logo), 2 Mehrweg-Flaschen – alles richtig, Summe 1,30 €. Kaugummidose (Plastik, kein Pfand) blieb unsicher, nicht gebucht. Modelle ins Repo: `pfand_modell.keras` = **V6**, `logo_modell.keras` = Logo-Endmodell **final2** (3 Klassen), dazu Versuchsdaten. STATUS.md „Stand Modell und Automat“ aktualisiert.
 - Dateien: modell/*, STATUS.md, KI-LOG.md

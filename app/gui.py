@@ -12,13 +12,13 @@ import threading
 from collections import deque
 import tkinter as tk
 from pathlib import Path
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 import cv2
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from PIL import Image, ImageTk
 
-from app import auswertung
+from app import auswertung, bon_bild
 from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige, mit_logo
 from app.erkennung import ANZEIGENAMEN, Erkenner, LogoErkenner, SimulationsErkenner, logo_ausschnitt
 
@@ -412,6 +412,24 @@ class PfandautomatApp:
         if os.name == "nt":
             ttk.Button(unten, text="Ordner öffnen", style="Sekundaer.TButton",
                        command=lambda: os.startfile(pfad.parent)).pack(side="right", padx=(0, 8))
+        ttk.Button(unten, text="Als Bild speichern", style="Sekundaer.TButton",
+                   command=lambda: self._bon_als_bild(fenster, pfad, jetzt)).pack(side="right", padx=(0, 8))
+
+    def _bon_als_bild(self, fenster: tk.Toplevel, pfad: Path, jetzt: dt.datetime) -> None:
+        """Speichert den Bon als PNG oder JPG an einem Ort, den der Nutzer wählt (KI-Katha, 15.12.2026)."""
+        ziel = filedialog.asksaveasfilename(
+            parent=fenster, title="Pfandbon als Bild speichern", initialdir=pfad.parent,
+            initialfile=f"{pfad.stem}.png", defaultextension=".png",
+            filetypes=[("PNG-Bild", "*.png"), ("JPG-Bild", "*.jpg *.jpeg")])
+        if not ziel:  # abgebrochen
+            return
+        bild = bon_bild.bon_bild(self.sitzung.anzahl_je_klasse(), logik.PFANDTABELLE, self.sitzung.summe, jetzt)
+        try:
+            bon_bild.speichern(bild, Path(ziel))
+        except (OSError, ValueError) as fehler:  # z. B. kein Schreibrecht oder unbekannte Endung
+            messagebox.showerror("Pfandbon", f"Das Bild konnte nicht gespeichert werden:\n{fehler}", parent=fenster)
+            return
+        messagebox.showinfo("Pfandbon", f"Pfandbon gespeichert:\n{ziel}", parent=fenster)
 
     def auswertung_zeigen(self) -> None:
         fenster = tk.Toplevel(self.fenster, bg=FARBE["karte"], padx=16, pady=16)
