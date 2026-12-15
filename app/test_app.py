@@ -132,6 +132,24 @@ class AuswertungTest(unittest.TestCase):
             self.assertGreater(pfad.stat().st_size, 1000)
 
 
+class BonBildTest(unittest.TestCase):  # KI-Katha, 15.12.2026
+    def test_bon_als_png_und_jpg(self):
+        from PIL import Image
+
+        from app import bon_bild
+
+        s = logik.Sitzung(); s.buchen("dose"); s.buchen("dose"); s.buchen("mehrweg")
+        bild = bon_bild.bon_bild(s.anzahl_je_klasse(), logik.PFANDTABELLE, s.summe)
+        mit_einer_zeile = bon_bild.bon_bild({"dose": 1}, logik.PFANDTABELLE, 0.25)
+        self.assertGreater(bild.height, mit_einer_zeile.height)  # eine Zeile je Pfandgruppe
+        with tempfile.TemporaryDirectory() as d:
+            for name, format_ in (("bon.png", "PNG"), ("unterordner/bon.jpg", "JPEG")):
+                pfad = bon_bild.speichern(bild, Path(d) / name)
+                with Image.open(pfad) as gelesen:
+                    self.assertEqual(gelesen.format, format_)
+                    self.assertEqual(gelesen.size, bild.size)
+
+
 class SimulationTest(unittest.TestCase):
     def test_tasten(self):
         sim = SimulationsErkenner()

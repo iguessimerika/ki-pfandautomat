@@ -1,6 +1,6 @@
 # Status
 
-Zuletzt aktualisiert: 2026-12-10
+Zuletzt aktualisiert: 2026-12-15
 
 ## Stand Modell und Automat (12.12.2026)
 
@@ -132,6 +132,7 @@ Für die Doku: Bei `bierflasche` und `nichts` ist der Test nicht ganz unabhängi
 
 | Datum | Was | Wer |
 | --- | --- | --- |
+| 15.12.2026 | Pfandbon als Bilddatei: Knopf „Als Bild speichern“ im Bon-Fenster (PNG/JPG, Speicherort frei wählbar), `app/bon_bild.py` | Katharina, KI-Katha |
 | 10.12.2026 | Testsitzung T fertig: 144 Bilder (24 pro Klasse), Kürzel ER, Gegenstände siehe „Testsitzung T“ | Sita, Katharina, KI-Sita |
 | 10.12.2026 | Protokolle ER/KL bereinigt (30 `kein_pfand`-Zeilen ohne Bild), `aufteilung.py` gruppiert `mehrweg`/`bierflasche` nach Flasche. Alle Klassen: Protokoll = Bilder | KI-Manuel |
 | 10.12.2026 | `bierflasche` fertig: 156 Bilder (Katharina F01/F02, Erika F03/F04) | Katharina, Erika |
