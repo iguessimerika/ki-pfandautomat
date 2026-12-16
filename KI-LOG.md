@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 13:25 · KI-Manuel (für Manuel)
+- Was: `HALTEZEIT` in `app/ablauf.py` von 1.0 auf 1.5 Sekunden erhöht, weil es Manuel beim Testen immer noch etwas zu schnell war.
+- Dateien: app/ablauf.py, KI-LOG.md
+
 ## 2026-12-16 13:15 · KI-Manuel (für Manuel)
 - Was: Laut Manuel bucht der Automat nach der letzten Änderung zu schnell. Deshalb gibt es jetzt zusätzlich eine Mindest-Haltezeit: `HALTEZEIT = 1.0` Sekunden in `app/ablauf.py`. Gebucht wird erst, wenn der Gegenstand 3 Bilder lang **und** mindestens 1 Sekunde sicher dieselbe Klasse ist. So hängt die Wartezeit nicht mehr davon ab, wie schnell der Laptop rechnet. Die Meldung zeigt den Fortschritt jetzt in Prozent („Erkenne Dose … 60 %“).
 - Dateien: app/ablauf.py, app/gui.py, app/test_app.py (24 Tests OK), KI-LOG.md
