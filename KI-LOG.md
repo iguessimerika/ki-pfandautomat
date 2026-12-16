@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 13:00 · KI-Manuel (für Manuel)
+- Was: Gegenstände werden schneller angenommen. (1) In `app/ablauf.py` setzen 1–2 unsichere Bilder mitten im Erkennen den Zähler nicht mehr auf 0 zurück (`UNSICHER_PAUSE = 2`), sie werden übersprungen. Erst ab dem dritten unsicheren Bild hintereinander geht es von vorn los. `STABILE_BILDER = 3` und die 80-%-Schwelle bleiben. (2) Logo-Modell und Hauptmodell rechnen pro Bild gleichzeitig statt nacheinander. (3) Modellaufruf mit XLA kompiliert, falls das auf dem Rechner geht (sonst wie bisher). (4) In der Zeile „Erkannt: …“ steht jetzt, wie viele Bilder pro Sekunde das Modell schafft.
+- Dateien: app/ablauf.py, app/erkennung.py, app/gui.py, app/test_app.py (22 Tests OK), KI-LOG.md
+- Offen/Hinweis: Ohne Kamera/TensorFlow geprüft. Bitte am Laptop testen und die Bilder/s-Zahl anschauen.
+
 ## 2026-12-16 12:45 · KI-Manuel (für Manuel)
 - Was: Schnellerer Start des Automaten. Das Fenster mit Kamerabild öffnet sich jetzt sofort, TensorFlow und beide Modelle laden im Hintergrund (`ModellLader` in `app/erkennung.py`). Solange steht oben „KI-Modell lädt …“ und in der Meldung „KI-Modell wird geladen“, danach geht es normal weiter. Außerdem werden die Modelle mit `compile=False` geladen, weil der Automat nicht trainiert und Optimierer/Verlustfunktion nicht braucht. `--simulation` startet wie bisher.
 - Dateien: app/erkennung.py, app/gui.py, pfandautomat.py, app/test_app.py (20 Tests OK), KI-LOG.md

@@ -90,6 +90,24 @@ class SimulationsErkenner:
         return {k: v / summe for k, v in werte.items()}
 
 
+def schnelle_funktion(tf, modell, hoehe: int, breite: int):
+    """Modellaufruf als kompilierter Graph, wenn möglich mit XLA (auf der CPU oft deutlich schneller).
+
+    Der erste Aufruf baut den Graphen und dauert ein paar Sekunden, deshalb gleich hier beim Laden.
+    Klappt XLA auf dem Rechner nicht, wird der normale Graph genommen.
+    """
+    form = tf.TensorSpec([1, hoehe, breite, 3], tf.float32)
+    for xla in (True, False):
+        try:
+            funktion = tf.function(lambda x: modell(x, training=False), input_signature=[form], jit_compile=xla)
+            funktion(tf.zeros([1, hoehe, breite, 3]))
+            return funktion
+        except Exception:
+            if not xla:
+                raise
+    raise RuntimeError("unerreichbar")
+
+
 class ModellErkenner:
     """Echtes Modell. Braucht TensorFlow und die Modelldatei."""
 
@@ -103,12 +121,7 @@ class ModellErkenner:
         if self.modell.output_shape[-1] != len(KLASSEN):
             raise ValueError(f"Modell hat {self.modell.output_shape[-1]} Ausgaben, erwartet {len(KLASSEN)}")
         # Als Graph kompiliert ist ein Aufruf deutlich schneller als im Eager-Modus.
-        # Der erste Aufruf baut den Graphen (dauert ein paar Sekunden), deshalb gleich hier beim Laden.
-        self._rechnen = tf.function(
-            lambda x: self.modell(x, training=False),
-            input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
-        )
-        self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
+        self._rechnen = schnelle_funktion(tf, self.modell, self.hoehe, self.breite)
 
     def _vorbereiten(self, bild_bgr: np.ndarray) -> np.ndarray:
         rgb = cv2.cvtColor(bild_bgr, cv2.COLOR_BGR2RGB)
@@ -133,11 +146,7 @@ class LogoErkenner(ModellErkenner):
         self.klassen = {3: LOGO_KLASSEN, 2: LOGO_KLASSEN_ALT}.get(ausgaben)
         if self.klassen is None:
             raise ValueError(f"Logo-Modell hat {ausgaben} Ausgaben, erwartet 2 oder 3")
-        self._rechnen = tf.function(
-            lambda x: self.modell(x, training=False),
-            input_signature=[tf.TensorSpec([1, self.hoehe, self.breite, 3], tf.float32)],
-        )
-        self._rechnen(tf.zeros([1, self.hoehe, self.breite, 3]))
+        self._rechnen = schnelle_funktion(tf, self.modell, self.hoehe, self.breite)
 
     def pfandlogo(self, bild_bgr: np.ndarray) -> tuple[float, float | None]:
         """(Wahrscheinlichkeit Pfandlogo, Anteil „Logo auf Dose“ oder None, wenn das Modell das nicht weiß)."""

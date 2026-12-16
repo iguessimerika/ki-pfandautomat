@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 from app import auswertung, logik_platzhalter as logik  # noqa: E402
-from app.ablauf import STABILE_BILDER, WEG_BILDER, Ablauf, mit_logo  # noqa: E402
+from app.ablauf import STABILE_BILDER, UNSICHER_PAUSE, WEG_BILDER, Ablauf, mit_logo  # noqa: E402
 from app.erkennung import KLASSEN, ModellLader, SimulationsErkenner, lade_erkenner  # noqa: E402
 
 
@@ -41,10 +41,27 @@ class AblaufTest(unittest.TestCase):
         letzte = [a.schritt(w("kein_pfand")) for _ in range(STABILE_BILDER)][-1]
         self.assertEqual(letzte.aktion, "ablehnen")
 
-    def test_unsicher_bucht_nicht_und_setzt_zurueck(self):
+    def test_unsicher_ohne_kandidat_bucht_nicht(self):
+        a = Ablauf()
+        self.assertEqual(a.schritt(w("dose", 0.6)).art, "unsicher")
+        self.assertIsNone(a.schritt(w("dose")).aktion)
+
+    def test_kurz_unsicher_wird_uebersprungen(self):
         a = Ablauf()
         for _ in range(STABILE_BILDER - 1):
             a.schritt(w("dose"))
+        for _ in range(UNSICHER_PAUSE):
+            anzeige = a.schritt(w("dose", 0.6))
+            self.assertEqual(anzeige.art, "erkennen")
+            self.assertIsNone(anzeige.aktion)
+        self.assertEqual(a.schritt(w("dose")).aktion, "buchen")  # bisherige Erkennungen zählen weiter
+
+    def test_lange_unsicher_setzt_zurueck(self):
+        a = Ablauf()
+        for _ in range(STABILE_BILDER - 1):
+            a.schritt(w("dose"))
+        for _ in range(UNSICHER_PAUSE):
+            a.schritt(w("dose", 0.6))
         self.assertEqual(a.schritt(w("dose", 0.6)).art, "unsicher")
         self.assertIsNone(a.schritt(w("dose")).aktion)  # Zähler beginnt neu
 
