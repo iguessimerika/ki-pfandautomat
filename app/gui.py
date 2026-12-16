@@ -9,7 +9,9 @@ from __future__ import annotations
 import datetime as dt
 import os
 import threading
+import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
@@ -53,7 +55,17 @@ class HintergrundErkennung:
         self._laeuft = True
         # Hauptmodell in den letzten Bildern ohne Logo-Nahaufnahme: hilft bei „Dose oder Flasche?“
         self._verlauf: deque[dict[str, float]] = deque(maxlen=10)
+        # Logo-Modell und Hauptmodell rechnen gleichzeitig (TensorFlow gibt dabei Python frei)
+        self._logo_thread = ThreadPoolExecutor(max_workers=1)
+        self._zeiten: deque[float] = deque(maxlen=20)
         threading.Thread(target=self._schleife, daemon=True).start()
+
+    def erkennungen_pro_sekunde(self) -> float:
+        """Wie viele Bilder das Modell zuletzt pro Sekunde geschafft hat (0, solange keine da sind)."""
+        zeiten = list(self._zeiten)
+        if len(zeiten) < 2 or zeiten[-1] == zeiten[0]:
+            return 0.0
+        return (len(zeiten) - 1) / (zeiten[-1] - zeiten[0])
 
     def bild_abgeben(self, bild) -> None:
         with self._sperre:
@@ -69,6 +81,7 @@ class HintergrundErkennung:
     def stoppen(self) -> None:
         self._laeuft = False
         self._neues_bild.set()
+        self._logo_thread.shutdown(wait=False)
 
     def _schleife(self) -> None:
         while self._laeuft:
@@ -78,8 +91,10 @@ class HintergrundErkennung:
                 bild, self._bild = self._bild, None
             if bild is None or not self._laeuft or self.erkenner is None:
                 continue
-            pfandlogo = self.logo.pfandlogo(bild) if self.logo else None
+            logo_auftrag = self._logo_thread.submit(self.logo.pfandlogo, bild) if self.logo else None
             werte = self.erkenner.vorhersage(bild)
+            pfandlogo = logo_auftrag.result() if logo_auftrag else None
+            self._zeiten.append(time.monotonic())
             if pfandlogo is None or pfandlogo[0] < 0.5:  # keine Logo-Nahaufnahme: Bild zählt für Dose/Flasche
                 self._verlauf.append(werte)
             ergebnis = mit_logo(werte, pfandlogo, list(self._verlauf))
@@ -330,8 +345,10 @@ class PfandautomatApp:
         sicher = anzeige.konfidenz >= SCHWELLENWERT
         name = ANZEIGENAMEN[anzeige.klasse]
         logo = "  ·  Pfandlogo erkannt" if self._logo_erkannt else ""
-        self.erkannt.configure(text=f"Erkannt: {name}  ·  {anzeige.konfidenz:.0%}{logo}" if sicher
-                               else f"Unsicher  ·  am ehesten {name}  ·  {anzeige.konfidenz:.0%}")
+        tempo = self.hintergrund.erkennungen_pro_sekunde()
+        tempo = f"  ·  {tempo:.1f} Bilder/s" if tempo else ""
+        self.erkannt.configure(text=f"Erkannt: {name}  ·  {anzeige.konfidenz:.0%}{logo}{tempo}" if sicher
+                               else f"Unsicher  ·  am ehesten {name}  ·  {anzeige.konfidenz:.0%}{tempo}")
         self.konfidenz.configure(value=anzeige.konfidenz,
                                  style=("Sicher" if sicher else "Unsicher") + ".Horizontal.TProgressbar")
 

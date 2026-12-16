@@ -3,6 +3,8 @@
 Bekommt pro Kamerabild die Wahrscheinlichkeiten und entscheidet:
     - Nichts                       -> warten, keine Buchung
     - unsicher (unter 80 %)        -> keine Buchung, Hinweis „anders halten“
+                                      (ein bis zwei unsichere Bilder mitten im Erkennen werden übersprungen,
+                                      statt wieder bei 0 anzufangen; z. B. wenn der Gegenstand kurz wackelt)
     - Pfandgruppe, mehrere Bilder lang stabil  -> buchen
     - Kein Pfand, mehrere Bilder lang stabil   -> ablehnen
     - danach erst wieder buchen, wenn der Gegenstand weg ist (Schutz vor Doppelzählung): entweder sicher
@@ -19,6 +21,7 @@ from app.erkennung import ANZEIGENAMEN
 SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
 STABILE_BILDER = 3       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
 WEG_BILDER = 4           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
+UNSICHER_PAUSE = 2       # so viele unsichere Bilder hintereinander darf es beim Erkennen geben, ohne Neustart
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 
@@ -34,10 +37,11 @@ class Anzeige:
 
 class Ablauf:
     def __init__(self, schwellenwert: float = SCHWELLENWERT, stabile_bilder: int = STABILE_BILDER,
-                 weg_bilder: int = WEG_BILDER) -> None:
+                 weg_bilder: int = WEG_BILDER, unsicher_pause: int = UNSICHER_PAUSE) -> None:
         self.schwellenwert = schwellenwert
         self.stabile_bilder = stabile_bilder
         self.weg_bilder = weg_bilder
+        self.unsicher_pause = unsicher_pause
         self.zuruecksetzen()
 
     def zuruecksetzen(self) -> None:
@@ -45,6 +49,7 @@ class Ablauf:
         self.kandidat: str | None = None
         self.zaehler = 0
         self.weg_zaehler = 0
+        self.unsicher_zaehler = 0
 
     def schritt(self, wahrscheinlichkeiten: dict[str, float]) -> Anzeige:
         klasse = max(wahrscheinlichkeiten, key=wahrscheinlichkeiten.get)
@@ -64,9 +69,16 @@ class Ablauf:
             return Anzeige("Bitte Gegenstand wegnehmen", "entfernen", klasse, konfidenz)
 
         if not sicher:
-            self.zustand, self.kandidat, self.zaehler = WARTEN, None, 0
+            if self.zustand == ERKENNEN and self.unsicher_zaehler < self.unsicher_pause:
+                # kurz unsicher (Wackeln, Spiegelung): Bild überspringen, bisherige Erkennungen behalten
+                self.unsicher_zaehler += 1
+                fortschritt = f"{self.zaehler}/{self.stabile_bilder}"
+                return Anzeige(f"Erkenne {ANZEIGENAMEN[self.kandidat]} … ({fortschritt})", "erkennen",
+                               self.kandidat, konfidenz)
+            self.zustand, self.kandidat, self.zaehler, self.unsicher_zaehler = WARTEN, None, 0, 0
             return Anzeige("Unsicher – bitte Gegenstand anders halten", "unsicher", klasse, konfidenz)
 
+        self.unsicher_zaehler = 0
         if klasse == self.kandidat:
             self.zaehler += 1
         else:
