@@ -1,6 +1,6 @@
 # Pfandautomat mit Bilderkennung – Abgabe
 
-Team: Erika Rohrmeyer, Katharina Lutzky, Sita Stojan, Manuel Herrmann (WIV2)
+Team Pfandtastic Four: Erika Rohrmeyer, Katharina Lutzky, Sita Stojan, Manuel Herrmann (WIV2)
 Die ZIP enthält alle Dateien unseres Team-Repositorys (ohne Git-Verlauf).
 
 Ein virtueller Pfandautomat: Man hält eine Dose oder Flasche vor die Webcam, ein selbst trainiertes Modell

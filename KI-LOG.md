@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 13:45 · KI-Manuel (für Manuel)
+- Was: Teamname **Pfandtastic Four** eingetragen (laut Manuel). `skripte/abgabe_zip.py` baut ohne Angabe jetzt `PfandtasticFour_Projekt.zip`, `ABGABE_LIESMICH.md` nennt den Teamnamen. Die Doku heißt `PfandtasticFour_Dokumentation` und hat das Teamlogo auf der ersten Seite.
+- Dateien: skripte/abgabe_zip.py, ABGABE_LIESMICH.md, KI-LOG.md
+
 ## 2026-12-16 13:35 · KI-Manuel (für Manuel)
 - Was: `HALTEZEIT` in `app/ablauf.py` auf Wunsch von Manuel von 1.5 auf 2.0 Sekunden erhöht.
 - Dateien: app/ablauf.py, KI-LOG.md
