@@ -1,6 +1,7 @@
 # Pfandautomat mit Bilderkennung – Abgabe
 
 Team: Erika Rohrmeyer, Katharina Lutzky, Sita Stojan, Manuel Herrmann (WIV2)
+Repository: https://github.com/iguessimerika/ki-pfandautomat (die ZIP enthält alle Dateien daraus, ohne Git-Verlauf)
 
 Ein virtueller Pfandautomat: Man hält eine Dose oder Flasche vor die Webcam, ein selbst trainiertes Modell
 erkennt die Pfandgruppe, das Programm bucht den Pfand und gibt am Ende einen Pfandbon mit Diagramm aus.
@@ -36,6 +37,9 @@ Quadrat. Nach „angenommen“ den Gegenstand wegnehmen, dann den nächsten. Am 
 | `modell/training_*.json`, `modell/training_verlauf_*.csv` | Einstellungen und Verlauf (Accuracy/Loss je Epoche) aller Versuche |
 | `modell/versuche.csv` | alle Trainingsversuche mit Änderung, Grund und Ergebnis |
 | `daten/objektliste.csv` | Liste der Gegenstände aus der Planung |
+| `dokumente/` | Lastenheft, Drehbuch und Anpassungen am Drehbuch |
+| `STATUS.md`, `ENTSCHEIDUNGEN.md`, `KI-LOG.md` | Projektstand, Entscheidungen im Team und Arbeitsprotokoll |
+| `KI-REGELN.md`, `CLAUDE.md`, `AGENTS.md` | Regeln für die KI-Assistenten, mit denen wir im Repo gearbeitet haben |
 
 Die Bilddaten sind laut Aufgabenstellung nicht enthalten. Die Skripte erwarten sie im gemeinsamen Ordner
 (`--datenordner`), Aufbau: `originale/<klasse>/`, `split/train|val|test/<klasse>/`, `logo/originale/<klasse>/`.
