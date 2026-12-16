@@ -46,6 +46,27 @@ class AblaufTest(unittest.TestCase):
         self.assertEqual(a.schritt(w("dose", 0.6)).art, "unsicher")
         self.assertIsNone(a.schritt(w("dose")).aktion)
 
+    def test_haltezeit(self):
+        jetzt = [0.0]
+        a = Ablauf(haltezeit=1.0, uhr=lambda: jetzt[0])
+        for _ in range(STABILE_BILDER * 3):  # viele Bilder sofort hintereinander: noch zu kurz gehalten
+            self.assertIsNone(a.schritt(w("dose")).aktion)
+        jetzt[0] = 0.5
+        self.assertIsNone(a.schritt(w("dose")).aktion)
+        jetzt[0] = 1.0
+        self.assertEqual(a.schritt(w("dose")).aktion, "buchen")
+
+    def test_haltezeit_beginnt_bei_klassenwechsel_neu(self):
+        jetzt = [0.0]
+        a = Ablauf(haltezeit=1.0, uhr=lambda: jetzt[0])
+        a.schritt(w("dose"))
+        jetzt[0] = 0.8
+        a.schritt(w("mehrweg"))
+        jetzt[0] = 1.2
+        self.assertIsNone(a.schritt(w("mehrweg")).aktion)
+        jetzt[0] = 1.8
+        self.assertEqual(a.schritt(w("mehrweg")).aktion, "buchen")
+
     def test_kurz_unsicher_wird_uebersprungen(self):
         a = Ablauf()
         for _ in range(STABILE_BILDER - 1):
