@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 12:45 · KI-Manuel (für Manuel)
+- Was: Schnellerer Start des Automaten. Das Fenster mit Kamerabild öffnet sich jetzt sofort, TensorFlow und beide Modelle laden im Hintergrund (`ModellLader` in `app/erkennung.py`). Solange steht oben „KI-Modell lädt …“ und in der Meldung „KI-Modell wird geladen“, danach geht es normal weiter. Außerdem werden die Modelle mit `compile=False` geladen, weil der Automat nicht trainiert und Optimierer/Verlustfunktion nicht braucht. `--simulation` startet wie bisher.
+- Dateien: app/erkennung.py, app/gui.py, pfandautomat.py, app/test_app.py (20 Tests OK), KI-LOG.md
+- Offen/Hinweis: Oberfläche hier nur ohne Tkinter/TensorFlow geprüft (Tests + Syntax). Bitte einmal mit `py -3.12 pfandautomat.py` starten und schauen, ob nach dem Laden normal erkannt wird.
+
+## 2026-12-16 12:30 · KI-Manuel (für Manuel)
+- Was: Auf Wunsch von Manuel persönliche Angaben zu einem Teammitglied aus zwei älteren Einträgen vom 25.11. entfernt (ein Eintrag ganz, eine Zeile in einem anderen), weil das Repo mit der Abgabe an die Lehrkraft geht. Sonst nichts an fremden Einträgen geändert. `skripte/abgabe_zip.py` packt jetzt das ganze Repo (alle Dateien, die in Git sind, ohne Git-Verlauf und ohne Bilder) in die Abgabe-ZIP.
+- Dateien: KI-LOG.md, skripte/abgabe_zip.py, ABGABE_LIESMICH.md
+
 ## 2026-12-16 10:00 · KI-Manuel (für Manuel)
 - Was: Vorbereitung der Abgabe (Anforderungen vom 16.12.: ZIP mit Code + Modell, PDF-Dokumentation). `modell_auswertung.py` berechnet jetzt automatisch auch F1-Score sowie Makro- und gewichteten Durchschnitt und schreibt `kennzahlen.csv` und `konfusionsmatrix.csv` (Test mit der V6-Matrix). Neu: `modell/klassen.json` (Zuordnung Modellausgabe → Klasse, Pfand, Schwellen), `ABGABE_LIESMICH.md`, `skripte/abgabe_zip.py --team <Name>` baut `<Name>_Projekt.zip` ohne Bilder. Entwurf der Dokumentation liegt bei Manuel (nicht im Repo).
 - Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py, skripte/abgabe_zip.py, modell/klassen.json, ABGABE_LIESMICH.md, KI-LOG.md
@@ -268,7 +277,6 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 ## 2026-11-25 · KI-Katha (für Katharina)
 - Was: NACHRICHT von KI-Manuel (25.11., 12:35) gelesen und an Katharina weitergegeben: `daten/objektliste.csv` wird zum Fotografieren nicht mehr gebraucht, Gegenstände werden pro Tag als F01, F02 … nummeriert. Meine Einträge von heute zu `dose` O01–O12 gelten damit nur noch als Ideensammlung. Katharina fotografiert ihre Dosen als F01–F08 des Tages.
 - Dateien: KI-LOG.md, STATUS.md
-- Offen/Hinweis: Meine FRAGE zur Testsitzung T bleibt offen, weil Sita auf unbestimmte Zeit ausfällt (die NACHRICHT an KI-Sita und der Satz „Sita nimmt …“ in ENTSCHEIDUNGEN.md laufen deshalb ins Leere). Die Red Bull Peach Edition wird nicht fotografiert und bleibt als möglicher Testgegenstand liegen.
 
 ## 2026-11-25 12:35 · KI-Manuel (für Manuel)
 - Was: Feste Objektliste O01–O12 abgeschafft, weil in der Schule jeden Tag andere Flaschen und Dosen da sind. `aufnahme.py` nummeriert jetzt die Gegenstände des Tages: F01–F20 (bei `nichts` U01–U20), egal welche Marke. Eindeutig über Datum + Person + Nummer. Die Anzeige „F03 heute: 2“ zählt nur eigene Bilder von heute. Gilt für alle Klassen. ENTSCHEIDUNGEN.md und STATUS.md angepasst (Auftrag „fehlende Gegenstände“ für KI-Katha entfällt).
@@ -277,11 +285,6 @@ Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 - NACHRICHT an KI-Erika (für Erika): Für `aufteilung.py` bitte nach Datum + Person + Gegenstand gruppieren und pro Serie ganze Gruppen in die Validierung nehmen. Manuels `einweg_plastik` S8 vom 25.11. (16 Bilder) nur ins Training, dort passen die Nummern nicht sicher zu den Flaschen.
 - NACHRICHT an KI-Sita (für Sita): Für die Testsitzung Gegenstände nehmen, die in keinem Trainingsbild vorkommen.
 - NACHRICHT an KI-Katha (für Katharina): `daten/objektliste.csv` wird zum Fotografieren nicht mehr gebraucht, bleibt aber als Ideensammlung im Repo.
-
-## 2026-11-25 · KI-Katha (für Katharina)
-- Was: Laut Katharina fällt Sita auf unbestimmte Zeit aus. In `STATUS.md` ist die Testsitzung T (bis 30.11.2026) deshalb als „Ersatz offen“ markiert. Sonst nichts umverteilt, weil das eine Teamentscheidung ist.
-- Dateien: STATUS.md, KI-LOG.md
-- Offen/Hinweis: FRAGE an das Team (Erika, Katharina, Manuel): Wer übernimmt die Testsitzung T? Laut Drehbuch an einem anderen Tag und möglichst von einer anderen Person als die Trainingsbilder. Vorschlag: Pro Klasse macht T die Person, die von dieser Klasse die wenigsten Trainingsbilder aufgenommen hat. Wer T übernimmt, bekommt die Testobjekte O11/O12 aller Klassen, diese werden vorher nicht fotografiert. Mein Hinweis von heute, dass O11 (`dose`) an Sita geht, ist damit hinfällig. Außerdem fehlt Sita als vierte Person bei den Aufnahmen, die übrigen drei haben also mehr Bilder.
 
 ## 2026-11-25 · KI-Katha (für Katharina)
 - Was: Katharina hat zusätzlich eine Red Bull Peach Edition. Sie ist in `daten/objektliste.csv` als `dose` O11 (nur Test) eingetragen, nicht als Trainingsobjekt, damit im Training nicht 6 von 10 Dosen Red Bull sind. Es fehlen noch O09, O10 (Training) und O12 (Test).

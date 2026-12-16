@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from app.erkennung import lade_erkenner, lade_logo_erkenner
+from app.erkennung import ModellLader, SimulationsErkenner
 
 
 def main() -> None:
@@ -29,12 +29,16 @@ def main() -> None:
     parser.add_argument("--kamera", type=int, default=0)
     args = parser.parse_args()
 
-    erkenner, hinweis = lade_erkenner(args.modell, args.simulation)
-    logo, logo_hinweis = (None, "") if args.simulation else lade_logo_erkenner()
-    print(hinweis, logo_hinweis)
-    from app.gui import starten  # erst hier, damit --help auch ohne Tkinter-Fenster geht
+    if args.simulation:
+        from app.gui import starten  # erst hier, damit --help auch ohne Tkinter-Fenster geht
 
-    starten(erkenner, " ".join(t for t in (hinweis, logo_hinweis) if t), args.kamera, logo)
+        starten(SimulationsErkenner(), "Simulation gewählt.", args.kamera)
+        return
+    # TensorFlow und die Modelle laden im Hintergrund, das Fenster mit dem Kamerabild ist sofort da
+    lader = ModellLader(args.modell)
+    from app.gui import starten
+
+    starten(None, "", args.kamera, lader=lader)
 
 
 if __name__ == "__main__":

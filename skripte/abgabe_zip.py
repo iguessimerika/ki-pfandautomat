@@ -1,19 +1,21 @@
 """
-abgabe_zip.py – Packt die Abgabe <Teamname>_Projekt.zip (Quellcode + trainierte Modelle, keine Bilder).
+abgabe_zip.py – Packt die Abgabe <Teamname>_Projekt.zip: das ganze Repo (Quellcode, trainierte Modelle,
+Projektdokumente), ohne Git-Verlauf und ohne Bilder.
 
 Aufruf im Projektordner:
     py -3.12 skripte/abgabe_zip.py --team Teamname
 
-Drin ist:
+Drin ist alles, was in Git eingecheckt ist (git ls-files), unter anderem:
     pfandautomat.py, app/, skripte/  (Quellcode: Aufnahme, Aufteilung, Training, Evaluation, Anwendung)
     modell/  (pfand_modell.keras, logo_modell.keras, klassen.json, Trainingsverläufe, versuche.csv)
-    daten/objektliste.csv, requirements.txt, ABGABE_LIESMICH.md
-Nicht drin: Bilder, Pfandbons, Auswertungsordner, Team-Dateien fürs Uni Brain (KI-LOG usw.), __pycache__.
+    dokumente/ (Lastenheft, Drehbuch), STATUS.md, ENTSCHEIDUNGEN.md, KI-LOG.md, README.md, ABGABE_LIESMICH.md
+Nicht drin: .git (Verlauf), Bilder, Pfandbons, Auswertungsordner, lokale Zwischenmodelle, __pycache__.
 """
 
 from __future__ import annotations
 
 import argparse
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -26,6 +28,13 @@ MODELLE = {"pfand_modell.keras", "logo_modell.keras"}
 
 
 def dateien() -> list[Path]:
+    """Alle Dateien aus Git; ohne Git (z. B. ausgepackte ZIP) die Ordner von Hand."""
+    try:
+        ausgabe = subprocess.run(["git", "ls-files", "-z"], cwd=REPO, capture_output=True, check=True).stdout
+        liste = [REPO / n for n in ausgabe.decode("utf-8").split("\0") if n]
+        return [p for p in liste if p.is_file() and not any(n in p.parts or p.name.endswith(n) for n in NICHT)]
+    except (OSError, subprocess.CalledProcessError):
+        pass
     liste = [REPO / d for d in DATEIEN if (REPO / d).exists()]
     for ordner in ORDNER:
         for p in sorted((REPO / ordner).rglob("*")):

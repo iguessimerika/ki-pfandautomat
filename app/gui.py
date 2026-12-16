@@ -20,7 +20,7 @@ from PIL import Image, ImageTk
 
 from app import auswertung, bon_bild
 from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige, mit_logo
-from app.erkennung import ANZEIGENAMEN, Erkenner, LogoErkenner, SimulationsErkenner, logo_ausschnitt
+from app.erkennung import ANZEIGENAMEN, Erkenner, LogoErkenner, ModellLader, SimulationsErkenner, logo_ausschnitt
 
 try:  # Erikas Anwendungslogik, sobald es sie gibt
     from app import logik  # type: ignore[attr-defined]
@@ -43,8 +43,8 @@ class HintergrundErkennung:
     sich immer nur das neueste Bild; was es in der Zwischenzeit verpasst, wird übersprungen.
     """
 
-    def __init__(self, erkenner: Erkenner, logo: LogoErkenner | None = None) -> None:
-        self.erkenner = erkenner
+    def __init__(self, erkenner: Erkenner | None, logo: LogoErkenner | None = None) -> None:
+        self.erkenner = erkenner  # None, solange das Modell noch lädt
         self.logo = logo
         self._sperre = threading.Lock()
         self._neues_bild = threading.Event()
@@ -76,7 +76,7 @@ class HintergrundErkennung:
             self._neues_bild.clear()
             with self._sperre:
                 bild, self._bild = self._bild, None
-            if bild is None or not self._laeuft:
+            if bild is None or not self._laeuft or self.erkenner is None:
                 continue
             pfandlogo = self.logo.pfandlogo(bild) if self.logo else None
             werte = self.erkenner.vorhersage(bild)
@@ -155,10 +155,11 @@ def stile_einrichten(fenster: tk.Tk) -> None:
 
 
 class PfandautomatApp:
-    def __init__(self, fenster: tk.Tk, erkenner: Erkenner, hinweis: str, kamera_index: int = 0,
-                 logo: LogoErkenner | None = None) -> None:
+    def __init__(self, fenster: tk.Tk, erkenner: Erkenner | None, hinweis: str, kamera_index: int = 0,
+                 logo: LogoErkenner | None = None, lader: ModellLader | None = None) -> None:
         self.fenster = fenster
-        self.erkenner = erkenner
+        self.erkenner = erkenner  # None, solange der Lader noch arbeitet
+        self.lader = lader
         self.ablauf = Ablauf()
         self.logo = logo
         self._logo_erkannt = False
@@ -175,7 +176,10 @@ class PfandautomatApp:
         stile_einrichten(fenster)
         self._oberflaeche_bauen(hinweis)
         fenster.bind("<Key>", self._taste)
-        self._meldung("Bitte Gegenstand vor die Kamera halten", "info")
+        if self.erkenner is None:
+            self._meldung("KI-Modell wird geladen … einen Moment", "info")
+        else:
+            self._meldung("Bitte Gegenstand vor die Kamera halten", "info")
         self._aktualisieren()
 
     # ---------- Aufbau ----------
@@ -186,9 +190,9 @@ class PfandautomatApp:
         kopf.pack(fill="x")
         tk.Label(kopf, text="♻  Pfandautomat", bg=f["kopf"], fg=f["kopf_text"],
                  font=(SCHRIFT, 18, "bold")).pack(side="left")
-        modus = "Simulation" if isinstance(self.erkenner, SimulationsErkenner) else "KI-Modell"
-        tk.Label(kopf, text=f"{modus}  ·  {dt.date.today():%d.%m.%Y}", bg=f["kopf"], fg=f["kopf_grau"],
-                 font=(SCHRIFT, 10)).pack(side="right")
+        self.modus = tk.Label(kopf, text=self._modus_text(), bg=f["kopf"], fg=f["kopf_grau"],
+                              font=(SCHRIFT, 10))
+        self.modus.pack(side="right")
 
         inhalt = tk.Frame(self.fenster, bg=f["hintergrund"], padx=16, pady=16)
         inhalt.pack(fill="both", expand=True)
@@ -252,11 +256,33 @@ class PfandautomatApp:
                    command=self.stornieren).pack(fill="x", pady=(8, 0))
 
         # Fußzeile
+        self.fuss = ttk.Label(self.fenster, text=self._fuss_text(hinweis), style="Fuss.TLabel",
+                              padding=(16, 0, 16, 12), justify="left")
+        self.fuss.pack(anchor="w")
+
+    def _modus_text(self) -> str:
+        if self.erkenner is None:
+            modus = "KI-Modell lädt …"
+        else:
+            modus = "Simulation" if isinstance(self.erkenner, SimulationsErkenner) else "KI-Modell"
+        return f"{modus}  ·  {dt.date.today():%d.%m.%Y}"
+
+    def _fuss_text(self, hinweis: str) -> str:
         fuss = [text for text in (hinweis, LOGIK_HINWEIS) if text]
         if isinstance(self.erkenner, SimulationsErkenner):
             fuss.insert(0, f"Tasten:  {SIM_TASTEN}")
-        ttk.Label(self.fenster, text="\n".join(fuss), style="Fuss.TLabel", padding=(16, 0, 16, 12),
-                  justify="left").pack(anchor="w")
+        return "\n".join(fuss)
+
+    def _modell_uebernehmen(self) -> None:
+        """Wenn der Lader fertig ist: Modelle an die Erkennung geben und die Anzeige umstellen."""
+        lader, self.lader = self.lader, None
+        self.erkenner, self.logo = lader.erkenner, lader.logo
+        self.hintergrund.logo = lader.logo
+        self.hintergrund.erkenner = lader.erkenner
+        self.modus.configure(text=self._modus_text())
+        self.fuss.configure(text=self._fuss_text(lader.hinweis))
+        print(lader.hinweis)
+        self._meldung("Bitte Gegenstand vor die Kamera halten", "info")
 
     @staticmethod
     def _karte(eltern: tk.Widget) -> tk.Frame:
@@ -272,6 +298,8 @@ class PfandautomatApp:
 
     # ---------- Hauptschleife ----------
     def _aktualisieren(self) -> None:
+        if self.lader is not None and self.lader.fertig.is_set():
+            self._modell_uebernehmen()
         ok, bild = self.kamera.read()
         if ok:
             if bild.shape[1] != BILD_BREITE or bild.shape[0] != BILD_HOEHE:
@@ -461,7 +489,9 @@ class PfandautomatApp:
         self.fenster.destroy()
 
 
-def starten(erkenner: Erkenner, hinweis: str, kamera_index: int = 0, logo: LogoErkenner | None = None) -> None:
+def starten(erkenner: Erkenner | None, hinweis: str, kamera_index: int = 0, logo: LogoErkenner | None = None,
+            lader: ModellLader | None = None) -> None:
+    """Mit `lader` (und erkenner=None) öffnet sich das Fenster sofort, das Modell lädt im Hintergrund."""
     fenster = tk.Tk()
-    PfandautomatApp(fenster, erkenner, hinweis, kamera_index, logo)
+    PfandautomatApp(fenster, erkenner, hinweis, kamera_index, logo, lader)
     fenster.mainloop()

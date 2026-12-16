@@ -15,6 +15,7 @@ Wichtig für das Training (Sita, Katharina):
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Protocol
 
@@ -95,7 +96,8 @@ class ModellErkenner:
     def __init__(self, pfad: Path) -> None:
         import tensorflow as tf  # erst hier, damit die Oberfläche auch ohne TensorFlow startet
 
-        self.modell = tf.keras.models.load_model(pfad)
+        # compile=False: im Automaten wird nicht trainiert, Optimierer und Verlustfunktion braucht es nicht
+        self.modell = tf.keras.models.load_model(pfad, compile=False)
         _, self.hoehe, self.breite, _ = self.modell.input_shape
         self.name = f"Modell: {pfad.name}"
         if self.modell.output_shape[-1] != len(KLASSEN):
@@ -124,7 +126,7 @@ class LogoErkenner(ModellErkenner):
     def __init__(self, pfad: Path) -> None:
         import tensorflow as tf
 
-        self.modell = tf.keras.models.load_model(pfad)
+        self.modell = tf.keras.models.load_model(pfad, compile=False)
         _, self.hoehe, self.breite, _ = self.modell.input_shape
         self.name = f"Logo-Modell: {pfad.name}"
         ausgaben = self.modell.output_shape[-1]
@@ -171,3 +173,31 @@ def lade_erkenner(modellpfad: Path | None = None, simulation: bool = False) -> t
         return SimulationsErkenner(), "TensorFlow ist nicht installiert, starte Simulation."
     except Exception as fehler:  # Modell kaputt oder falsche Form: lieber simulieren als abstürzen
         return SimulationsErkenner(), f"Modell konnte nicht geladen werden ({fehler}), starte Simulation."
+
+
+class ModellLader:
+    """Lädt Hauptmodell und Logo-Modell in einem eigenen Thread.
+
+    So ist das Fenster mit dem Kamerabild sofort da, und TensorFlow lädt im Hintergrund.
+    Sobald `fertig` gesetzt ist, stehen `erkenner`, `logo` und `hinweis` bereit.
+    """
+
+    def __init__(self, modellpfad: Path | None = None, logopfad: Path | None = None) -> None:
+        self.erkenner: Erkenner | None = None
+        self.logo: LogoErkenner | None = None
+        self.hinweis = ""
+        self.fertig = threading.Event()
+        threading.Thread(target=self._laden, args=(modellpfad, logopfad), daemon=True).start()
+
+    def _laden(self, modellpfad: Path | None, logopfad: Path | None) -> None:
+        try:
+            erkenner, hinweis = lade_erkenner(modellpfad)
+            logo, logo_hinweis = (None, "") if isinstance(erkenner, SimulationsErkenner) \
+                else lade_logo_erkenner(logopfad)
+            self.erkenner, self.logo = erkenner, logo
+            self.hinweis = " ".join(t for t in (hinweis, logo_hinweis) if t)
+        except Exception as fehler:  # nie ohne Erkenner hängen bleiben
+            self.erkenner = SimulationsErkenner()
+            self.hinweis = f"Laden fehlgeschlagen ({fehler}), starte Simulation."
+        finally:
+            self.fertig.set()
