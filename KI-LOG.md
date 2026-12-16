@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 13:15 · KI-Manuel (für Manuel)
+- Was: Laut Manuel bucht der Automat nach der letzten Änderung zu schnell. Deshalb gibt es jetzt zusätzlich eine Mindest-Haltezeit: `HALTEZEIT = 1.0` Sekunden in `app/ablauf.py`. Gebucht wird erst, wenn der Gegenstand 3 Bilder lang **und** mindestens 1 Sekunde sicher dieselbe Klasse ist. So hängt die Wartezeit nicht mehr davon ab, wie schnell der Laptop rechnet. Die Meldung zeigt den Fortschritt jetzt in Prozent („Erkenne Dose … 60 %“).
+- Dateien: app/ablauf.py, app/gui.py, app/test_app.py (24 Tests OK), KI-LOG.md
+- Offen/Hinweis: Wer es schneller oder langsamer will, ändert nur `HALTEZEIT` (z. B. 0.7 oder 1.5).
+
 ## 2026-12-16 13:00 · KI-Manuel (für Manuel)
 - Was: Gegenstände werden schneller angenommen. (1) In `app/ablauf.py` setzen 1–2 unsichere Bilder mitten im Erkennen den Zähler nicht mehr auf 0 zurück (`UNSICHER_PAUSE = 2`), sie werden übersprungen. Erst ab dem dritten unsicheren Bild hintereinander geht es von vorn los. `STABILE_BILDER = 3` und die 80-%-Schwelle bleiben. (2) Logo-Modell und Hauptmodell rechnen pro Bild gleichzeitig statt nacheinander. (3) Modellaufruf mit XLA kompiliert, falls das auf dem Rechner geht (sonst wie bisher). (4) In der Zeile „Erkannt: …“ steht jetzt, wie viele Bilder pro Sekunde das Modell schafft.
 - Dateien: app/ablauf.py, app/erkennung.py, app/gui.py, app/test_app.py (22 Tests OK), KI-LOG.md

@@ -21,7 +21,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from PIL import Image, ImageTk
 
 from app import auswertung, bon_bild
-from app.ablauf import SCHWELLENWERT, Ablauf, Anzeige, mit_logo
+from app.ablauf import HALTEZEIT, SCHWELLENWERT, Ablauf, Anzeige, mit_logo
 from app.erkennung import ANZEIGENAMEN, Erkenner, LogoErkenner, ModellLader, SimulationsErkenner, logo_ausschnitt
 
 try:  # Erikas Anwendungslogik, sobald es sie gibt
@@ -175,7 +175,7 @@ class PfandautomatApp:
         self.fenster = fenster
         self.erkenner = erkenner  # None, solange der Lader noch arbeitet
         self.lader = lader
-        self.ablauf = Ablauf()
+        self.ablauf = Ablauf(haltezeit=HALTEZEIT)
         self.logo = logo
         self._logo_erkannt = False
         self.hintergrund = HintergrundErkennung(erkenner, logo)

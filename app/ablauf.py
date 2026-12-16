@@ -14,7 +14,9 @@ Bekommt pro Kamerabild die Wahrscheinlichkeiten und entscheidet:
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
+from typing import Callable
 
 from app.erkennung import ANZEIGENAMEN
 
@@ -22,6 +24,8 @@ SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
 STABILE_BILDER = 3       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
 WEG_BILDER = 4           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
 UNSICHER_PAUSE = 2       # so viele unsichere Bilder hintereinander darf es beim Erkennen geben, ohne Neustart
+HALTEZEIT = 1.0          # Sekunden, die ein Gegenstand mindestens sicher erkannt sein muss (Oberfläche)
+                         # kleiner = schneller gebucht, größer = man muss länger hinhalten
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"
 
@@ -37,8 +41,13 @@ class Anzeige:
 
 class Ablauf:
     def __init__(self, schwellenwert: float = SCHWELLENWERT, stabile_bilder: int = STABILE_BILDER,
-                 weg_bilder: int = WEG_BILDER, unsicher_pause: int = UNSICHER_PAUSE) -> None:
+                 weg_bilder: int = WEG_BILDER, unsicher_pause: int = UNSICHER_PAUSE,
+                 haltezeit: float = 0.0, uhr: Callable[[], float] = time.monotonic) -> None:
+        """haltezeit: zusätzlich zu den stabilen Bildern eine Mindestzeit in Sekunden (0 = nur Bilder zählen).
+        So hängt die Wartezeit nicht davon ab, wie schnell der Rechner ist."""
         self.schwellenwert = schwellenwert
+        self.haltezeit = haltezeit
+        self.uhr = uhr
         self.stabile_bilder = stabile_bilder
         self.weg_bilder = weg_bilder
         self.unsicher_pause = unsicher_pause
@@ -50,6 +59,7 @@ class Ablauf:
         self.zaehler = 0
         self.weg_zaehler = 0
         self.unsicher_zaehler = 0
+        self.seit = 0.0  # Zeitpunkt, ab dem der aktuelle Kandidat sicher erkannt wird
 
     def schritt(self, wahrscheinlichkeiten: dict[str, float]) -> Anzeige:
         klasse = max(wahrscheinlichkeiten, key=wahrscheinlichkeiten.get)
@@ -72,8 +82,7 @@ class Ablauf:
             if self.zustand == ERKENNEN and self.unsicher_zaehler < self.unsicher_pause:
                 # kurz unsicher (Wackeln, Spiegelung): Bild überspringen, bisherige Erkennungen behalten
                 self.unsicher_zaehler += 1
-                fortschritt = f"{self.zaehler}/{self.stabile_bilder}"
-                return Anzeige(f"Erkenne {ANZEIGENAMEN[self.kandidat]} … ({fortschritt})", "erkennen",
+                return Anzeige(f"Erkenne {ANZEIGENAMEN[self.kandidat]} … {self._fortschritt():.0%}", "erkennen",
                                self.kandidat, konfidenz)
             self.zustand, self.kandidat, self.zaehler, self.unsicher_zaehler = WARTEN, None, 0, 0
             return Anzeige("Unsicher – bitte Gegenstand anders halten", "unsicher", klasse, konfidenz)
@@ -82,18 +91,25 @@ class Ablauf:
         if klasse == self.kandidat:
             self.zaehler += 1
         else:
-            self.kandidat, self.zaehler = klasse, 1
+            self.kandidat, self.zaehler, self.seit = klasse, 1, self.uhr()
         self.zustand = ERKENNEN
 
-        if self.zaehler < self.stabile_bilder:
-            fortschritt = f"{self.zaehler}/{self.stabile_bilder}"
-            return Anzeige(f"Erkenne {ANZEIGENAMEN[klasse]} … ({fortschritt})", "erkennen", klasse, konfidenz)
+        if self._fortschritt() < 1:
+            return Anzeige(f"Erkenne {ANZEIGENAMEN[klasse]} … {self._fortschritt():.0%}", "erkennen",
+                           klasse, konfidenz)
 
         self.zustand = ENTFERNEN
         if klasse == "kein_pfand":
             return Anzeige("Kein Pfand – bitte Gegenstand zurücknehmen",
                            "abgelehnt", klasse, konfidenz, aktion="ablehnen")
         return Anzeige(f"{ANZEIGENAMEN[klasse]} angenommen", "gebucht", klasse, konfidenz, aktion="buchen")
+
+    def _fortschritt(self) -> float:
+        """0 bis 1: wie weit die stabilen Bilder und die Haltezeit schon erfüllt sind (das Langsamere zählt)."""
+        bilder = self.zaehler / self.stabile_bilder
+        if self.haltezeit <= 0:
+            return min(bilder, 1.0)
+        return min(bilder, (self.uhr() - self.seit) / self.haltezeit, 1.0)
 
 
 LOGO_SCHWELLE = 0.90  # strenger als 80 %: ein falsch gesehenes Logo zahlt 0,25 € zu viel aus
