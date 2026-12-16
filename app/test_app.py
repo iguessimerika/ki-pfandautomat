@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 
 from app import auswertung, logik_platzhalter as logik  # noqa: E402
 from app.ablauf import STABILE_BILDER, WEG_BILDER, Ablauf, mit_logo  # noqa: E402
-from app.erkennung import KLASSEN, SimulationsErkenner, lade_erkenner  # noqa: E402
+from app.erkennung import KLASSEN, ModellLader, SimulationsErkenner, lade_erkenner  # noqa: E402
 
 
 def w(klasse, konfidenz=0.95):
@@ -165,6 +165,13 @@ class SimulationTest(unittest.TestCase):
         erkenner, hinweis = lade_erkenner(Path("gibt/es/nicht.keras"))
         self.assertIsInstance(erkenner, SimulationsErkenner)
         self.assertIn("Simulation", hinweis)
+
+    def test_lader_im_hintergrund(self):
+        lader = ModellLader(Path("gibt/es/nicht.keras"))
+        self.assertTrue(lader.fertig.wait(5))
+        self.assertIsInstance(lader.erkenner, SimulationsErkenner)
+        self.assertIsNone(lader.logo)
+        self.assertIn("Simulation", lader.hinweis)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 12:45 · KI-Manuel (für Manuel)
+- Was: Schnellerer Start des Automaten. Das Fenster mit Kamerabild öffnet sich jetzt sofort, TensorFlow und beide Modelle laden im Hintergrund (`ModellLader` in `app/erkennung.py`). Solange steht oben „KI-Modell lädt …“ und in der Meldung „KI-Modell wird geladen“, danach geht es normal weiter. Außerdem werden die Modelle mit `compile=False` geladen, weil der Automat nicht trainiert und Optimierer/Verlustfunktion nicht braucht. `--simulation` startet wie bisher.
+- Dateien: app/erkennung.py, app/gui.py, pfandautomat.py, app/test_app.py (20 Tests OK), KI-LOG.md
+- Offen/Hinweis: Oberfläche hier nur ohne Tkinter/TensorFlow geprüft (Tests + Syntax). Bitte einmal mit `py -3.12 pfandautomat.py` starten und schauen, ob nach dem Laden normal erkannt wird.
+
 ## 2026-12-16 12:30 · KI-Manuel (für Manuel)
 - Was: Auf Wunsch von Manuel persönliche Angaben zu einem Teammitglied aus zwei älteren Einträgen vom 25.11. entfernt (ein Eintrag ganz, eine Zeile in einem anderen), weil das Repo mit der Abgabe an die Lehrkraft geht. Sonst nichts an fremden Einträgen geändert. `skripte/abgabe_zip.py` packt jetzt das ganze Repo (alle Dateien, die in Git sind, ohne Git-Verlauf und ohne Bilder) in die Abgabe-ZIP.
 - Dateien: KI-LOG.md, skripte/abgabe_zip.py, ABGABE_LIESMICH.md
