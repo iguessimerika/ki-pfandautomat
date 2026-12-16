@@ -24,7 +24,7 @@ SCHWELLENWERT = 0.80     # Lastenheft: unsicher unter 80 %
 STABILE_BILDER = 3       # so viele Erkennungen hintereinander dieselbe Klasse, bevor gebucht wird
 WEG_BILDER = 4           # so oft hintereinander etwas anderes erkannt -> Gegenstand gilt als weggenommen
 UNSICHER_PAUSE = 2       # so viele unsichere Bilder hintereinander darf es beim Erkennen geben, ohne Neustart
-HALTEZEIT = 1.5          # Sekunden, die ein Gegenstand mindestens sicher erkannt sein muss (Oberfläche)
+HALTEZEIT = 2.0          # Sekunden, die ein Gegenstand mindestens sicher erkannt sein muss (Oberfläche)
                          # kleiner = schneller gebucht, größer = man muss länger hinhalten
 
 WARTEN, ERKENNEN, ENTFERNEN = "warten", "erkennen", "entfernen"

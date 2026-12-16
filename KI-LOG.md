@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 13:35 · KI-Manuel (für Manuel)
+- Was: `HALTEZEIT` in `app/ablauf.py` auf Wunsch von Manuel von 1.5 auf 2.0 Sekunden erhöht.
+- Dateien: app/ablauf.py, KI-LOG.md
+
 ## 2026-12-16 13:25 · KI-Manuel (für Manuel)
 - Was: `HALTEZEIT` in `app/ablauf.py` von 1.0 auf 1.5 Sekunden erhöht, weil es Manuel beim Testen immer noch etwas zu schnell war.
 - Dateien: app/ablauf.py, KI-LOG.md
