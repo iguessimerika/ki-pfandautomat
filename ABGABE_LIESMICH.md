@@ -1,7 +1,7 @@
 # Pfandautomat mit Bilderkennung – Abgabe
 
 Team: Erika Rohrmeyer, Katharina Lutzky, Sita Stojan, Manuel Herrmann (WIV2)
-Repository: https://github.com/iguessimerika/ki-pfandautomat (die ZIP enthält alle Dateien daraus, ohne Git-Verlauf)
+Die ZIP enthält alle Dateien unseres Team-Repositorys (ohne Git-Verlauf).
 
 Ein virtueller Pfandautomat: Man hält eine Dose oder Flasche vor die Webcam, ein selbst trainiertes Modell
 erkennt die Pfandgruppe, das Programm bucht den Pfand und gibt am Ende einen Pfandbon mit Diagramm aus.
