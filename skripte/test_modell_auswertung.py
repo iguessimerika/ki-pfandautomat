@@ -51,6 +51,23 @@ class TestKennzahlen(unittest.TestCase):
         self.assertEqual(w["unsicher"], 2)                                      # 0,6 und 0,7
         self.assertEqual(len(w["sicher_falsch"]), 1)                            # Dose als Kein Pfand mit 85 %
         self.assertEqual(w["verwechslungen"][0][0], 1)
+        # Dose: Recall 2/3, Precision 2/2 -> F1 = 0,8
+        self.assertAlmostEqual(w["je_klasse"]["dose"]["f1"], 0.8)
+        self.assertIsNone(w["je_klasse"]["bierflasche"]["f1"])
+        self.assertIn("makro", w["durchschnitt"]["f1"])
+
+    def test_f1_gegen_beispiel_mit_bekannter_matrix(self) -> None:
+        # Konfusionsmatrix von V6 (Validierung) nachgebaut: Dose 24/26, Precision 100 % -> F1 96,0 %
+        paare = ([("dose", "dose")] * 24 + [("dose", "mehrweg"), ("dose", "kein_pfand")]
+                 + [("einweg_plastik", "einweg_plastik")] * 22 + [("einweg_plastik", "mehrweg")] * 2
+                 + [("bierflasche", "bierflasche")] * 36
+                 + [("mehrweg", "mehrweg")] * 34 + [("mehrweg", "kein_pfand"), ("mehrweg", "einweg_plastik")]
+                 + [("kein_pfand", "kein_pfand")] * 30 + [("kein_pfand", "mehrweg")] * 2
+                 + [("kein_pfand", "einweg_plastik")] + [("nichts", "nichts")] * 25)
+        w = m.kennzahlen([e(a, b) for a, b in paare])
+        self.assertAlmostEqual(w["genauigkeit"], 171 / 180)
+        self.assertAlmostEqual(w["je_klasse"]["dose"]["f1"], 2 * 1 * (24 / 26) / (1 + 24 / 26))
+        self.assertAlmostEqual(w["je_klasse"]["mehrweg"]["praezision"], 34 / 39)
 
     def test_betrag(self) -> None:
         ergebnisse = [e("dose", "einweg_plastik"),          # gleicher Betrag: zählt als richtig
@@ -101,7 +118,8 @@ class TestDateien(unittest.TestCase):
             m.main(["--probe", "--ausgabe", tmp])
             namen = {p.name for p in Path(tmp).iterdir()}
             self.assertEqual(namen, {"konfusionsmatrix.png", "genauigkeit_je_klasse.png", "konfidenz.png",
-                                     "lernkurve.png", "ergebnis.md", "versuche.png", "versuche.md"})
+                                     "lernkurve.png", "ergebnis.md", "versuche.png", "versuche.md",
+                                     "kennzahlen.csv", "konfusionsmatrix.csv"})
             self.assertIn("PROBE", (Path(tmp) / "ergebnis.md").read_text(encoding="utf-8"))
 
 

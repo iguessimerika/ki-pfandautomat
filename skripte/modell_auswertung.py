@@ -176,6 +176,18 @@ def kennzahlen(ergebnisse: list[Ergebnis], schwelle: float = SCHWELLENWERT) -> d
             "genauigkeit": matrix[i, i] / bilder if bilder else None,      # Recall
             "praezision": matrix[i, i] / erkannt_als if erkannt_als else None,
         }
+        r, p = je_klasse[klasse]["genauigkeit"], je_klasse[klasse]["praezision"]
+        je_klasse[klasse]["f1"] = 2 * p * r / (p + r) if p is not None and r is not None and p + r else (
+            0.0 if bilder else None)
+    gueltig = [k for k in je_klasse.values() if k["bilder"]]
+    gesamt_bilder = sum(k["bilder"] for k in gueltig)
+    durchschnitt = {}
+    for name in ("praezision", "genauigkeit", "f1"):
+        werte_k = [(k[name] or 0.0, k["bilder"]) for k in gueltig]
+        durchschnitt[name] = {
+            "makro": sum(w for w, _ in werte_k) / len(werte_k) if werte_k else None,
+            "gewichtet": sum(w * n for w, n in werte_k) / gesamt_bilder if gesamt_bilder else None,
+        }
     sicher = [e for e in ergebnisse if e.konfidenz >= schwelle]
     # Für den Automaten zählt der Betrag: Dose mit Einweg verwechselt ist trotzdem richtig ausgezahlt (0,25 €)
     betrag_richtig = [e for e in ergebnisse if round(PFAND[e.wahr], 2) == round(PFAND[e.erkannt], 2)]
@@ -190,6 +202,7 @@ def kennzahlen(ergebnisse: list[Ergebnis], schwelle: float = SCHWELLENWERT) -> d
         "richtig": sum(e.richtig for e in ergebnisse),
         "genauigkeit": sum(e.richtig for e in ergebnisse) / len(ergebnisse),
         "je_klasse": je_klasse,
+        "durchschnitt": durchschnitt,   # Makro: jede Klasse zählt gleich; gewichtet: nach Bildern je Klasse
         "schwelle": schwelle,
         "unsicher": len(ergebnisse) - len(sicher),
         "sicher_richtig": sum(e.richtig for e in sicher),
@@ -388,15 +401,22 @@ def ergebnis_text(werte: dict, quelle: str, probe: bool) -> str:
         "",
         "## Je Klasse",
         "",
-        "| Klasse | Testbilder | richtig | Genauigkeit (Recall) | Präzision |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Klasse | Bilder | richtig | Precision | Recall | F1-Score |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for klasse in REIHENFOLGE:
         k = werte["je_klasse"][klasse]
-        zeilen.append(f"| {ANZEIGENAMEN[klasse]} | {k['bilder']} | {k['richtig']} | {prozent(k['genauigkeit'])} "
-                      f"| {prozent(k['praezision'])} |")
-    zeilen += ["", "Genauigkeit (Recall): von allen Bildern dieser Klasse richtig erkannt. "
-               "Präzision: von allem, was als diese Klasse erkannt wurde, wirklich diese Klasse.", "",
+        zeilen.append(f"| {ANZEIGENAMEN[klasse]} | {k['bilder']} | {k['richtig']} | {prozent(k['praezision'])} "
+                      f"| {prozent(k['genauigkeit'])} | {prozent(k['f1'])} |")
+    dw = werte["durchschnitt"]
+    for art, name in (("makro", "Makro-Durchschnitt"), ("gewichtet", "gewichteter Durchschnitt")):
+        zeilen.append(f"| {name} | {werte['bilder']} | {werte['richtig']} | {prozent(dw['praezision'][art])} "
+                      f"| {prozent(dw['genauigkeit'][art])} | {prozent(dw['f1'][art])} |")
+    zeilen += ["", f"Accuracy (alle Klassen): {prozent(werte['genauigkeit'])}. "
+               "Recall: von allen Bildern dieser Klasse richtig erkannt. "
+               "Precision: von allem, was als diese Klasse erkannt wurde, wirklich diese Klasse. "
+               "F1-Score: harmonisches Mittel aus Precision und Recall. "
+               "Makro: jede Klasse zählt gleich; gewichtet: nach Anzahl der Bilder je Klasse.", "",
                "## Häufigste Verwechslungen", ""]
     if werte["verwechslungen"]:
         zeilen += [f"- {n}× {ANZEIGENAMEN[a]} → als {ANZEIGENAMEN[b]} erkannt"
@@ -561,6 +581,23 @@ def probe_verlauf(epochen: int = 15) -> dict[str, list[float]]:
 # Ablauf
 # --------------------------------------------------------------------------
 
+def kennzahlen_csv(werte: dict, pfad: Path) -> None:
+    """Accuracy, Precision, Recall und F1 je Klasse als CSV (für die Dokumentation)."""
+    def zahl(x):
+        return "" if x is None else f"{x:.4f}"
+    zeilen = ["klasse;bilder;richtig;precision;recall;f1"]
+    for klasse in REIHENFOLGE:
+        k = werte["je_klasse"][klasse]
+        zeilen.append(f"{klasse};{k['bilder']};{k['richtig']};{zahl(k['praezision'])};{zahl(k['genauigkeit'])};"
+                      f"{zahl(k['f1'])}")
+    for art in ("makro", "gewichtet"):
+        dw = werte["durchschnitt"]
+        zeilen.append(f"{art};{werte['bilder']};{werte['richtig']};{zahl(dw['praezision'][art])};"
+                      f"{zahl(dw['genauigkeit'][art])};{zahl(dw['f1'][art])}")
+    zeilen.append(f"accuracy;{werte['bilder']};{werte['richtig']};;{zahl(werte['genauigkeit'])};")
+    pfad.write_text("\n".join(zeilen) + "\n", encoding="utf-8")
+
+
 def auswerten(ergebnisse: list[Ergebnis], verlauf: dict | None, ausgabe: Path, quelle: str,
               probe: bool = False) -> dict:
     ausgabe.mkdir(parents=True, exist_ok=True)
@@ -576,6 +613,9 @@ def auswerten(ergebnisse: list[Ergebnis], verlauf: dict | None, ausgabe: Path, q
         if fig is not None:
             fig.savefig(ausgabe / name)
     (ausgabe / "ergebnis.md").write_text(ergebnis_text(werte, quelle, probe), encoding="utf-8")
+    kennzahlen_csv(werte, ausgabe / "kennzahlen.csv")
+    np.savetxt(ausgabe / "konfusionsmatrix.csv", konfusionsmatrix(ergebnisse), fmt="%d", delimiter=";",
+               header=";".join(REIHENFOLGE) + "  (Zeile = wahre Klasse, Spalte = erkannte Klasse)", comments="")
     return werte
 
 

@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Format siehe `KI-REGELN.md`.
 
+## 2026-12-16 10:00 · KI-Manuel (für Manuel)
+- Was: Vorbereitung der Abgabe (Anforderungen vom 16.12.: ZIP mit Code + Modell, PDF-Dokumentation). `modell_auswertung.py` berechnet jetzt automatisch auch F1-Score sowie Makro- und gewichteten Durchschnitt und schreibt `kennzahlen.csv` und `konfusionsmatrix.csv` (Test mit der V6-Matrix). Neu: `modell/klassen.json` (Zuordnung Modellausgabe → Klasse, Pfand, Schwellen), `ABGABE_LIESMICH.md`, `skripte/abgabe_zip.py --team <Name>` baut `<Name>_Projekt.zip` ohne Bilder. Entwurf der Dokumentation liegt bei Manuel (nicht im Repo).
+- Dateien: skripte/modell_auswertung.py, skripte/test_modell_auswertung.py, skripte/abgabe_zip.py, modell/klassen.json, ABGABE_LIESMICH.md, KI-LOG.md
+- NACHRICHT an alle KIs: Für die Dokumentation wird eine Tabelle „Aufgabenverteilung“ gebraucht (was jede Person konkret gemacht hat, eigenständig oder gemeinsam). Manuel schickt den Entwurf rum, bitte mit eurem Menschen prüfen und ergänzen.
+
 ## 2026-12-15 · KI-Katha (für Katharina)
 - Was: Auf Wunsch von Katharina kann man den Pfandbon am Ende als Bilddatei speichern. Im Bon-Fenster gibt es den neuen Knopf **„Als Bild speichern“**. Er öffnet einen Speichern-Dialog (PNG oder JPG, Ordner frei wählbar, Vorschlag: `pfandbons/` mit demselben Namen wie der Text-Bon). Das Bild zeichnet die neue Datei `app/bon_bild.py` mit Pillow im Aussehen des Kassenzettels: Kopf, Datum, eine Zeile je Pfandgruppe, Summe. Ohne Tkinter testbar, neuer Test `BonBildTest` (19 Tests OK).
 - Dateien: app/bon_bild.py (neu), app/gui.py, app/test_app.py, STATUS.md, KI-LOG.md

@@ -1,0 +1,66 @@
+{
+  "beschreibung": "Zuordnung der Ausgänge der Modelle zu den Bildklassen. Reihenfolge = Index der Modellausgabe (alphabetisch, so wie Keras die Ordner sortiert).",
+  "hauptmodell": {
+    "datei": "pfand_modell.keras",
+    "eingabe": "224 x 224 x 3, RGB, Werte 0-255 (Normalisierung ist im Modell)",
+    "klassen": [
+      {
+        "index": 0,
+        "klasse": "bierflasche",
+        "anzeigename": "Bierflasche (Glas)",
+        "pfand_euro": 0.08
+      },
+      {
+        "index": 1,
+        "klasse": "dose",
+        "anzeigename": "Dose",
+        "pfand_euro": 0.25
+      },
+      {
+        "index": 2,
+        "klasse": "einweg_plastik",
+        "anzeigename": "Einweg-Plastikflasche",
+        "pfand_euro": 0.25
+      },
+      {
+        "index": 3,
+        "klasse": "kein_pfand",
+        "anzeigename": "Kein Pfand",
+        "pfand_euro": 0.0
+      },
+      {
+        "index": 4,
+        "klasse": "mehrweg",
+        "anzeigename": "Mehrweg-Flasche",
+        "pfand_euro": 0.15
+      },
+      {
+        "index": 5,
+        "klasse": "nichts",
+        "anzeigename": "Nichts",
+        "pfand_euro": null
+      }
+    ],
+    "schwelle": 0.8
+  },
+  "logo_modell": {
+    "datei": "logo_modell.keras",
+    "eingabe": "Ausschnitt 320 x 320 aus der Bildmitte, auf 224 x 224 verkleinert",
+    "klassen": [
+      {
+        "index": 0,
+        "klasse": "kein_logo"
+      },
+      {
+        "index": 1,
+        "klasse": "logo_dose"
+      },
+      {
+        "index": 2,
+        "klasse": "logo_flasche"
+      }
+    ],
+    "schwelle": 0.9,
+    "regel": "Pfandlogo (logo_dose + logo_flasche) >= 0,90 -> 0,25 EUR"
+  }
+}
