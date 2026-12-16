@@ -3,7 +3,8 @@ abgabe_zip.py – Packt die Abgabe <Teamname>_Projekt.zip: das ganze Repo (Quell
 Projektdokumente), ohne Git-Verlauf und ohne Bilder.
 
 Aufruf im Projektordner:
-    py -3.12 skripte/abgabe_zip.py --team Teamname
+    py -3.12 skripte/abgabe_zip.py                 -> PfandtasticFour_Projekt.zip
+    py -3.12 skripte/abgabe_zip.py --team Anders   -> Anders_Projekt.zip
 
 Drin ist alles, was in Git eingecheckt ist (git ls-files), unter anderem:
     pfandautomat.py, app/, skripte/  (Quellcode: Aufnahme, Aufteilung, Training, Evaluation, Anwendung)
@@ -48,7 +49,7 @@ def dateien() -> list[Path]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Abgabe-ZIP bauen")
-    parser.add_argument("--team", required=True, help="Teamname für den Dateinamen")
+    parser.add_argument("--team", default="PfandtasticFour", help="Teamname für den Dateinamen")
     parser.add_argument("--ziel", type=Path, default=REPO.parent)
     args = parser.parse_args(argv)
     for modell in MODELLE:
